@@ -1,0 +1,17 @@
+{
+  "name": "Vocabulaire Matura",
+  "short_name": "Vocab Matura",
+  "description": "Die 574 wichtigsten Wörter der Französisch-Matura (B1) – mit Wiederholung im richtigen Abstand, Schreibübungen und Spielen.",
+  "lang": "fr",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#F4F1EA",
+  "theme_color": "#1F5B6E",
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}

@@ -1,0 +1,1102 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#1F5B6E">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" type="image/png" href="favicon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Vocab Matura">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<title>Vocabulaire Matura – Lernapp</title>
+<meta name="claude:search" content="Application pour apprendre les 574 mots les plus importants de la Matura de français (B1) : cartes, QCM, écriture, textes à trous, memory, jeu de course Métro Rush et Letter Rooms, avec répétition espacée.">
+<style>
+/* VOICE: coach de révision motivant · IDEA: un seul carnet de progrès pour tous les jeux · COLOUR: nuit bleu pétrole + ambre + 4 couleurs de statut · TYPE: Arial, gros chiffres · LAYOUT: tableau de bord mobile, modes en grille */
+:root{--bg:#F4F1EA;--card:#FFFDF8;--ink:#1C2A31;--grau:#6B7A80;--pet:#1F5B6E;--pet2:#E2EDF0;--ambre:#E39A2D;--linie:#E2D9C8;
+--neu:#C9C2B3;--lern:#E39A2D;--gef:#3F8FB0;--ok:#2E8B57;--no:#C2493A;--okbg:#E3F4EA;--nobg:#FBE7E3;
+--feld:#fff;--fastbg:#FFF3DA;--rueck:#FFF8EC;--spiel1:#FFF4E0;--aktbg:#FCEBD0;--aktink:#8A4E00;--taste:#DCD5C6;--held1:#1F5B6E;--held2:#2D7A8F;--auf:#fff;color-scheme:light}
+:root[data-theme=dark]{--bg:#10181D;--card:#18232A;--ink:#E6EDF0;--grau:#93A4AB;--pet:#6DB6CC;--pet2:#1F3640;--linie:#2C3B44;--neu:#4A555B;
+--okbg:#173327;--nobg:#3B1F1B;--feld:#22303A;--fastbg:#3A3018;--rueck:#22303A;--spiel1:#2A2418;--aktbg:#3A2C16;--aktink:#F2B766;--taste:#34434C;--held1:#123640;--held2:#1D5161;--auf:#0E1A20;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10181D;--card:#18232A;--ink:#E6EDF0;--grau:#93A4AB;--pet:#6DB6CC;--pet2:#1F3640;--linie:#2C3B44;--neu:#4A555B;
+--okbg:#173327;--nobg:#3B1F1B;--feld:#22303A;--fastbg:#3A3018;--rueck:#22303A;--spiel1:#2A2418;--aktbg:#3A2C16;--aktink:#F2B766;--taste:#34434C;--held1:#123640;--held2:#1D5161;--auf:#0E1A20;color-scheme:dark}}
+*{box-sizing:border-box;margin:0}
+html,body{background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.45;-webkit-text-size-adjust:100%}
+.wrap{max-width:640px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 14px 40px}
+h1{font-size:27px;color:var(--pet);line-height:1.1}
+h2{font-size:21px;color:var(--pet);line-height:1.2}
+h3{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--grau);margin:20px 0 8px}
+.klein{font-size:13px;color:var(--grau)}
+.karte{background:var(--card);border:1px solid var(--linie);border-radius:14px;padding:14px 15px;margin:10px 0}
+.btn{display:block;width:100%;font:inherit;font-weight:bold;font-size:17px;border:none;border-radius:12px;padding:14px;background:var(--pet);color:var(--auf);cursor:pointer;margin-top:10px}
+.btn.amb{background:var(--ambre);color:#2a1a00}
+.btn.zwei{background:transparent;color:var(--pet);border:2px solid var(--pet)}
+.btn:disabled{opacity:.35}
+.zur{background:none;border:none;font:inherit;font-weight:bold;color:var(--pet);cursor:pointer;padding:4px 0;margin-bottom:6px}
+.stat{display:flex;gap:14px;align-items:center}
+.stat svg{flex:0 0 112px}
+.leg{font-size:14px;line-height:1.8}
+.leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
+.big{font-size:30px;font-weight:bold;color:var(--pet)}
+.modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.mode{background:var(--card);border:1px solid var(--linie);border-radius:14px;padding:12px;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:104px;position:relative}
+.mode .e{font-size:28px}
+.mode .n{font-weight:bold;font-size:15.5px;margin-top:2px}
+.mode .d{font-size:12.5px;color:var(--grau);line-height:1.3;margin-top:2px}
+.mode .tag{position:absolute;top:10px;right:10px;font-size:10.5px;font-weight:bold;border-radius:99px;padding:2px 7px;background:var(--pet2);color:var(--pet)}
+.mode .tag.akt{background:var(--aktbg);color:var(--aktink)}
+.mode.spiel{background:linear-gradient(135deg,var(--spiel1),var(--card))}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font:inherit;font-size:13px;border:1.5px solid var(--linie);background:var(--feld);border-radius:99px;padding:6px 11px;cursor:pointer;color:var(--ink)}
+.chip.an{background:var(--pet);border-color:var(--pet);color:var(--auf)}
+details.set summary{cursor:pointer;font-weight:bold;color:var(--pet);list-style:none}
+details.set summary::-webkit-details-marker{display:none}
+.zeile{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.leiste{height:8px;background:var(--linie);border-radius:99px;overflow:hidden;display:flex}
+.leiste span{display:block;height:100%}
+.thema{margin:9px 0}
+.thema .t{font-size:13.5px;display:flex;justify-content:space-between}
+.prompt{font-size:27px;font-weight:bold;text-align:center;margin:14px 0 4px;line-height:1.25;word-break:break-word}
+.sub{text-align:center;color:var(--grau);font-size:13.5px}
+.opt{display:block;width:100%;text-align:left;font:inherit;font-size:17px;color:var(--ink);background:var(--feld);border:2px solid var(--linie);border-radius:11px;padding:13px 14px;margin:7px 0;cursor:pointer}
+.opt.r{border-color:var(--ok);background:var(--okbg)}.opt.f{border-color:var(--no);background:var(--nobg)}
+.fb{border-radius:10px;padding:11px 13px;margin-top:10px;font-size:15px}
+.fb.ok{background:var(--okbg)}.fb.no{background:var(--nobg)}.fb.fast{background:var(--fastbg)}
+.bsp{font-style:italic;color:var(--ink);opacity:.82;margin-top:6px;font-size:15px}
+input[type=text]{width:100%;font:inherit;font-size:20px;padding:12px 14px;border-radius:10px;border:2px solid var(--linie);background:var(--feld);color:var(--ink)}
+input[type=text]:focus{outline:none;border-color:var(--pet)}
+.akz{display:flex;gap:5px;flex-wrap:wrap;margin-top:8px}
+.akz button{font:inherit;font-size:17px;min-width:36px;padding:6px 7px;border-radius:8px;border:1px solid var(--linie);background:var(--feld);color:var(--ink);cursor:pointer}
+.fort{display:flex;justify-content:space-between;font-size:13px;color:var(--grau);margin-top:4px}
+.pbar{height:6px;background:var(--linie);border-radius:99px;overflow:hidden;margin:4px 0 8px}.pbar div{height:100%;background:var(--ambre);transition:width .3s}
+/* Karteikarte */
+.flip{perspective:1200px;margin:16px 0;cursor:pointer}
+.flip .in{position:relative;height:250px;transition:transform .5s;transform-style:preserve-3d}
+.flip.um .in{transform:rotateY(180deg)}
+.flip .s{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:18px;background:var(--card);border:2px solid var(--linie);display:flex;flex-direction:column;align-items:center;justify-content:center;padding:18px;text-align:center;box-shadow:0 6px 18px rgba(0,0,0,.06)}
+.flip .s.b{transform:rotateY(180deg);background:var(--rueck)}
+.drei{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px}
+.drei .btn{font-size:14px;padding:12px 6px;margin:0}
+/* Memory */
+.mem{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}
+.mk{height:84px;border-radius:12px;border:2px solid var(--linie);background:var(--pet);color:var(--auf);font:inherit;font-size:14px;font-weight:bold;cursor:pointer;display:flex;align-items:center;justify-content:center;text-align:center;padding:6px;line-height:1.2}
+.mk.auf{background:var(--feld);color:var(--ink)}.mk.fr{border-color:var(--pet)}.mk.weg{background:var(--okbg);color:var(--ok);border-color:var(--ok);cursor:default}
+.mk.falsch{background:var(--nobg);color:var(--no);border-color:var(--no)}
+/* Letter rooms */
+.raum{border-radius:18px;padding:16px;color:#fff;text-align:center;position:relative;overflow:hidden}
+.tiles{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;margin-top:12px}
+.tile{width:44px;height:50px;border-radius:9px;border:none;background:#fff;color:#1C2A31;font:inherit;font-size:22px;font-weight:bold;cursor:pointer;box-shadow:0 3px 0 rgba(0,0,0,.25)}
+.tile:disabled{opacity:.25}
+.slots{display:flex;flex-wrap:wrap;gap:5px;justify-content:center;margin-top:12px;min-height:50px}
+.slot{width:38px;height:46px;border-radius:8px;background:rgba(255,255,255,.18);border-bottom:3px solid rgba(255,255,255,.8);display:flex;align-items:center;justify-content:center;font-size:22px;font-weight:bold}
+.tuer{font-size:54px;transition:transform .6s}
+.tuer.offen{transform:scale(1.25) rotate(-8deg)}
+/* Runner */
+#rn{width:100%;display:block;border-radius:16px;touch-action:none;background:#20304A}
+.hud{display:flex;justify-content:space-between;font-weight:bold;margin:6px 2px;font-size:16px}
+body.voll{overflow:hidden}
+body.voll .wrap{position:fixed;left:0;right:0;top:0;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:max(8px,env(safe-area-inset-top)) 12px 10px;display:flex;flex-direction:column}
+.kopfzeile{display:flex;align-items:center;gap:10px;margin-bottom:4px}
+.kopfzeile .zur{margin:0;font-size:18px;background:var(--pet2);border-radius:9px;padding:4px 11px}
+.kopfzeile h2{font-size:19px}
+body.voll .karte{margin:6px 0}
+body.voll .akz{flex-wrap:nowrap;gap:3px;margin-top:6px}
+body.voll .akz button{flex:1;min-width:0;padding:6px 0;font-size:16px}
+body.voll .prompt{margin:8px 0 2px}
+/* Startseite */
+.held{background:linear-gradient(135deg,var(--held1),var(--held2));color:#fff;border-radius:18px;padding:14px 15px;margin:10px 0;position:relative;overflow:hidden}
+.held .klein{color:rgba(255,255,255,.78)}
+.held .btn{background:var(--ambre);color:#2a1a00;margin-top:12px}
+.lvl{display:flex;align-items:center;gap:10px}
+.lvl .abz{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-size:26px;flex:0 0 46px}
+.xpbar{height:7px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:5px}.xpbar div{height:100%;background:#FFD58A;border-radius:99px}
+.pillen{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
+.pille{background:rgba(255,255,255,.14);border-radius:99px;padding:4px 10px;font-size:13px;font-weight:bold}
+.gruppe{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.gruppe .mode{min-height:0;padding:10px 11px}
+.gruppe .mode .e{font-size:24px}.gruppe .mode .d{font-size:12px}
+.rek{font-size:11.5px;font-weight:bold;color:var(--aktink);margin-top:4px}
+.woche{display:flex;align-items:flex-end;gap:6px;height:86px;margin-top:8px}
+.woche div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--grau)}
+.woche span{display:block;width:100%;border-radius:6px 6px 2px 2px;background:var(--pet);min-height:3px}
+.woche .heute span{background:var(--ambre)}
+.schalter{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--linie)}
+#toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);z-index:90;background:var(--card);color:var(--ink);border:2px solid var(--ambre);border-radius:14px;padding:10px 16px;font-weight:bold;box-shadow:0 8px 24px rgba(0,0,0,.2);transition:transform .35s;max-width:92vw;text-align:center}
+#toast.da{transform:translate(-50%,0)}
+#konfetti{position:fixed;inset:0;pointer-events:none;z-index:89}
+table.liste{width:100%;border-collapse:collapse;font-size:14px}
+table.liste td{padding:6px 4px;border-bottom:1px solid var(--linie);vertical-align:top}
+.dot{display:inline-block;width:10px;height:10px;border-radius:50%}
+.bilan{background:var(--card);border:5px double var(--pet);border-radius:16px;padding:18px;text-align:center}
+</style>
+</head>
+<body>
+<div class="wrap" id="app"></div>
+<script>
+{
+const DATA = {"th":[["Verbes de base","Grundverben"],["Verbes clés","Verben für jeden Text"],["Adjectifs","Adjektive"],["Adverbes et mots de liaison","Adverbien und Verbindungswörter"],["Petits mots importants","Kleine, aber wichtige Wörter"],["Temps et fréquence","Zeitangaben"],["Personnes et relations","Menschen und Beziehungen"],["École, études et formation","Schule, Studium und Ausbildung"],["Travail et métier","Arbeit und Beruf"],["Voyages, transports et logement","Reisen, Verkehr und Wohnen"],["Vie quotidienne","Alltag, Essen, Wohnen"],["Loisirs, sport et culture","Freizeit, Sport und Kultur"],["Médias et technologie","Medien und Technik"],["Nature, environnement et lieux","Natur, Umwelt und Orte"],["Sentiments, opinions et expressions","Gefühle, Meinungen, Wendungen"]],"w":[["être","sein","Je suis content de mon séjour. · Elle a été très gentille.",0,2,15,"suis"],["avoir","haben","J’ai deux sœurs. · Il a eu de la chance.",0,1,23,"ai"],["faire","machen, tun","Qu’est-ce que tu fais ce week-end ? · J’ai fait un stage.",0,3,28,"fais"],["aller","gehen, fahren","Je vais au lycée à vélo. · Nous sommes allés à Nice.",0,11,6,"allés"],["pouvoir","können, dürfen","Tu peux m’aider ? · On pourra se voir demain.",0,6,5,"pourra"],["vouloir","wollen · je voudrais = ich möchte","Je veux devenir médecin. · Je voudrais un café, s’il vous plaît.",0,17,4,"voudrais"],["devoir","müssen; sollen","Je dois partir tôt demain. · Tu devrais te reposer.",0,37,2,"devrais"],["savoir","wissen; können (gelernt)","Je ne sais pas quoi faire. · Elle sait nager.",0,71,2,"sais"],["dire","sagen","Il m’a dit qu’il viendrait. · Qu’est-ce que tu dis ?",0,57,4,"dit"],["venir","kommen","Elle vient d’Autriche. · Je viens de terminer mes devoirs.",0,74,5,"vient"],["voir","sehen","On se voit demain ? · J’ai vu un film génial.",0,26,7,"voit"],["passer (du temps à)","verbringen; vorbeigehen; (Prüfung) ablegen","J’ai passé tout l’été à travailler dans un café.",1,24,9,"passé"],["trouver","finden","Elle a trouvé un job grâce à une annonce.",1,21,1,"trouvé"],["partir","weggehen, abreisen","Nous partons en vacances demain matin.",1,13,6,""],["rester","bleiben","Il est resté trois semaines chez sa tante.",1,67,3,"resté"],["commencer (à)","anfangen (zu)","Elle a commencé à apprendre le chinois.",1,61,1,"commencé"],["décider (de)","beschließen (zu)","J’ai décidé de partir à l’étranger.",1,75,4,"décidé"],["demander (à qn de faire qc)","fragen; bitten","Il a demandé à son patron un jour de congé.",1,93,2,"demandé"],["arriver","ankommen; passieren","Quand je suis arrivé, tout le monde dormait.",1,55,5,"arrivé"],["rencontrer","treffen, kennenlernen","J’ai rencontré mes meilleurs amis au lycée.",1,64,0,"rencontré"],["aider (qn à faire qc)","helfen","Mes parents m’ont aidé à trouver un appartement.",1,78,3,"aidé"],["penser (à / que)","denken (an / dass)","Je pense souvent à mes vacances en Bretagne.",1,91,2,"pense"],["proposer","vorschlagen, anbieten","Le club propose des cours de danse le soir.",1,109,2,"propose"],["préparer","vorbereiten","Il prépare son examen depuis des semaines.",1,137,2,"prépare"],["donner","geben","Ma grand-mère me donne des conseils.",1,73,4,"donne"],["choisir","wählen, aussuchen","Elle a choisi d’étudier la médecine.",1,81,5,"choisi"],["profiter de","nutzen, genießen","Profitez du beau temps pour faire une randonnée !",1,115,5,"Profitez"],["habiter","wohnen","J’habite à la campagne, près de Lyon.",1,116,3,"habite"],["chercher","suchen","Je cherche un stage pour cet été.",1,105,1,"cherche"],["retrouver","wiederfinden; (sich) treffen","On se retrouve devant le cinéma à huit heures.",1,147,2,"retrouve"],["durer","dauern","Le voyage a duré cinq heures.",1,152,1,"duré"],["s’occuper de","sich kümmern um","Elle s’occupe de ses petits frères le mercredi.",1,160,3,"occupe"],["utiliser","benutzen, verwenden","J’utilise mon portable pour tout.",1,107,3,"utilise"],["pratiquer (un sport)","ausüben, betreiben","Il pratique le judo depuis dix ans.",1,168,1,"pratique"],["regarder","anschauen","Le soir, nous regardons une série ensemble.",1,120,3,"regardons"],["créer","schaffen, gründen","Elle a créé sa propre entreprise à 25 ans.",1,143,1,"créé"],["découvrir","entdecken","Pendant le voyage, j’ai découvert une autre culture.",1,66,1,"découvert"],["compter (sur)","zählen; sich verlassen auf","Tu peux compter sur moi.",1,163,2,"compter"],["organiser","organisieren","Les élèves organisent une fête de fin d’année.",1,196,2,"organisent"],["jouer (à / de)","spielen (Sport à, Instrument de)","Il joue au foot et de la guitare.",1,100,3,"joue"],["vivre","leben","Elle vit à Montréal depuis deux ans.",1,48,7,"vit"],["visiter","besichtigen","Nous avons visité le château de Versailles.",1,123,3,"visité"],["s’intéresser à","sich interessieren für","Je m’intéresse beaucoup à la politique.",1,186,2,"intéresse"],["expliquer","erklären","Le prof nous a expliqué la règle.",1,197,1,"expliqué"],["accepter (de)","annehmen; akzeptieren","Elle a accepté de nous aider.",1,233,1,"accepté"],["changer (de)","(ver)ändern; wechseln","J’ai changé d’école l’année dernière.",1,187,2,"changé"],["étudier","studieren, lernen","Il étudie le droit à Paris.",1,144,0,"étudie"],["partager","teilen","Je partage un appartement avec deux amis.",1,169,1,"partage"],["apprendre","lernen; erfahren","J’ai appris à nager à six ans.",1,58,4,"appris"],["prendre","nehmen","Je prends le bus pour aller au lycée.",1,38,5,"prends"],["rêver de","träumen von","Elle rêve de faire le tour du monde.",1,179,0,"rêve"],["participer à","teilnehmen an","Nous avons participé à un concours de théâtre.",1,172,2,"participé"],["échanger","austauschen","Les élèves échangent des idées sur Internet.",1,193,2,"échangent"],["sortir","ausgehen; hinausgehen","Le samedi soir, je sors avec mes copains.",1,165,2,"sors"],["présenter","vorstellen, präsentieren","Je vous présente mon projet.",1,226,3,"présente"],["réussir (à / qc)","schaffen; bestehen","Il a réussi son bac avec mention.",1,251,4,"réussi"],["continuer (à)","weitermachen","Elle continue à jouer du piano.",1,253,0,"continue"],["quitter","verlassen","À 18 ans, il a quitté la maison de ses parents.",1,254,2,"quitté"],["rechercher","suchen, recherchieren","L’entreprise recherche des étudiants pour l’été.",1,285,2,"recherche"],["marcher","gehen; funktionieren","Mon ordinateur ne marche plus.",1,213,1,"marche"],["acheter","kaufen","J’ai acheté un vélo d’occasion.",1,136,1,"acheté"],["installer / s’installer","einrichten; sich niederlassen","Ils se sont installés à Marseille.",1,239,3,"installés"],["cuisiner","kochen","J’adore cuisiner pour mes amis.",1,240,0,"cuisiner"],["raconter","erzählen","Raconte-moi ton voyage !",1,278,2,"Raconte"],["gagner","gewinnen; verdienen","Elle gagne 800 euros par mois.",1,242,2,"gagne"],["poster","posten, veröffentlichen","Il poste des photos sur Instagram.",1,259,0,"poste"],["essayer (de)","versuchen","J’essaie de parler français tous les jours.",1,302,1,""],["rendre (visite à qn)","zurückgeben; (jdn) besuchen","Je rends visite à ma grand-mère le dimanche.",1,210,0,"rends"],["devenir","werden","Elle veut devenir médecin.",1,89,6,"devenir"],["poser (une question)","stellen, legen","Je peux vous poser une question ?",1,325,3,"poser"],["rentrer","heimkommen, zurückkehren","Je rentre à la maison vers 18 heures.",1,244,4,"rentre"],["payer","bezahlen","Les étudiants paient moins cher au musée.",1,241,1,"paient"],["mettre","setzen, stellen, legen; anziehen","Mets ton manteau, il fait froid !",1,122,1,"Mets"],["monter","hinaufgehen; einsteigen","Nous sommes montés au sommet de la tour.",1,295,0,"montés"],["oublier (de)","vergessen","N’oublie pas d’apporter ton passeport.",1,304,0,"oublie"],["réaliser","verwirklichen","Il a enfin réalisé son rêve.",1,315,1,"réalisé"],["discuter (de)","diskutieren, sich unterhalten","Nous discutons souvent de l’avenir.",1,326,1,"discutons"],["concerner","betreffen","Ce problème concerne tous les jeunes.",1,327,1,"concerne"],["porter","tragen","Elle porte toujours des baskets.",1,271,0,"porte"],["laisser","lassen; hinterlassen","Laisse ton sac ici.",1,350,2,"Laisse"],["écouter","zuhören, anhören","J’écoute de la musique en marchant.",1,351,0,"écoute"],["limiter","begrenzen","Il faut limiter le temps passé devant les écrans.",1,352,1,"limiter"],["terminer","beenden","J’ai terminé mes études l’année dernière.",1,318,1,"terminé"],["attirer","anziehen, anlocken","Le festival attire des milliers de visiteurs.",1,319,1,"attire"],["communiquer","kommunizieren","On communique surtout par messages.",1,331,1,"communique"],["finir (de)","beenden","Le cours finit à midi.",1,332,1,"finit"],["dépenser","ausgeben (Geld)","Il dépense tout son argent en vêtements.",1,290,1,"dépense"],["lancer","starten; werfen","Elle a lancé sa marque de vêtements.",1,230,0,"lancé"],["suivre","folgen; besuchen (Kurs)","Je suis un cours de cuisine le mercredi.",1,190,1,""],["garder","behalten; aufpassen auf","Le samedi, je garde les enfants des voisins.",1,334,0,"garde"],["adapter / s’adapter (à)","(sich) anpassen","Il s’est vite adapté à sa nouvelle vie.",1,365,0,"adapté"],["s’entraîner","trainieren","Nous nous entraînons trois fois par semaine.",1,342,1,"entraînons"],["apprécier","schätzen, mögen","J’apprécie beaucoup l’ambiance de ce café.",1,376,0,"apprécie"],["montrer","zeigen","Montre-moi tes photos de vacances !",1,399,0,"Montre"],["accompagner","begleiten","Mon père m’a accompagné à la gare.",1,400,0,"accompagné"],["connaître","kennen","Tu connais un bon restaurant ici ?",1,118,4,"connais"],["arrêter (de)","aufhören (zu); anhalten","Elle a arrêté de fumer.",1,403,0,"arrêté"],["réfléchir (à)","nachdenken (über)","Je dois réfléchir à mon orientation.",1,366,0,"réfléchir"],["téléphoner (à)","telefonieren, anrufen","Je téléphone à mes parents tous les soirs.",1,336,0,"téléphone"],["réserver","reservieren, buchen","J’ai réservé une chambre à l’auberge de jeunesse.",1,419,1,"réservé"],["se concentrer (sur)","sich konzentrieren","Je n’arrive pas à me concentrer avec ce bruit.",1,438,0,"concentrer"],["développer","entwickeln","Ce stage m’a permis de développer mes compétences.",1,439,1,"développer"],["s’amuser","sich amüsieren, Spaß haben","Les enfants s’amusent dans le jardin.",1,440,0,"amusent"],["(se) réunir","(sich) versammeln","Toute la famille se réunit à Noël.",1,441,1,"réunit"],["louer","mieten; vermieten","Nous avons loué une maison au bord de la mer.",1,407,0,"loué"],["améliorer","verbessern","Je regarde des films pour améliorer mon anglais.",1,448,0,"améliorer"],["éviter (de)","vermeiden","Évitez de prendre la voiture en ville.",1,473,0,"Évitez"],["obtenir","erhalten, bekommen","Il a obtenu une bourse pour étudier au Canada.",1,385,2,"obtenu"],["souhaiter","wünschen","Je vous souhaite un bon week-end !",1,423,1,"souhaite"],["permettre (à qn de faire qc)","erlauben, ermöglichen","Ce job me permet de payer mes études.",1,65,2,"permet"],["comprendre","verstehen","Je ne comprends pas cette phrase.",1,131,0,"comprends"],["remarquer","bemerken","J’ai remarqué qu’il était triste.",1,487,2,"remarqué"],["remplir","ausfüllen","Il faut remplir ce formulaire en ligne.",1,488,0,"remplir"],["conduire","fahren (Auto), lenken","J’apprends à conduire avec mon père.",1,249,0,"conduire"],["traverser","überqueren, durchqueren","Ils ont traversé la France à vélo.",1,411,1,"traversé"],["assister à","teilnehmen an, beiwohnen","Nous avons assisté à un concert en plein air.",1,452,0,"assisté"],["(se) sentir","(sich) fühlen; riechen","Je me sens bien dans cette ville.",1,200,0,"sens"],["coûter","kosten","Combien coûte le billet ?",1,474,0,"coûte"],["hésiter (à)","zögern","N’hésitez pas à nous contacter.",1,492,0,"hésitez"],["publier","veröffentlichen","Elle publie une vidéo chaque semaine.",1,493,1,"publie"],["s’habituer à","sich gewöhnen an","Je me suis vite habitué à l’accent.",1,494,0,"habitué"],["représenter","darstellen; vertreten","Le sport représente une grande partie de ma vie.",1,495,0,"représente"],["progresser","Fortschritte machen","Elle a beaucoup progressé en français.",1,514,0,"progressé"],["grandir","aufwachsen; wachsen","J’ai grandi dans un petit village.",1,515,2,"grandi"],["abandonner","aufgeben","Il ne faut jamais abandonner ses rêves.",1,477,0,"abandonner"],["se balader","spazieren gehen, bummeln","On s’est baladés dans le vieux quartier.",1,478,0,"baladés"],["augmenter","steigen; erhöhen","Le prix des loyers augmente chaque année.",1,519,1,"augmente"],["imaginer","sich vorstellen","Imagine une ville sans voitures !",1,520,2,"Imagine"],["se déplacer","sich fortbewegen; unterwegs sein","En ville, je me déplace à vélo.",1,536,1,"déplace"],["envoyer","schicken","Envoie-moi un message quand tu arrives.",1,537,3,""],["regretter","bereuen; bedauern","Je ne regrette pas mon choix.",1,538,0,"regrette"],["espérer","hoffen","J’espère que tu vas bien.",1,312,2,"espère"],["gérer","managen, verwalten, bewältigen","Ce n’est pas facile de gérer son budget.",1,414,0,"gérer"],["se marier (avec)","heiraten","Ils se sont mariés l’été dernier.",1,309,1,"mariés"],["se débrouiller","zurechtkommen, sich durchschlagen","À l’étranger, j’ai appris à me débrouiller seul.",1,568,1,"débrouiller"],["petit / petite","klein","Nous habitons dans un petit village.",2,47,0,"petit"],["grand / grande","groß","C’est un grand moment pour moi.",2,99,3,"grand"],["seul / seule","allein; einzig","Elle voyage seule depuis un mois.",2,130,6,""],["sûr / sûre (de)","sicher","Je ne suis pas sûr de mon choix.",2,158,1,"sûr"],["meilleur / meilleure","besser; beste(r)","C’est ma meilleure amie.",2,306,0,""],["important / importante","wichtig","Il est important de bien dormir.",2,206,2,"important"],["vrai / vraie","wahr, echt","C’est une vraie passion pour lui.",2,235,1,""],["bon / bonne","gut","C’est une bonne idée !",2,46,2,"bonne"],["nombreux / nombreuse","zahlreich","De nombreuses personnes travaillent le week-end.",2,207,1,""],["possible / possible","möglich","Est-ce possible de payer en ligne ?",2,149,1,"possible"],["nouveau (nouvel) / nouvelle","neu","J’ai un nouvel ordinateur et une nouvelle vie.",2,50,3,"nouvelle"],["premier / première","erste(r)","C’était mon premier voyage à l’étranger.",2,256,1,"premier"],["dernier / dernière","letzte(r)","L’année dernière, j’ai fait un stage.",2,329,2,""],["difficile / difficile","schwierig","Le début a été difficile.",2,234,1,"difficile"],["propre / propre","eigen (vor Nomen); sauber (nach Nomen)","Elle a son propre appartement.",2,236,0,"propre"],["différent / différente","verschieden, anders","Chaque jour est différent.",2,72,0,"différent"],["facile / facile","leicht, einfach","Ce n’est pas facile de trouver un logement.",2,215,1,"facile"],["cher / chère","teuer; lieb","La vie à Paris est très chère.",2,313,2,""],["sportif / sportive","sportlich","Ma sœur est très sportive.",2,344,1,""],["général / générale","allgemein","En général, je me lève tôt.",2,374,0,"général"],["social / sociale (Pl. sociaux)","sozial","Il passe des heures sur les réseaux sociaux.",2,119,2,"sociaux"],["agréable / agréable","angenehm","L’ambiance était très agréable.",2,314,0,"agréable"],["heureux / heureuse","glücklich","Je suis heureux de te revoir.",2,404,0,"heureux"],["simple / simple","einfach","La solution est très simple.",2,349,1,"simple"],["entier / entière","ganz","Il a voyagé dans le monde entier.",2,516,0,"entier"],["culturel / culturelle","kulturell","La ville propose beaucoup d’activités culturelles.",2,453,0,""],["professionnel / professionnelle","beruflich","Ce stage est une bonne expérience professionnelle.",2,293,1,""],["parfait / parfaite","perfekt","Le temps était parfait pour la plage.",2,377,0,"parfait"],["quotidien / quotidienne","täglich, alltäglich","Le sport fait partie de ma vie quotidienne.",2,358,0,""],["beau (bel) / belle","schön","Il fait beau aujourd’hui. · une belle région",2,157,0,"belle"],["fort / forte","stark; laut","Il parlait très fort.",2,420,1,"fort"],["scolaire / scolaire","schulisch, Schul-","L’année scolaire commence en septembre.",2,398,0,"scolaire"],["prêt / prête (à)","bereit (zu)","Je suis prêt à partir.",2,466,0,"prêt"],["populaire / populaire","beliebt","Ce sport est très populaire chez les jeunes.",2,467,0,"populaire"],["magnifique / magnifique","wunderschön, großartig","La vue sur la mer est magnifique.",2,442,0,"magnifique"],["long / longue","lang","Le trajet est long mais agréable.",2,220,0,"long"],["responsable / responsable","verantwortlich","Elle est responsable de l’équipe.",2,424,0,"responsable"],["célèbre / célèbre","berühmt","C’est un chanteur célèbre au Québec.",2,469,0,"célèbre"],["rapide / rapide","schnell","Le TGV est un train très rapide.",2,496,0,"rapide"],["gratuit / gratuite","kostenlos","L’entrée du musée est gratuite le dimanche.",2,556,0,""],["génial / géniale","genial, toll","Le concert était génial !",2,557,0,"génial"],["positif / positive","positiv","Cette expérience a été très positive.",2,339,0,"positive"],["disponible / disponible","verfügbar, erreichbar","Je suis disponible le week-end.",2,460,0,"disponible"],["ancien / ancienne","ehemalig (vor N.); alt (nach N.)","C’est mon ancien prof de français.",2,549,0,"ancien"],["nécessaire / nécessaire","notwendig","Un passeport est nécessaire pour ce voyage.",2,504,0,"nécessaire"],["idéal / idéale","ideal","C’est le job idéal pour un étudiant.",2,543,0,"idéal"],["fatigué / fatiguée","müde","Après le travail, je suis très fatigué.",2,569,1,"fatigué"],["passionné / passionnée (de)","begeistert (von)","Il est passionné de cinéma.",2,539,0,"passionné"],["incroyable / incroyable","unglaublich","C’était une expérience incroyable.",2,393,1,"incroyable"],["calme / calme","ruhig","Je cherche un quartier calme.",2,486,0,"calme"],["confortable / confortable","bequem, komfortabel","La chambre est petite mais confortable.",2,550,0,"confortable"],["intéressant / intéressante","interessant","C’est un métier très intéressant.",2,435,1,"intéressant"],["content / contente (de)","zufrieden, froh","Je suis contente de mon nouveau job.",2,570,1,""],["utile / utile","nützlich","Ces conseils m’ont été très utiles.",2,436,1,"utiles"],["mauvais / mauvaise","schlecht","J’ai eu une mauvaise note.",2,416,0,"mauvaise"],["souvent","oft","Je vais souvent au cinéma avec mes amis.",3,77,0,"souvent"],["vraiment","wirklich","C’était vraiment une belle soirée.",3,60,1,"vraiment"],["plusieurs","mehrere","J’ai visité plusieurs pays en Europe.",3,76,3,"plusieurs"],["également","ebenfalls, auch","Elle parle également espagnol.",3,104,2,"également"],["parfois","manchmal","Parfois, je travaille le dimanche.",3,113,2,"Parfois"],["surtout","vor allem","J’aime surtout les films d’action.",3,125,0,"surtout"],["ensemble","zusammen","Nous avons préparé le repas ensemble.",3,178,2,"ensemble"],["plutôt","eher, lieber","Je préfère plutôt la mer que la montagne.",3,203,1,"plutôt"],["cependant","jedoch, allerdings","Le job est intéressant. Cependant, il est mal payé.",3,164,0,"Cependant"],["vite","schnell","Le temps passe vite !",3,205,0,"vite"],["tard","spät","Je rentre tard le samedi soir.",3,223,3,"tard"],["maintenant","jetzt","Maintenant, j’habite seul.",3,211,0,"Maintenant"],["longtemps","lange","J’ai attendu longtemps devant la porte.",3,227,1,"longtemps"],["seulement","nur; erst","Le trajet dure seulement vingt minutes.",3,257,3,"seulement"],["d’abord","zuerst","D’abord, il faut s’inscrire en ligne.",3,267,0,"abord"],["finalement","schließlich, letztendlich","Finalement, j’ai choisi l’université de Lyon.",3,303,1,"Finalement"],["ailleurs · d’ailleurs","anderswo · übrigens","D’ailleurs, je connais bien cette ville.",3,279,0,"ailleurs"],["environ","ungefähr","Le village se trouve à environ 20 km d’ici.",3,311,1,"environ"],["près (de)","nah (bei)","J’habite près de la gare.",3,280,1,"près"],["presque","fast","J’ai presque fini mes devoirs.",3,305,0,"presque"],["peut-être","vielleicht","Je viendrai peut-être demain.",3,328,0,"peut-être"],["loin (de)","weit (weg von)","Mon école n’est pas loin de chez moi.",3,297,2,"loin"],["rapidement","schnell, rasch","Elle a rapidement trouvé des amis.",3,307,0,"rapidement"],["simplement","einfach, schlicht","Il voulait simplement se reposer.",3,397,1,"simplement"],["autour (de)","um … herum","Les touristes se promènent autour du lac.",3,296,0,"autour"],["grâce à","dank","Grâce à ce stage, j’ai trouvé un emploi.",3,150,2,"Grâce"],["dès","ab, schon ab","Dès le premier jour, je me suis senti bien.",3,252,1,"Dès"],["en effet","tatsächlich, nämlich","En effet, beaucoup de jeunes travaillent l’été.",3,237,3,"effet"],["malheureusement","leider","Malheureusement, le concert a été annulé.",3,443,1,"Malheureusement"],["heureusement","zum Glück","Heureusement, il ne pleuvait pas.",3,497,1,"Heureusement"],["complètement","völlig","J’avais complètement oublié le rendez-vous.",3,444,0,"complètement"],["énormément","enorm, sehr viel","Ce voyage m’a énormément appris.",3,445,1,"énormément"],["notamment","insbesondere, unter anderem","Il aime le sport, notamment le tennis.",3,408,0,"notamment"],["tellement","so (sehr)","Je suis tellement content !",3,409,0,"tellement"],["pourtant","trotzdem, dennoch","Il est riche, et pourtant il n’est pas heureux.",3,449,0,"pourtant"],["généralement","im Allgemeinen","Généralement, je déjeune à la cantine.",3,470,1,"Généralement"],["régulièrement","regelmäßig","Je fais du sport régulièrement.",3,359,0,"régulièrement"],["directement","direkt","Vous pouvez réserver directement sur le site.",3,417,1,"directement"],["facilement","leicht, mühelos","On peut facilement s’y rendre en train.",3,418,2,"facilement"],["particulièrement","besonders","Ce quartier est particulièrement animé.",3,405,1,"particulièrement"],["désormais","von nun an, inzwischen","Désormais, je vais au travail à vélo.",3,454,0,"Désormais"],["selon","laut, gemäß","Selon une étude, les jeunes lisent moins.",3,498,1,"Selon"],["dehors","draußen","Les enfants jouent dehors.",3,450,1,"dehors"],["tôt","früh","Je me lève tôt le matin.",3,499,2,"tôt"],["évidemment","selbstverständlich","Évidemment, il faut réserver à l’avance.",3,521,0,"Évidemment"],["certainement","sicherlich, bestimmt","Il va certainement accepter.",3,544,1,"certainement"],["bientôt","bald","Les vacances commencent bientôt.",3,545,0,"bientôt"],["absolument","unbedingt; absolut","Il faut absolument visiter ce musée.",3,522,1,"absolument"],["uniquement","ausschließlich, nur","Ce café accepte uniquement les cartes.",3,523,0,"uniquement"],["afin de / afin que","um zu / damit","Il travaille afin de payer ses études.",3,524,0,"afin"],["malgré","trotz","Malgré la pluie, nous sommes sortis.",3,421,0,"Malgré"],["parmi","unter, inmitten","Parmi mes amis, c’est le plus drôle.",3,558,0,"Parmi"],["autant (que)","so viel (wie)","Je n’ai jamais autant ri.",3,461,0,"autant"],["là-bas","dort (drüben)","Je suis allé au Canada et je suis resté là-bas un an.",3,479,1,"là-bas"],["relativement","relativ, verhältnismäßig","Le loyer est relativement cher.",3,564,1,"relativement"],["autrement","anders; sonst","On peut voyager autrement : en train ou à vélo.",3,551,1,"autrement"],["principalement","hauptsächlich","Il travaille principalement le week-end.",3,572,2,"principalement"],["déjà","schon, bereits","J’ai déjà visité Paris deux fois.",4,110,0,"déjà"],["encore","noch; wieder","Mes petits frères vont encore à l’école primaire.",4,62,3,"encore"],["toujours","immer; immer noch","Il habite toujours chez ses parents.",4,41,1,"toujours"],["ne … jamais","nie","Je n’ai jamais pris l’avion.",4,188,0,"jamais"],["aujourd’hui","heute; heutzutage","Aujourd’hui, beaucoup de jeunes travaillent à côté de leurs études.",4,159,0,"Aujourd"],["alors","dann, also; damals","Il pleuvait, alors nous sommes restés à la maison.",4,68,2,"alors"],["ainsi","so, auf diese Weise","Je me lève tôt : ainsi, je suis tranquille toute la matinée.",4,238,0,"ainsi"],["ensuite","danach, dann","D’abord on mange, ensuite on sort.",4,199,0,"ensuite"],["puis","dann, danach","Il a fini ses devoirs, puis il est sorti.",4,154,0,"puis"],["enfin","endlich; schließlich","Enfin les vacances !",4,355,0,"Enfin"],["donc","also, deshalb","Il était malade, donc il n’est pas venu.",4,34,0,"donc"],["car","denn","Je reste à la maison, car je suis fatigué.",4,103,1,"car"],["parce que","weil","Je prends le train parce que c’est plus écologique.",4,140,0,"parce"],["puisque","da (ja)","Puisque tu es là, aide-moi !",4,571,0,"Puisque"],["comme","wie; als (Beruf); da (am Satzanfang)","Comme il pleuvait, on a pris le bus. · Elle travaille comme serveuse.",4,19,4,"Comme"],["quand · lorsque","wenn; als","Quand j’étais petit, j’habitais à Lyon.",4,18,3,"Quand"],["si","wenn, falls; ob; so","Si tu veux, on peut partir demain. · Je ne sais pas si elle vient.",4,20,3,"Si"],["mais","aber, sondern","La chambre est petite, mais confortable.",4,7,3,"mais"],["pendant","während; (eine Zeit) lang","J’ai travaillé pendant tout l’été.",4,35,2,"pendant"],["depuis","seit","J’habite ici depuis trois ans.",4,63,3,"depuis"],["avant · avant de","vor · bevor","Avant de partir, je ferme la fenêtre.",4,36,1,"Avant"],["après","nach; danach","Après le cours, on va au café.",4,42,4,"Après"],["chez","bei, zu (einer Person)","Je dors chez mon ami ce soir.",4,53,0,"chez"],["entre","zwischen","Le train circule entre Paris et Lyon.",4,88,1,"entre"],["vers","gegen (Uhrzeit); in Richtung","Je rentre vers 18 heures.",4,316,0,"vers"],["sans","ohne","Je ne peux pas vivre sans musique.",4,98,3,"sans"],["beaucoup (de)","viel(e); sehr","J’ai beaucoup de travail cette semaine.",4,15,0,"beaucoup"],["trop (de)","zu viel(e); zu","Il passe trop de temps sur son portable.",4,112,2,"trop"],["peu (de) · un peu","wenig · ein bisschen","J’ai peu de temps. · Je parle un peu allemand.",4,30,0,"peu"],["assez (de)","genug; ziemlich","Je n’ai pas assez d’argent pour ce voyage.",4,133,2,"assez"],["plus (de) · ne … plus","mehr · nicht mehr","Il y a de plus en plus de touristes. · Je ne joue plus au foot.",4,4,17,"plus"],["moins (de)","weniger","La vie est moins chère à la campagne.",4,80,0,"moins"],["très","sehr","Le quartier est très calme.",4,10,3,"très"],["bien","gut (Adverb); sehr","Elle chante très bien.",4,9,7,"bien"],["aussi","auch; (so … wie)","Moi aussi, j’adore la mer.",4,14,3,"aussi"],["ici · là","hier · da, dort","Je suis ici depuis lundi.",4,108,0,"ici"],["tout · toute · tous · toutes","alles; ganz; alle","Tous les jours, je prends le bus. · toute la journée",4,5,9,"toute"],["chaque","jede(r, s)","Chaque semaine, je vais à la piscine.",4,92,2,"Chaque"],["autre · d’autres","andere(r, s)","J’aimerais découvrir d’autres pays.",4,12,5,"autres"],["même","selbst; sogar; gleich (le/la même)","C’est la même chose. · Il travaille même le dimanche.",4,16,5,"même"],["quelques · quelque chose","einige · etwas","J’ai quelques amis à Paris. · Tu veux quelque chose ?",4,43,0,"quelques"],["ne … rien","nichts","Je n’ai rien compris.",4,219,0,"rien"],["ne … personne","niemand","Il n’y avait personne dans la rue.",4,567,0,""],["le cas · dans ce cas","der Fall · in diesem Fall","Dans ce cas, appelle-moi.",4,255,0,"cas"],["en fait","eigentlich, tatsächlich","En fait, je préfère rester à la maison.",4,425,0,""],["l’an (m.) · les ans","das Jahr (Zählung, Alter)","Il a 17 ans. · dans un an",5,8,4,"ans"],["l’année (f.)","das Jahr (Verlauf)","L’année dernière, j’ai changé de lycée.",5,54,0,"année"],["le jour","der Tag","Je travaille trois jours par semaine.",5,23,1,"jours"],["la journée","der Tag (Verlauf), Tagesablauf","J’ai passé la journée à la plage.",5,162,1,"journée"],["le temps","die Zeit; das Wetter","Je n’ai pas le temps de sortir. · Quel temps fait-il ?",5,22,5,"temps"],["la semaine","die Woche","Deux fois par semaine, je vais à la piscine.",5,56,2,"semaine"],["la fois","das Mal","C’était la première fois que je prenais l’avion.",5,45,3,"fois"],["le moment","der Moment, Augenblick","Pour le moment, je reste à Vienne.",5,129,2,"moment"],["le début · au début","der Anfang · am Anfang","Au début, je ne comprenais rien.",5,148,2,"début"],["le mois","der Monat","Le stage dure trois mois.",5,70,1,"mois"],["l’heure (f.) · les heures","die Stunde; die Uhrzeit","Le cours commence à huit heures.",5,83,2,"heures"],["le soir · la soirée","der Abend · der Abend (Verlauf), die Party","Nous avons passé une soirée géniale.",5,121,0,"soirée"],["le week-end","das Wochenende","Le week-end, je fais la grasse matinée.",5,198,0,"week-end"],["le matin · la matinée","der Morgen, Vormittag","Je me lève à six heures du matin.",5,214,1,"matin"],["la fin · à la fin","das Ende · am Ende","À la fin du film, tout le monde pleurait.",5,294,1,"fin"],["la nuit","die Nacht","Il travaille de nuit dans un hôtel.",5,231,0,"nuit"],["l’âge (m.)","das Alter","À l’âge de dix ans, j’ai déménagé.",5,194,1,"âge"],["le départ","die Abfahrt, Abreise","Le départ est prévu à 7 heures.",5,268,0,"départ"],["le retour","die Rückkehr","À mon retour, j’ai retrouvé mes amis.",5,525,0,"retour"],["la période","der Zeitraum, die Zeit","C’était une période difficile pour moi.",5,429,0,"période"],["l’époque (f.) · à l’époque","die Epoche · damals","À l’époque, il n’y avait pas d’Internet.",5,517,0,"époque"],["l’avenir (m.)","die Zukunft","Je pense souvent à mon avenir.",5,426,2,"avenir"],["le futur","die Zukunft","Dans le futur, je voudrais vivre à l’étranger.",5,480,0,"futur"],["la saison","die Jahreszeit; Saison","L’hiver est ma saison préférée.",5,534,0,"saison"],["le rythme","der Rhythmus","Le rythme de vie est très différent ici.",5,446,0,"rythme"],["la date","das Datum","Quelle est la date du concert ?",5,559,0,"date"],["l’enfance (f.)","die Kindheit","J’ai passé mon enfance à la campagne.",5,505,3,"enfance"],["l’après-midi (m./f.)","der Nachmittag","Le mercredi après-midi, je fais du sport.",5,511,0,"après-midi"],["le séjour","der Aufenthalt","Pendant mon séjour à Nice, j’ai beaucoup appris.",5,189,0,"séjour"],["la famille","die Familie","Je passe Noël en famille.",6,25,0,"famille"],["un ami / une amie","der Freund / die Freundin","Je pars en vacances avec deux amies.",6,28,3,"amies"],["un copain / une copine","der Kumpel; Freund / die Freundin","Elle sort avec ses copines le vendredi.",6,82,0,"copines"],["les parents (m.)","die Eltern","Mes parents travaillent tous les deux.",6,27,0,"parents"],["les gens (m.)","die Leute","Les gens sont très accueillants ici.",6,97,0,"gens"],["une personne","eine Person (immer feminin!)","Cinq personnes travaillent dans ce café.",6,33,4,"personnes"],["un jeune / une jeune","ein junger Mensch, Jugendliche(r) (Adj. jeune = jung)","Beaucoup de jeunes cherchent un job d’été.",6,85,2,"jeunes"],["un enfant / une enfant","das Kind","Elle garde deux enfants après l’école.",6,32,0,"enfants"],["une fille / un fils","die Tochter / der Sohn","Leur fille fait ses études à Paris.",6,126,0,"fille"],["une fille / un garçon","das Mädchen / der Junge","Il y a douze filles et dix garçons dans la classe.",6,389,1,"garçons"],["le monde · tout le monde","die Welt · alle","Tout le monde est d’accord.",6,29,1,"monde"],["la mère / le père","die Mutter / der Vater","Mon père est médecin et ma mère professeure.",6,102,0,"père"],["la sœur / le frère","die Schwester / der Bruder","Ma sœur et mon frère sont plus âgés que moi.",6,132,1,"frère"],["une femme / un homme","eine Frau / ein Mann","Un homme et une femme attendaient devant la porte.",6,182,0,"homme"],["un adulte / une adulte","ein(e) Erwachsene(r)","Ce livre plaît aux enfants et aux adultes.",6,412,0,"adultes"],["un voisin / une voisine","der Nachbar / die Nachbarin","Ma voisine m’aide pour les devoirs.",6,560,0,"voisine"],["un habitant / une habitante","der Einwohner / die Einwohnerin","Le village compte 500 habitants.",6,345,0,"habitants"],["un groupe","eine Gruppe","Nous avons voyagé en groupe.",6,260,0,"groupe"],["une équipe","eine Mannschaft, ein Team","Notre équipe a gagné le match.",6,247,0,"équipe"],["la communauté","die Gemeinschaft","La communauté des joueurs est très active.",6,337,0,"communauté"],["les proches (m.)","die Angehörigen, Nahestehenden","Il a fêté son anniversaire avec ses proches.",6,481,0,"proches"],["le contact","der Kontakt","Nous sommes restés en contact.",6,340,3,"contact"],["la rencontre","die Begegnung, das Treffen","Cette rencontre a changé ma vie.",6,245,0,"rencontre"],["l’amour (m.)","die Liebe","Il est tombé amoureux. C’est le grand amour.",6,465,0,"amour"],["un client / une cliente","der Kunde / die Kundin","Les clients sont très gentils.",6,394,0,"clients"],["un touriste / une touriste","der Tourist / die Touristin","Beaucoup de touristes visitent la région en été.",6,455,0,"touristes"],["un voyageur / une voyageuse","der Reisende / die Reisende","Les voyageurs doivent montrer leur billet.",6,456,2,"voyageurs"],["un joueur / une joueuse","der Spieler / die Spielerin","Les joueurs s’entraînent tous les jours.",6,396,1,"joueurs"],["un propriétaire / une propriétaire","der Besitzer, Vermieter / die Besitzerin","Le propriétaire habite au premier étage.",6,535,0,"propriétaire"],["les études (f.)","das Studium","Après le bac, je veux faire des études de droit.",7,86,1,"études"],["le cours","der Unterricht, Kurs","Les cours commencent à 8 heures.",7,101,1,"cours"],["l’école (f.)","die Schule","L’école est fermée pendant les vacances.",7,87,0,"école"],["le lycée","das Gymnasium (Oberstufe)","Je suis en dernière année de lycée.",7,170,0,"lycée"],["le collège","die Unterstufe (11–15 J.)","Au collège, j’étais timide.",7,552,0,"collège"],["un élève / une élève","der Schüler / die Schülerin","Cette élève est très motivée.",7,248,0,"élève"],["un étudiant / une étudiante","der Student / die Studentin","Les étudiants paient moins cher au cinéma.",7,96,3,"étudiants"],["un professeur / une professeure (le/la prof)","der Lehrer / die Lehrerin","Mon prof de maths est sympa.",7,183,0,"prof"],["la classe","die Klasse","Il y a 25 élèves dans ma classe.",7,287,0,"classe"],["l’université (f.)","die Universität","Elle étudie à l’université de Lyon.",7,146,1,"université"],["le bac (baccalauréat)","die Matura (in Frankreich)","Il a eu son bac avec mention.",7,299,0,"bac"],["la formation","die Ausbildung","Elle fait une formation de pâtissière.",7,410,3,"formation"],["le stage","das Praktikum","J’ai fait un stage de deux mois dans une agence.",7,124,0,"stage"],["le niveau","das Niveau","Mon niveau d’anglais est bon.",7,272,1,"niveau"],["la langue","die Sprache","Elle parle trois langues.",7,191,0,"langues"],["la note","die Note","J’ai eu une bonne note en histoire.",7,506,0,"note"],["l’examen (m.)","die Prüfung","Je dois réviser pour l’examen.",7,574,1,"examen"],["le programme","das Programm; der Lehrplan","Le programme de l’échange est très varié.",7,308,1,"programme"],["l’orientation (f.)","die (Berufs-)Orientierung","Je ne sais pas encore quelle orientation choisir.",7,513,1,"orientation"],["la connaissance · les connaissances","die Bekanntschaft · die Kenntnisse","Il a de bonnes connaissances en informatique.",7,341,4,"connaissances"],["l’échange (m.)","der Austausch","J’ai fait un échange scolaire en France.",7,322,1,"échange"],["l’expérience (f.)","die Erfahrung; das Erlebnis","Ce séjour a été une expérience inoubliable.",7,95,1,"expérience"],["le projet","das Projekt, Vorhaben","Quels sont tes projets pour l’été ?",7,217,0,"projets"],["l’exemple (m.) · par exemple","das Beispiel","Prenons un exemple concret.",7,155,2,"exemple"],["l’idée (f.)","die Idee","C’est une très bonne idée !",7,106,0,"idée"],["le choix","die Wahl, Auswahl","Le choix est difficile.",7,174,0,"choix"],["le résultat","das Ergebnis","Les résultats sont arrivés hier.",7,526,0,"résultats"],["le conseil · les conseils","der Rat(schlag)","Mon prof m’a donné de bons conseils.",7,266,0,"conseils"],["l’étude (f.)","die Studie","Selon une étude, les jeunes dorment trop peu.",7,69,1,"étude"],["le master","der Master","Elle prépare un master en psychologie.",7,553,0,"master"],["l’atelier (m.)","die Werkstatt, der Workshop","Le lycée organise des ateliers de théâtre.",7,527,0,"ateliers"],["le travail","die Arbeit","Je cherche du travail pour l’été.",8,59,2,"travail"],["travailler","arbeiten","Elle travaille comme serveuse le week-end.",8,49,4,"travaille"],["le job (le petit boulot)","der Job, Nebenjob","Beaucoup d’étudiants ont un petit boulot.",8,117,0,"boulot"],["l’emploi (m.)","die Stelle, Anstellung","Il a trouvé un emploi dans une banque.",8,333,0,"emploi"],["le métier","der Beruf","Quel métier veux-tu faire plus tard ?",8,320,2,"métier"],["l’entreprise (f.)","das Unternehmen, die Firma","L’entreprise cherche des stagiaires.",8,177,0,"entreprise"],["le chef / la cheffe","der Chef / die Chefin; Koch","Le chef cuisinier a trente ans.",8,464,0,"chef"],["un employé / une employée","der Angestellte / die Angestellte","Les employés commencent à 9 heures.",8,554,0,"employés"],["un médecin / une médecin","der Arzt / die Ärztin","Elle veut devenir médecin.",8,348,0,"médecin"],["un vendeur / une vendeuse","der Verkäufer / die Verkäuferin","La vendeuse m’a bien conseillé.",8,573,1,"vendeuse"],["le bureau","das Büro; der Schreibtisch","Elle travaille dans un bureau à Paris.",8,378,0,"bureau"],["le domaine","der Bereich, das Gebiet","Il travaille dans le domaine du tourisme.",8,360,1,"domaine"],["le contrat","der Vertrag","Elle a signé un contrat de six mois.",8,561,0,"contrat"],["l’annonce (f.)","die Anzeige, Annonce","J’ai trouvé ce job grâce à une annonce.",8,447,0,"annonce"],["les horaires (m.)","die Arbeitszeiten, Öffnungszeiten","Les horaires sont flexibles.",8,529,2,"horaires"],["la responsabilité","die Verantwortung","Ce poste demande beaucoup de responsabilités.",8,500,0,"responsabilités"],["le service","der Dienst, Service","Le service est rapide dans ce restaurant.",8,323,1,"service"],["le commerce · le magasin","der Handel · das Geschäft","Il travaille dans un magasin de sport.",8,258,0,"magasin"],["l’agence (f.)","die Agentur","Elle a fait un stage dans une agence de voyages.",8,379,0,"agence"],["l’association (f.)","der Verein","Il est bénévole dans une association.",8,462,1,"association"],["la réussite · le succès","der Erfolg","Son entreprise est un vrai succès.",8,324,1,"succès"],["le but","das Ziel","Le but est d’apprendre en s’amusant.",8,415,0,"but"],["la solution","die Lösung","Il faut trouver une solution rapidement.",8,356,0,"solution"],["le problème","das Problem","Il n’y a pas de problème.",8,185,0,"problème"],["la marque","die Marke","Elle porte des vêtements de marque.",8,265,0,"marque"],["la société","die Gesellschaft; die Firma","La société a beaucoup changé.",8,501,0,"société"],["employer","beschäftigen, einstellen; verwenden","Le restaurant emploie dix personnes.",8,507,0,""],["voyager","reisen","J’adore voyager en train.",9,40,0,"voyager"],["le voyage","die Reise","Le voyage a duré deux semaines.",9,79,0,"voyage"],["le pays","das Land","Il a visité vingt pays.",9,51,0,"pays"],["la ville","die Stadt","Je préfère la ville à la campagne.",9,39,2,"ville"],["les vacances (f.)","die Ferien, der Urlaub","Pendant les vacances, je travaille.",9,84,1,"vacances"],["l’étranger (m.) · à l’étranger","das Ausland · im Ausland (étranger/étrangère = ausländisch)","Elle a vécu un an à l’étranger.",9,180,1,"étranger"],["la région","die Region, Gegend","La Bretagne est une région magnifique.",9,224,1,"région"],["l’endroit (m.)","der Ort, die Stelle","C’est mon endroit préféré.",9,175,2,"endroit"],["le lieu · avoir lieu","der Ort · stattfinden","Le festival a lieu en juillet.",9,134,1,"lieu"],["l’aventure (f.)","das Abenteuer","Ce voyage était une vraie aventure.",9,246,0,"aventure"],["le tour · faire le tour du monde","die Runde, Tour · Weltreise","Il a fait le tour du monde en vélo.",9,218,1,"tour"],["la voiture","das Auto","Nous partons en voiture.",9,195,0,"voiture"],["le train","der Zug","Le train part à 10 heures.",9,201,0,"train"],["le vélo","das Fahrrad","Je vais à l’école à vélo.",9,298,0,"vélo"],["le bus","der Bus","Le bus est souvent en retard.",9,301,0,"bus"],["l’avion (m.)","das Flugzeug","J’ai pris l’avion pour la première fois.",9,406,0,"avion"],["le bateau","das Schiff, Boot","Nous avons traversé la mer en bateau.",9,347,0,"bateau"],["le transport · les transports en commun","der Transport · öffentliche Verkehrsmittel","À Paris, je prends les transports en commun.",9,386,0,"transports"],["le trajet","die Strecke, Fahrt","Le trajet en métro dure 20 minutes.",9,546,0,"trajet"],["le permis (de conduire)","der Führerschein","J’ai passé mon permis à 18 ans.",9,261,1,"permis"],["le billet","die Fahrkarte, das Ticket","J’ai acheté mon billet en ligne.",9,555,0,"billet"],["la route · le chemin","die Straße · der Weg","Nous avons pris le chemin le plus court.",9,181,0,"chemin"],["la rue","die Straße (in der Stadt)","J’habite dans une petite rue calme.",9,262,0,"rue"],["le kilomètre","der Kilometer","Le village est à dix kilomètres d’ici.",9,321,0,"kilomètres"],["la distance","die Entfernung","La distance entre les deux villes est de 300 km.",9,482,0,"distance"],["le tourisme","der Tourismus","Le tourisme est important pour la région.",9,392,0,"tourisme"],["le logement","die Unterkunft, Wohnung","Les étudiants cherchent un logement pas cher.",9,370,4,"logement"],["l’hébergement (m.)","die Unterkunft","Le camping est un hébergement économique.",9,540,0,"hébergement"],["la maison","das Haus · à la maison = zu Hause","Je rentre à la maison à midi.",9,111,3,"maison"],["l’appartement (m.)","die Wohnung","Nous louons un appartement en centre-ville.",9,330,0,"appartement"],["la chambre","das Zimmer, Schlafzimmer","Ma chambre est petite mais claire.",9,208,0,"chambre"],["la colocation","die Wohngemeinschaft","Je vis en colocation avec trois étudiants.",9,310,0,"colocation"],["l’hôtel (m.) · l’auberge (f.) de jeunesse","das Hotel · die Jugendherberge","Nous avons dormi dans une auberge de jeunesse.",9,202,0,"auberge"],["l’accueil (m.) · accueillir","der Empfang · empfangen, aufnehmen","Ma famille d’accueil m’a accueilli très chaleureusement.",9,173,0,"accueilli"],["le quartier","das (Stadt-)Viertel","C’est un quartier très animé.",9,430,0,"quartier"],["le centre (-ville)","das Zentrum, die Innenstadt","Le musée se trouve dans le centre.",9,434,0,"centre"],["le village","das Dorf","Mes grands-parents vivent dans un petit village.",9,192,1,"village"],["la capitale","die Hauptstadt","Paris est la capitale de la France.",9,371,0,"capitale"],["se situer · être situé(e)","sich befinden · gelegen sein","L’hôtel est situé au bord de la mer.",9,292,3,"situé"],["le paysage","die Landschaft","Les paysages sont magnifiques.",9,475,0,"paysages"],["le sac (à dos)","die Tasche (der Rucksack)","J’ai voyagé avec un simple sac à dos.",9,483,0,"sac"],["la vie","das Leben","La vie à la campagne est calme.",10,31,3,"vie"],["la chose","die Sache, das Ding","J’ai beaucoup de choses à faire.",10,52,1,"choses"],["le repas","die Mahlzeit, das Essen","Le repas du soir est important en France.",10,166,0,"repas"],["manger","essen","Nous mangeons ensemble le dimanche.",10,281,2,""],["le petit déjeuner · le déjeuner · le dîner","das Frühstück · das Mittagessen · das Abendessen","Le déjeuner est à midi et demi.",10,270,0,"déjeuner"],["la nourriture","das Essen, die Nahrung","La nourriture était délicieuse.",10,431,2,"nourriture"],["le café · le restaurant · le bar","das Café · das Restaurant · die Bar","On se retrouve au café ?",10,90,0,"café"],["les courses (f.) · faire les courses","die Einkäufe · einkaufen","Je fais les courses le samedi.",10,388,0,"courses"],["le supermarché","der Supermarkt","Le supermarché ferme à 20 heures.",10,463,0,"supermarché"],["le produit","das Produkt","J’achète des produits locaux.",10,276,1,"produits"],["la table","der Tisch","Le dîner est sur la table.",10,427,1,"table"],["la salle (de bains)","der Saal, Raum (das Badezimmer)","Il n’y a qu’une salle de bains pour six personnes.",10,346,1,"salle"],["le jardin","der Garten","Mes parents ont un grand jardin.",10,484,0,"jardin"],["les vêtements (m.)","die Kleidung","Elle achète ses vêtements d’occasion.",10,367,0,"vêtements"],["l’habitude (f.) · d’habitude","die Gewohnheit · normalerweise","J’ai pris l’habitude de me lever tôt.",10,275,2,"habitude"],["le quotidien · au quotidien","der Alltag · im Alltag","Le vélo facilite mon quotidien.",10,361,0,"quotidien"],["le portable","das Handy","Je ne peux pas vivre sans mon portable.",10,338,1,"portable"],["la santé","die Gesundheit","Le sport est bon pour la santé.",10,528,1,"santé"],["le corps · la tête · le cœur · la main","der Körper · der Kopf · das Herz · die Hand","Il a toujours la tête dans les nuages.",10,135,0,"tête"],["le stress","der Stress","Le matin, c’est toujours le stress !",10,547,0,"stress"],["dormir","schlafen","Je dors huit heures par nuit.",10,428,0,"dors"],["se lever","aufstehen","Je me lève à six heures.",10,502,0,""],["l’animal (m.) · les animaux","das Tier · die Tiere","Elle s’occupe des animaux de ses voisins.",10,114,0,"animaux"],["le chien · le chat","der Hund · die Katze","Je promène le chien tous les soirs.",10,222,0,"chien"],["l’argent (m.)","das Geld","Je gagne un peu d’argent en faisant du baby-sitting.",10,145,1,"argent"],["l’argent (m.) de poche","das Taschengeld","Je reçois 20 euros d’argent de poche par mois.",10,566,1,"poche"],["le prix","der Preis","Les prix ont beaucoup augmenté.",10,269,0,"prix"],["l’euro (m.)","der Euro","Le billet coûte 30 euros.",10,387,1,"euros"],["le budget","das Budget","J’ai un petit budget pour les vacances.",10,508,0,"budget"],["les frais (m.)","die Kosten","Les frais d’inscription sont élevés.",10,476,0,"frais"],["l’offre (f.)","das Angebot","Il y a une offre spéciale pour les étudiants.",10,225,1,"offre"],["le cadeau","das Geschenk","J’ai reçu un vélo comme cadeau d’anniversaire.",10,209,0,"cadeau"],["la publicité","die Werbung","Il y a trop de publicité à la télé.",10,530,0,"publicité"],["les loisirs (m.)","die Freizeitbeschäftigungen","Quels sont tes loisirs ?",11,531,0,"loisirs"],["le temps libre","die Freizeit","Pendant mon temps libre, je lis.",11,288,2,"libre"],["le sport","der Sport","Je fais du sport trois fois par semaine.",11,151,0,"sport"],["la musique","die Musik","J’écoute de la musique tous les jours.",11,141,0,"musique"],["l’activité (f.)","die Aktivität","Le club propose beaucoup d’activités.",11,139,2,"activités"],["le club","der Verein, Klub","Je joue dans un club de basket.",11,263,0,"club"],["la compétition","der Wettkampf","Elle participe à des compétitions de natation.",11,390,0,"compétitions"],["l’entraînement (m.)","das Training","L’entraînement dure deux heures.",11,512,0,"entraînement"],["la randonnée","die Wanderung","Nous avons fait une randonnée en montagne.",11,485,0,"randonnée"],["la fête · fêter","das Fest, die Party · feiern","Nous avons fêté son anniversaire.",11,167,1,"fêté"],["l’anniversaire (m.)","der Geburtstag","Joyeux anniversaire !",11,232,0,"anniversaire"],["le film · le cinéma","der Film · das Kino","On va au cinéma ce soir ?",11,142,0,"cinéma"],["le théâtre · la scène","das Theater · die Bühne","Elle fait du théâtre depuis cinq ans.",11,274,0,"théâtre"],["le spectacle","die Vorstellung, Show","Le spectacle a beaucoup plu aux enfants.",11,503,0,"spectacle"],["le musée","das Museum","L’entrée du musée est gratuite pour les jeunes.",11,283,0,"musée"],["l’art (m.)","die Kunst","Il s’intéresse à l’art moderne.",11,432,0,"art"],["la culture","die Kultur","J’aime découvrir d’autres cultures.",11,282,1,"cultures"],["l’histoire (f.)","die Geschichte","Il m’a raconté l’histoire de sa famille.",11,243,3,"histoire"],["le livre · la lecture","das Buch · das Lesen, die Lektüre","La lecture est ma passion.",11,250,2,"lecture"],["le jeu (Pl. les jeux)","das Spiel","Il passe des heures sur les jeux vidéo.",11,221,1,"jeux"],["la passion","die Leidenschaft","La musique est sa grande passion.",11,368,1,"passion"],["la danse · danser","der Tanz · tanzen","On a dansé toute la nuit.",11,362,0,"dansé"],["chanter","singen","Il chante dans une chorale.",11,509,0,"chante"],["la tradition","die Tradition","C’est une vieille tradition familiale.",11,395,0,"tradition"],["le spectateur / la spectatrice","der Zuschauer / die Zuschauerin","Les spectateurs ont applaudi.",11,541,0,"spectateurs"],["l’ambiance (f.)","die Stimmung, Atmosphäre","L’ambiance était super !",11,277,0,"ambiance"],["la photo","das Foto","J’ai pris beaucoup de photos.",11,156,0,"photos"],["Internet (m.) · sur Internet","das Internet · im Internet","J’ai trouvé l’information sur Internet.",12,138,0,"Internet"],["en ligne","online","On peut réserver en ligne.",12,161,0,"ligne"],["les réseaux sociaux (m.)","die sozialen Netzwerke","Elle publie ses photos sur les réseaux sociaux.",12,127,1,"réseaux"],["le site (Internet)","die Website","Consultez notre site pour plus d’informations.",12,176,0,"site"],["la vidéo","das Video","Il regarde des vidéos sur YouTube.",12,128,0,"vidéos"],["l’ordinateur (m.)","der Computer","J’ai besoin d’un ordinateur pour mes études.",12,433,0,"ordinateur"],["le smartphone · le téléphone","das Smartphone · das Telefon","Il regarde son smartphone toutes les cinq minutes.",12,300,0,"smartphone"],["l’application (f.) · l’appli (f.)","die App","Cette application aide à apprendre les langues.",12,284,2,"application"],["le message","die Nachricht","Envoie-moi un message !",12,510,0,"message"],["l’information (f.)","die Information","Les informations sont sur le site.",12,380,0,"informations"],["le journal · le magazine","die Zeitung · die Zeitschrift","Je lis le journal en ligne.",12,381,0,"journal"],["la plateforme","die Plattform","Les plateformes de streaming sont très populaires.",12,451,0,"plateformes"],["l’image (f.)","das Bild","Les images sont très belles.",12,489,0,"images"],["la technologie · technique","die Technologie · technisch","La technologie change notre vie.",12,382,0,"technologie"],["l’accès (m.)","der Zugang","Tout le monde n’a pas accès à Internet.",12,457,0,"accès"],["la mer · au bord de la mer","das Meer · am Meer","Nous passons l’été au bord de la mer.",13,286,0,"mer"],["la montagne","der Berg; das Gebirge","Je fais du ski à la montagne.",13,273,0,"montagne"],["la campagne","das Land (nicht Stadt)","J’habite à la campagne.",13,343,1,"campagne"],["la nature","die Natur","Je me sens bien dans la nature.",13,363,0,"nature"],["l’environnement (m.)","die Umwelt","Il faut protéger l’environnement.",13,375,1,"environnement"],["la planète","der Planet","Nous devons sauver la planète.",13,562,0,"planète"],["l’écologie (f.) · écologique","die Ökologie · ökologisch","Le train est plus écologique que l’avion.",13,471,2,"écologique"],["l’eau (f.)","das Wasser","L’eau est très chaude en été.",13,372,0,"eau"],["la plage","der Strand","On a passé la journée à la plage.",13,490,0,"plage"],["l’île (f.)","die Insel","La Corse est une île magnifique.",13,184,0,"île"],["l’espace (m.)","der Raum, Platz","Il y a assez d’espace pour tout le monde.",13,413,0,"espace"],["le côté · à côté de","die Seite · neben","Le café est à côté de la gare.",13,228,1,"côté"],["le bord (de la route)","der Rand (der Straßenrand)","Il attendait au bord de la route.",13,391,3,"bord"],["le sud · le nord","der Süden · der Norden","Marseille se trouve dans le sud de la France.",13,291,0,"sud"],["l’air (m.) · en plein air","die Luft · im Freien","Le concert a lieu en plein air.",13,542,0,"air"],["le terrain","das Gelände, Spielfeld","Le terrain de foot est derrière l’école.",13,532,0,"terrain"],["le besoin · avoir besoin de","das Bedürfnis · brauchen","J’ai besoin d’un peu de repos.",14,229,6,"besoin"],["l’envie (f.) · avoir envie de","die Lust · Lust haben auf","J’ai envie d’aller au cinéma.",14,171,1,"envie"],["la peur · avoir peur de","die Angst · Angst haben vor","J’avais peur de prendre l’avion.",14,364,2,"peur"],["la raison · avoir raison","der Grund · recht haben","Tu as raison, c’est trop cher.",14,373,1,"raison"],["le droit · avoir le droit de","das Recht · dürfen","À 16 ans, on a le droit de travailler.",14,383,3,"droit"],["l’impression (f.) · avoir l’impression de","der Eindruck · den Eindruck haben","J’ai l’impression de perdre mon temps.",14,401,1,"impression"],["l’occasion (f.) · avoir l’occasion de","die Gelegenheit; d’occasion = gebraucht","J’ai eu l’occasion de parler avec le chef.",14,216,0,"occasion"],["l’accord (m.) · être d’accord","die Zustimmung · einverstanden sein","Mes parents sont d’accord.",14,357,4,"accord"],["la chance · avoir de la chance","das Glück · Glück haben","Tu as de la chance d’avoir des amis comme ça.",14,317,2,"chance"],["la façon · la manière","die Art und Weise","C’est une façon originale de voyager.",14,153,1,"façon"],["le moyen","das Mittel, die Möglichkeit","Le vélo est le meilleur moyen de découvrir la ville.",14,264,1,"moyen"],["la possibilité","die Möglichkeit","On a la possibilité de suivre des cours en ligne.",14,468,4,"possibilité"],["la décision · prendre une décision","die Entscheidung · entscheiden","J’ai pris une grande décision.",14,369,4,"décision"],["l’avis (m.) · à mon avis","die Meinung · meiner Meinung nach","À mon avis, c’est une bonne idée.",14,458,1,"avis"],["le sentiment","das Gefühl","J’avais le sentiment d’être utile.",14,491,0,"sentiment"],["la joie","die Freude","Elle a crié de joie.",14,548,0,"joie"],["la motivation","die Motivation","Il ne manque pas de motivation.",14,533,0,"motivation"],["la confiance","das Vertrauen","J’ai confiance en moi.",14,565,1,"confiance"],["l’intérêt (m.)","das Interesse","Il montre beaucoup d’intérêt pour la science.",14,563,0,"intérêt"],["le souvenir · se souvenir de","die Erinnerung · sich erinnern an","Je me souviens de mon premier jour d’école.",14,212,0,"souviens"],["la difficulté","die Schwierigkeit","Il a des difficultés en maths.",14,437,2,"difficultés"],["l’avantage (m.) · l’inconvénient (m.)","der Vorteil · der Nachteil","Le télétravail a des avantages et des inconvénients.",14,335,0,"inconvénients"],["la situation","die Situation, Lage","La situation est compliquée.",14,384,0,"situation"],["la question · se poser la question","die Frage · sich fragen","Je me pose beaucoup de questions.",14,289,1,"questions"],["le sujet · à ce sujet","das Thema · darüber","On a beaucoup discuté de ce sujet.",14,353,0,"sujet"],["la part · la partie · faire partie de","der Anteil · der Teil · gehören zu","Le sport fait partie de ma vie.",14,44,4,"partie"],["le rôle · jouer un rôle","die Rolle · eine Rolle spielen","Les parents jouent un rôle important.",14,518,0,"rôle"],["la suite · tout de suite","die Fortsetzung · sofort","Je reviens tout de suite.",14,354,1,"suite"],["le hasard · par hasard","der Zufall · zufällig","Je l’ai rencontré par hasard.",14,459,0,"hasard"],["le plaisir · faire plaisir à qn","das Vergnügen · jdm Freude machen","Ton cadeau m’a fait très plaisir.",14,402,4,"plaisir"],["il faut","man muss","Il faut réserver à l’avance.",14,94,1,"faut"],["il s’agit de","es handelt sich um","Il s’agit d’un projet pour les jeunes.",14,422,0,"agit"],["il suffit de","es genügt","Il suffit de s’inscrire en ligne.",14,472,1,"suffit"],["se rendre compte (de / que)","bemerken, sich bewusst werden","Je me suis rendu compte que j’avais oublié mon sac.",14,204,2,"compte"]]};
+const TH = DATA.th;
+const DICO = new Set("abbaye abonnee abonnes abord aborde abords abordx abricot absence absolu accent accepte acces accord accorde accords accordx accroit accueil achat achats achete achetee acheter achetes achetex achetez actes acteurs actif action actions active actuel acuite adama adapte adaptee adapter adaptes adaptez adequat adidas adieux admire admirer adonner adopte adopter adore adorent adresse adulte adultes adultex adverse affaire affirme afflux afins afinx africa afrique agees agence agences agencex agisse agissez agits agitx agrandi aidais aidait aidant aidee aidees aident aider aidera aiderai aideras aiderez aides aidez aidiez aidions aidons aient aille ailles aillex aimable aimais aimait aimante aiment aimer aimerez aimez aimons ainees aines ainsi ainsis ainsix airbnb aires ajala ajoute ajouter alarme albane album alcool alencon alfama aligner allais allait allaits allaitx allant allee allees alleex allent aller allera allerai alleras allerez allers alles allex allez allezs allezx alliez allions allons allume allumee allumer alors alpes alsace alterne amarin amasses amateur amical amies amiex amitie amities amont amour amours amourx amphi amraoui amusais amusait amusant amuse amusee amusees amusent amuser amusera amuses amusez amusiez amusons ancien anciens ancienx andre aneti angeles anglais animal animals animalx animaux anime animee animes annee annees anneex annonce anthony aperos apparu apparue appel appele appeler appelle appels appli applis applix apporte apprend appris appuyez apres arbre arbres argent argents argentx armer armor arnaud arrange arret arrete arretee arreter arretes arretez arriere arrive arrivee arriver arrives arrivez arroser arthur article artiste asado asile aspect aspects asperge assez assezs assezx assis assiste associe assoir assumer assure assurer assurez astuce astuces atelie ateliee atelier atelies ateliez athena athlete atout atouts attache attaque atteint attend attendu attente attire attiree attirer attires attirez attrait auberge aucun aucune audrey aujourd aupres auquel aurai aurais aurait auraits auraitx auraix auras aurax aurez auront auronts aurontx aussi aussis aussix autant autants autantx auteur auteurs autocar autour autours autourx autre autres autrex auxerre avaient avais avait avaits avaitx avale avaler avance avancer avant avants avantx avenida avenir avenirs avenirx averer avertir aveugle avezs avezx aviez aviezs aviezx avignon avion avions avionx avocat avoie avoies avoir avoira avoirai avois avoit avons avoue avouer avouez avouons avril ayant ayants ayantx aymeric bagage bagages bague bahamas baigner baignes bains bairro balade baladee balader balades baladez balcon balcons balisee balkans balle ballet ballon ballons bambou bambous bananes bande bandes banga bangkok banque banques baptise barre barres barrow basee bases basket baskets basque bassin bassins bateau bateaus bateaux batir batons battre battue battus baudry beast beaus beaute beaux beijing belem belge belges belle belles bellex bemol benin besoin besoins besoinx betes beyonce bieber biens bientot bienx biere bieres billet billets billetx bisou blanc blanche blanchi blessee blesses bleus blind blues bobby bocuse boire boisson boite boites bolivie bonbons bondees bondues bonheur bonjour bonne bonnes bonnet bonnex bords bordx bosser bouche bougent bougies boule boules boulier boulot boulots boulotx bourget bourse bourses bpjeps branche break breard breau bresil bresse breton bretons brevet brice brise briser british broyees bruce bruit bruits brulee brume bruno budget budgets budgetx buenos bunkers bureau bureaus bureaux buvait buvant buvons cabane cabine cabinet cabourg cabret cacao cache cachees cadeau cadeaus cadeaux cadence cadouin cadre cafes cafex cahiers caisse calais calcul calcule caliner calins calling calme calmes calmex camera cameras camille camion campe camper camping campus canada canaux candde cannes cantine capable capsule carles carnet carray carte cartes cascais cases casse castelo castes cause causer cedric celebre celia celine celle celles celui centime centre centres centrex cercle cerfs cergy cerise cerises certain certes cerveau cesse cessent chacun chacune chaine chaises chalet chaleur chambre chance chances chancex change changee changer changes changez chanson chant chante chantee chanter chantes chantez chants chaplin chaque chaques chaquex charge chargee charges charles charlie charme chasse chateau chats chatte chatx chaud chaude cheffe chefs chefx chemin chemins cheminx cheque cherche chere chers cherx chevaux chezs chezx chiado chien chiens chienx chiffre chill chimie chine chinois choeur choisi choisie choisir choisis choisit choisix choix choque chose choses chosex chute cigogne ciment cinema cinemas cinemax circuit circule cirque cites citroen citron civique clair claire clairs clara classe classee classes classex clement cliches click clics client cliente clients clientx climat clips clique clous clown clowns clubs clubx coach cochon codes coeur coeurs coeurx coins colere collait colle college collier colonie colores colos colosse colruyt combien comite comme comment commes commex commis commode commun commune communs compare complet compose compris compte comptee compter comptes comptex comptez comte concept concert conclut concret concue concues conduis conduit confie confort conge conges connais connait connu connue connues connus connux conseil console constat contact content contenu contrat contre cooler copain copains copainx copier copine copines copinex coree corps correct corrida corse costa cotes cotex cotier cotoie coton cotoye couche coucher coule couleur coupe couper couple couples coups courage courant courent courir courons cours course courses court courts cousin cousine cousins coutais coutait coutant coute coutee coutees coutent couter coutera coutes coutez coutiez coutons couts couvent couvert couvre couvrir covid crainte crampes creais creait creant creatif creee creees creent creer creera creerai creeras creerez crees creez creiez creions creons crepe crepes crier crise croatie croient croire crois croise croit croyais croyez cueille cuisine culte cultive culture cumbria curieux cursus cynthia damier dance danger dangers daniel danois dansais dansait dansant danse dansee dansees dansent danser dansera danses danseur dansex dansez dansiez dansons datant dates datex david debat debats debout debut debute debuts debutx decede dechets decidai decide decidee decider decides decidez decines declic decoree decrire dedans dediee dediees defauts defense definis degage degager degats degres dehors dejas dejax dejeune delirer demain demande demie demone denis depart departs departx depasse depend depense deplace deposes depuis derange dernie derniee dernier dernies derniez deroule descend design desir dessin dessine dessins dessus destine detail details deteste detour detox devais devait devaits devaitx devant deveni devenie devenir devenis devenit devenu devenue devenus devenux devez devezs devezx devient devine devoi devoie devoies devoile devoir devoira devoirs devois devoit devoluy devons devra devrai devrais devrait devraix devras devrax devrez devront dhabi diderot diego dieux diffuse digital dijon dilemme dinais dinait dinan dinant dinee dinees dinent diner dinera dinerai dineras dinerez diners dines dinez diniez dinions dinons diplome dirai dirais dirait diraits diraitx diraix diras dirax direct directe directs dires direx dirige diriger dirons disais disait disaits disaitx disant discute disent disents disentx disney disons disparu dispose dispute disque disques dites ditex divas divers divise diviser divises dizaine djamel docenda doits doitx doivent domaine domine dominee dominer dommage doncs doncx donnais donnait donnant donne donnee donnees donnent donner donnera donnes donnez donniez donnons dormait dorment dormi dormie dormies dormir dormira dormis dormit dorts dortx dossier double douce douceur douche doucher douches douglas doute douter doutes douze drogue drogues droit droits droitx drole droles duquel durable durais durait durant duree durees durent durer durera durerai dureras durerez dures durez duriez durions durons dylan easyjet ecart echange echec echecs echos echoue ecole ecoles ecolex ecosia ecoute ecoutee ecouter ecoutes ecoutez ecran ecrans ecrire ecrit edite edition edward effet effets effetx effort efforts eglise elargir electro elevage elevait elevant eleve elever eleves elevex elles embleme emeline emilie emmene emmener emmenes emotion empeche emploi emplois emploix employe enclos encore encores encorex endormi endroit energie enfance enfant enfants enfantx enfin enfins enfinx engage engager ennuie ennuyer enorme enormes enquete ensuite entend entends entendu entiais entiait entiant entie entiee entiees entient entier entiera entiere entiers enties entiez entiiez entions entorse entre entree entrees entrent entrer entres entrex enumere envie envies enviex environ envoi envoie envole envoler envoye envoyee envoyer envoyes envoyez epargne epater epaule epauler epcot epicier epoque epoques epoquex epuiser equipe equipee equipes equipex erabi erabu erasmus erreur espace espaces espacex espagne especes espere esperee esperer esperes esperex esperez espoir esprit essai essaie essaies essaye essayee essayer essayes essayez essence essor estelle estime etage etages etaient etais etait etaits etaitx etant etants etantx etape etapes etats eteinte etend etendre etiez etiezs etiezx etions etoiles etonnee etonner etonnes etrange etres etrex etude etudes etudex etudie etudiee etudier etudies etudiez europe euros eurox evalue evelyne events evident evier evitais evitait evitant evite evitee evitees evitent eviter evitera evites evitez evitiez evitons evolue evoque evoques exacte exactes exagere examen examens examenx examine exemple exerce exercer exige exiler existe expert export expose exposer exposes express exprime extreme fache facile faciles facilex facon facons faconx facteur faculte faible faire faires fairex faisais faisait faisant faisons faite faites faitex faits faitx fallait falloir fallu fameuse fameux famille family farces farine fascine fasse fassent fasses fassex fatigue faudra faune fausse faute fautes fauts fautx favori feeling felix femme femmes femmex ferai ferais ferait feraits feraitx feraix feras ferax fermais ferme ferment fermes fernet ferons feront feronts ferontx ferrand ferrari ferry fesses festif festifs fetais fetait fetant fetee fetees fetent feter fetera feterai feteras feterez fetes fetex fetez fetiez fetions fetons feuille fevrier fiacre fibre fiches fichier fidele fiere fiers fille filles fillex filme films filmx filtre final finale finance finie finies finir finira finirai finis finit finits finitx finix fixent fixer fleur fleurs fleuve florent florian floride folie folle fonde fondee fonder fonts fontx forbes force foret forets formant formats forme forment former formule forte forts fortune fortx forums foule fourni fournit foutue foyer frais france frappee frappes frere freres frerex frite froids fromage fruit fruits fureur furieux furness futur future futurs futurx gagnais gagnait gagnant gagne gagnee gagnees gagnent gagner gagnera gagnes gagnez gagniez gagnons galande galere galeres galerie gallery gallo gamer gamers gaming gamme garage garcon garcons garconx gardais gardait gardant garde gardee gardees gardent garder gardera gardes gardez gardien gardiez gardons garer gastins gateau gateaux gaulle gazette geante genant genee genent general genial geniale genials genialx genou genre genres gentils gerais gerait gerant geree gerees gerent gerer gerera gererai gereras gererez geres gerez geriez gerions gerland germain gerons geste gestes gestion ghana ghandi girafe girafes gites glace glaces glacier glisse glissez goodies google gosse gossip gourde goute gouter gouts grace graces gracex graine grand grande grandes grandi grandie grandir grandis grandit grandix grands grandx gratuit grece grecque griffes grilles grise groix grosse grosses grotte groupe groupes groupex grumpy gueule guide guider guides guinee guitare habite habitee habiter habites habitez habits habitue halle hameaux happy harry harvey hasard hasards hasardx hashtag haute hautes hauteur hauts helene herbes hesite hesitee hesiter hesites hesitez heure heures heureux heurex hindoue hindous hisse hiver hobby holika hommage homme hommes hommex hongrie honnete honneur hopital horreur horror hostel hotel hotels hotelx hotes hotesse hoyas humaine humains humeur humide humour hylton hymne hyper ideal ideale ideals idealx idees ideex idole ignorer image images imagex imagine immense impact impacts impoli impolis importe impose imprevu inclus incluse inconnu indiana indiens indique induit iness informe infos initiee injuste innee inquiet inscris inscrit insiste inspire instant integre intense interet intime invente inverse investi invite invitee inviter invites irais irait iraits iraitx iraix irlande irons iront ironts irontx isole isolee isoles issue issus italie italien jamais janvier japon jardin jardins jardinx jargon jasper jaune jeans jerald jeremy jerome jeter jetez jette jeudi jeune jeunes jobiste joconde joies joiex joindre jolie jolies jolis jones jorge jouais jouait jouant jouee jouees jouent jouer jouera jouerai joueras jouerez joues jouet jouets joueur joueurs joueurx joueuse jouez jouiez jouions jouons journal journee jours jourx joyeuse juillet julia julie julien jumelle jungle juniors jures juriste jusqu jusque juste justin karate karol kathy kedge keima kelly kennedy kiwanos klazz kosovo krishna kruger labonal lacher lagos laisse laissee laisser laisses laissez lancais lancait lancant lance lancee lancees lancent lancer lancera lances lancez lanciez lancons langue langues languex lapins large largeur larissa latine latino laura laurent lavabo lavees laver lecons lecteur lecture legal leger legeres legrand legume legumes leila lerins lessive lettre lettres levais levait levant levee levees levent lever levera leverai leveras leverez leves levez leviez levions levons libere liberte libre libres librex licence liees liens lieus lieux ligne lignes lignex ligue likees lille limaces limite limitee limiter limites limitez linge lisant lisbon lisent liste listes litiere living livre livres livrex lliam local locale locales locaux loger loges loins loinx loire loisirs london londres longe longer longs longue longues longuex longx lorsqu lorsque lorsqus lorsqux louais louait louant louee louees louent louer louera louerai loueras louerez loues louez louiez louions louis louise lounge louons lourds louvre loyer lucas lucie ludique lundi lutte lutter lycee lyceens lycees lyceex lyocell magasin magaweb magie magique mails mains mainx maire mairie maison maisons maisonx maitre majeure major malade malades maladie malgre malgres malgrex malheur maman mamans manage manager manche mangais mangait mangant mangas mange mangee mangees mangent manger mangera manges mangez mangiez mangons maniere manigod manque manquer marche marchee marcher marches marchez mardi maree margaux marge mariage mariais mariait mariant marie mariee mariees marient marier mariera maries mariez mariiez marike marin marina marins mario marion marions marmara marne maroc marque marquee marques marquex marquez marrant marre marrer maryse masque massifs massive mastais mastait mastant maste mastee mastees mastent master mastera masters mastes mastez mastiez mastons match matchs maths mathura matiere matin matinee matins matinx mature matures mauvais mayotte medecin media medias medical medicis medor mehdi melange melent melissa melon melting membre membres memes memex memoire menage menees mener mental mentale menton menus merci meres merex merite message messe mesure mesurer mesures meteo methode metiais metiait metiant metie metiee metiees metient metier metiera metiers meties metiez metiiez metions metrage metres metro mettait mettent mettons mettra mettre mettres mettrex meuble meubles mexique miami michel midis midix mienne miens mieux mignon milieu milieux million mimizan mineur minuit minute minutes miroir mission mmesoma mobile mobiles modele modeles modene moderne modeste moindre moins moitie moliere molly moment moments momentx monde mondes mondex monnaie montais montait montant monte montee montees montent monter montera montes montez montiez montons montre montree montrer montres montrez mopets moque moquent mordu moteur motive motivee motiver motives motivez motte mouches moulin mousse moyen moyenne moyens moyenx murphy muscles musee musees museex museum musical musique mystere mythe nageurs naisse nangis nantes naoki natal natale natif nature naturel natures naturex negatif neige nerfs nerveux nettes nettoie neufs neuve nevada nguyen niche nichee niques niveau niveaus niveaux noemia noire noires nomads nombre nombres nommer nords nordx normal normale noter notes notex notre nourri nourrir nourris nouveau nouvel nouvels nouvelx noyau noyer nuance nuits nuitx numero numeros nutella objet objets oblige obliges observe obteni obtenie obtenir obtenis obtenit obtenu obtenue obtenus obtenux obtient occupe occupee occuper occupes occupez ocean oceans octobre oeufs oeuvrer oeuvres offert office offrait offrant offre offrent offres offrex offrir offrira oiseaux olivier omega onassis oncle oncles onisep oppose option options optique orage orages orange oreille oriente origine orlando osais osent oublie oubliee oublier oublies oubliez ouest outil outre ouvert ouverte ouverts ouvrant ouvre ouvrir owoseni padjemi paient paients paientx paies paiex paire paires pairs palermo paliers panda panier paniers panne panneau papier papiers paquet paquets paradis parait parce parces parcex parcs pareil parent parents parfait parfois parfums paris parking parlait parlant parle parlee parlent parler parles parlons parmi parmis parmix parole paroles partage partais partait partant parte partent partez parti partie partiel parties partiex partir partira partis partit partix partons partout parts partx parvenu passage passais passait passant passe passee passees passeex passent passer passera passes passex passez passiez passion passons pates patient patron pattes paumee pause pauses pauvre payais payait payant payante payants payee payees payent payer payera payerai payeras payerez payes payez payiez payions payons paysage pedale pedaler peine peloton peluche penche pendant penible pensais pensait pensant pense pensee pensees pensent penser pensera penses pensez pensiez pension pensons pentue pepin percu perdent perdre perdrez perdu perdue perdus peres perex periode periple perle permet permets permetx permis perso petit petite petites petits petitx peurs peurx peuts peutx peuvent phases photo photos photox phrase phrases piano piaules pichet picture piece pieces pieds piege pierre pierres pigment pikachu pilote pinto pioncer pique pires pirogue piscine pistes pizzas place placee placees placer places plage plages plagex plaine plainte plaire plaisir plait planete plans plante planter plantes plaque plaquer plateau plates plats plein pleine pleure pleurer plier plombs plongee plonger pluie plupart plutot plutots plutotx poche poches pochex poids poils point points poivre police polluee polluer polos pondu ponts porta portais portait portant porte portee portees portent porter portera portes portez portiez portons posais posait posant posee posees posent poser posera poserai poseras poserez poses posez posiez posions positif posons possede postais postait postant poste postee postees postent poster postera posters postes postez postiez postons postule potager poteau potes potter pouce poules poulet poumons poupees pourra pourrai pourras pourrax pourrez pousser pouvais pouvait pouvez pouvezs pouvezx pouvoi pouvoie pouvoir pouvois pouvoit pouvons pradesh precede precis precise prefere premie premiee premier premies premiez prenait prend prendra prendre prends prendx prenez prenne prenom prenons prepa prepare present presque presse prete pretent pretes prets pretx preuve preuves prevoir prevu prevue prevus prieres prime prise prises prisex privee privees prives proche proches produit profil profit profite profs profx progres projet projets projetx promene promis propice propos propose propre propres proprex protege prouve prouver psycho public publics publie publiee publier publies publiez puisqu puisque puisse puisses puissex purete puzzle puzzles pyjama qualite quand quands quandx quant quart quartie quatre quebec quelqu quelque quentin quete quiers quincea quinze quitte quittee quitter quittes quittez raconte radio rahmani raison raisons raisonx rallye ramenee rando rangee ranger raphael rapide rapides rapidex rappel rappels rapport rares rassure ratais ratez ravie rayon rayons reagir reagit realise realite recente recette recevez recit recits reclame recois recoit record recours recul recus rediger redire reduire reduit reduits reelle reelles refaire refuges refuse refusee refute regard regarde reggae regime region regions regionx regle regler regles regne regorge reine rejette rejoint rejouit relatif relax relie remedes remis remise remonte rempli remplie remplir remplis remplit rendez rendra rendre rendres rendrex rends rendu rendus rendux rendx rennes renonce rentre rentree rentrer rentres rentrez repare reparer reparti repas repere reperer repete repeter repond repondu reponse repos reposer reposes reprend repris repute reseau reseaus reseaux reserve reside resolu respect ressens ressent ressors restais restait restant reste restee restees restent rester restera restes restez restiez restons resume resumer retard retenez retenir retenu retiens retient retour retours retourx reuni reunie reunies reunion reunir reunira reunis reunit reussi reussie reussir reussis reussit reussix revais revait revant revee revees reveil revele revenir revent revenue revenus rever revera reverai reveras reverez reverra reves revez reviens revient reviez revions revise reviser revivez revivre revoir revons rhone riche riches ricky rideaux riens rient rienx rigole rigoler rigolos rigueur rions rires risque risques risquez rituels riviere robert roberto roche rochers roches rocky rohan roles rolex roman romans romarin ronaldo ronds ronfler roots rouge rouges roulant roule roulent rouler route routes routex routine ruelles rugby ruiner running rural rythme rythmes rythmex sable sabrina sachant sache saches sachex sacre sacree sacrees safia saint saison saisons saisonx saits saitx salade salaire salarie salle salles sallex salon salons salut samedi samedis santa sante santes santex sarah satch sauna saura saurai saurais saurait sauraix sauras saurax sauter sauvage savais savait savaits savaitx savent savents saventx saverne saveurs savez savezs savezx savoi savoie savoies savoir savoira savois savoit savons savoure scene scenes scenex scheuh school science score scotche scott seances sechees seconde secours secrets secteur seduire seduit seine sejour sejours sejourx selfies selon selons selonx semaine semble semer semis senegal sentais sentait sente sentent senti sentie senties sentir sentira sentis sentit sents sentx seoul separe separer separes serai serais serait seraits seraitx seraix seras serax serbie serena serez serie series serieux serons seront seronts serontx serre servais servent serveur service servir servis session seule seules seuls seulx shirts shoote siecle sieges sienne sieste signe signent signer silvia simeon simple simples simplex sinon sitar sites sitex sitter sitters sitting situais situait situant situe situee situees situeex situent situer situera situes situex situez situiez situons sixieme skier skype snacks social sociale socials socialx sociaux societe society soeur soeurs soeurx sofiane soient soients soientx soigne soignee soigner soins soiree soirees soireex soirs soirx soits soitx soleil sombre somme sommeil sommes sommet sommets sonores sonts sontx sophie sortait sorte sortent sortes sorti sortie sorties sortiex sortir sortira sortis sortit sortix sorts sortx sosie souci soucis souffle souhait soumis source sources souriez sourire sourit soutien souvent soyez space special sponsor sport sportif sports sportx square stable stade stades staff stage stages stagex staps stars start station statut stoppe stress stresse strict stricts studio style styles succes suffi suffire suffit suffits suffitx suggere suisse suite suites suitex suits suitx suivais suivant suivent suivi suivis suivix suivrai suivre suivres suivrex sujet sujets sujetx super superbe supplie suppose surface surfe surfer surplus surpris surtout survie sylvain symbole sympa sympas systeme table tableau tables tablex tabous tache taches taille taipei talent talents talons tambour tamise tango tante tantes tards tardx tarif tarifs teinte telle telles tempete temple temps tenait tenir tennis tension tente tenter tenue tenues terme termine terrain terre teste tester testera tests tetes tetex texte textes textile textos theatre theme themes thrones tient tiers tigre tiktok timide timides timone tisse tissent tissu titre toits tomates tombais tombe tombee tombent tombes torche toronto torre tortue torture totale touche touchee toucher tourne tournee tournoi tours tourx toute toutes toutex touts toutx tower traces train trains trainx traite traiter trajet trajets trajetx tranche trappe travail travaux travers travis tremper trente tresor tresors tribu trinite tristan triste trois trophee trops tropx troupe trouve trouvee trouver trouves trouvex trouvez trucs tubes tunis tunisie tuniso turcs turquie twitter types typique ultra ulule unesco union unique unite united univers uppeurs urasawa urbaine urbains urgence urgent urgents usage usine utile utiles utilex utilise uttar vacant vaccin valait valerie valeurs valider valise valises vallee valoir valser vanille variees varient varier varies variete vastes vecue vecues vecus vecux vedette veille velay velos velox venais venait venaits venaitx vendent vendeur vendome vendre vendu vendus venez venezs venezx venie venies venir venira venirai venis venit venons vente ventes ventre venue venues venuex venus venux verbe verde verdure verge verifie verra verrai verrais verrait verraix verras verrax verre verres verrez verrons version verte veuille veulent veuts veutx viable viande viandes vibrant video videos videox vieil viendra vienne viennes viennex viens vient vients vientx vieux vignes village ville villes villex vingt violon virage virages viree virtuel visage visages visais visant vishnu visions visite visitee visiter visites visitez visse visuel vites vitesse vitex vitre vitrine vitry vivait vivaits vivaitx vivant vivante vivent vivents viventx vives vivez vivons vivre vivres vivrex voguer voici voient voients voientx voila voile voire voirs voirx voisin voisine voisins voisinx voits voiture voitx volant volante voleurs volonte volumes vonts vontx vosges voter votre voudra voudrai voudras voudrax voudrez voulais voulait voulant voule voulez voulezs voulezx vouloi vouloie vouloir voulois vouloit voulons voulu voulus voulux voyage voyagee voyager voyages voyagex voyagez voyais voyait voyaits voyaitx voyez voyezs voyezx voyons vraie vraies vrais vraix wagon walker waouh weekend wissem within working world xviiie xxieme yannis yaourt yaourts yates youtube zelande zoella zones".split(' '));
+const W = DATA.w.map((a, i) => ({ i, fr: a[0], de: a[1], ex: a[2], t: a[3], r: a[4], k: a[5], cz: a[6] }));
+const KEY = 'vocab-matura-b1-v1';
+const INT = [0, 1, 2, 4, 8, 16, 32];
+const STAT = [
+  { n: 'Nouveaux', de: 'neu', c: 'var(--neu)', hex: '#C9C2B3' },
+  { n: 'En cours', de: 'in Arbeit (Stufe 1–2)', c: 'var(--lern)', hex: '#E39A2D' },
+  { n: 'Consolidés', de: 'gefestigt (Stufe 3–4)', c: 'var(--gef)', hex: '#3F8FB0' },
+  { n: 'Maîtrisés', de: 'beherrscht (Stufe 5–6)', c: 'var(--ok)', hex: '#2E8B57' }];
+const leer = () => ({ name: '', w: {}, tage: [], set: { th: [], top: 0, len: 15, dir: 'mix' } });
+let S; try { S = Object.assign(leer(), JSON.parse(localStorage.getItem(KEY) || '{}')); } catch (_) { S = leer(); }
+S.set = Object.assign(leer().set, S.set || {});
+const save = () => { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (_) {} };
+// ---------- Motivation: XP, Tagesziel, Level, Serien-Joker, Töne, Konfetti ----------
+S.xp = S.xp || 0; S.log = S.log || {}; S.modeN = S.modeN || {}; S.rec = S.rec || {};
+S.opt = Object.assign({ ziel: 20, ton: true, vib: true, theme: 'auto' }, S.opt || {});
+S.joker = S.joker || 0; S.jokerTage = S.jokerTage || [];
+const LEVEL = [[0, '🧳', 'Touriste'], [150, '🚆', 'Voyageur·se'], [400, '🎒', 'Étudiant·e Erasmus'], [800, '🗺️', 'Explorateur·rice'], [1400, '🏡', 'Habitant·e'], [2200, '🥐', 'Parisien·ne'], [3300, '🗣️', 'Bilingue'], [5000, '🎓', 'Prêt·e pour la Matura'], [7500, '🏛️', 'Académicien·ne']];
+function levelInfo(xp = S.xp) { let k = 0; LEVEL.forEach((l, i) => { if (xp >= l[0]) k = i; }); const c = LEVEL[k], n = LEVEL[k + 1];
+  return { nr: k + 1, e: c[1], n: c[2], von: c[0], bis: n ? n[0] : null, anteil: n ? (xp - c[0]) / (n[0] - c[0]) : 1 }; }
+const heuteLog = () => { const t = heute(); return S.log[t] = S.log[t] || { n: 0, r: 0, xp: 0 }; };
+let aktModus = '';
+function belohnung(ok, aktiv, halb) {
+  const L = heuteLog(), vorLvl = levelInfo().nr, vorZiel = L.n >= S.opt.ziel;
+  const xp = ok ? (aktiv ? 15 : 10) : halb ? 5 : 2;
+  L.n++; if (ok) L.r++; L.xp += xp; S.xp += xp;
+  if (aktModus) S.modeN[aktModus] = (S.modeN[aktModus] || 0) + 1;
+  ton(ok ? 'ok' : halb ? 'halb' : 'no');
+  if (levelInfo().nr > vorLvl) { const li = levelInfo(); setTimeout(() => { toast(`${li.e} Niveau ${li.nr} : <b>${li.n}</b> !`); konfetti(); ton('level', true); }, 300); }
+  else if (!vorZiel && L.n >= S.opt.ziel) { setTimeout(() => { toast('🎯 Tagesziel erreicht – bravo !'); konfetti(); ton('level', true); neuerJoker(); }, 300); }
+}
+function streakBis(t, heuteOffen) { const set = new Set([...S.tage, ...S.jokerTage]); if (heuteOffen && !set.has(t)) t--; let n = 0; while (set.has(t)) { n++; t--; } return n; }
+function neuerJoker() { const s = streak(); if (s > 0 && s % 7 === 0 && S.joker < 2 && S.jokerFuer !== heute()) { S.joker++; S.jokerFuer = heute(); save(); setTimeout(() => toast('🧊 Neuer Serien-Joker! Er rettet deine Serie, wenn du einmal einen Tag verpasst.'), 2800); } }
+function jokerEinsetzen() {
+  const t = heute(); if (!S.tage.length || S.tage.includes(t - 1) || S.jokerTage.includes(t - 1)) return;
+  const letzter = Math.max(...S.tage, ...S.jokerTage), luecke = t - 1 - letzter;
+  if (luecke >= 1 && luecke <= S.joker && streakBis(letzter) > 0) { for (let d = letzter + 1; d < t; d++) S.jokerTage.push(d); S.joker -= luecke; save(); setTimeout(() => toast(`🧊 ${luecke} Serien-Joker eingesetzt – deine Serie lebt!`), 700); }
+}
+let AC = null, tonZeit = 0, tonArt = '';
+function ton(art, immer) {
+  const jetzt = Date.now(); if (!immer && art === tonArt && jetzt - tonZeit < 150) return; tonZeit = jetzt; tonArt = art;
+  vib(art); if (!S.opt.ton) return;
+  try {
+    AC = AC || new (window.AudioContext || window.webkitAudioContext)(); if (AC.state === 'suspended') AC.resume();
+    const t0 = AC.currentTime + 0.01;
+    const noten = { ok: [[659, 0], [988, .07]], halb: [[587, 0], [659, .08]], no: [[196, 0], [165, .11]], level: [[523, 0], [659, .1], [784, .2], [1047, .32]], rekord: [[784, 0], [988, .1], [1175, .2], [1568, .32]] }[art] || [];
+    noten.forEach(([f, d]) => { const o = AC.createOscillator(), g = AC.createGain(); o.type = art === 'no' ? 'triangle' : 'sine'; o.frequency.value = f;
+      g.gain.setValueAtTime(0.0001, t0 + d); g.gain.exponentialRampToValueAtTime(art === 'no' ? 0.12 : 0.16, t0 + d + 0.012); g.gain.exponentialRampToValueAtTime(0.0001, t0 + d + (art === 'level' || art === 'rekord' ? 0.35 : 0.2));
+      o.connect(g); g.connect(AC.destination); o.start(t0 + d); o.stop(t0 + d + 0.4); });
+  } catch (_) {}
+}
+function vib(art) { if (!S.opt.vib) return; try { navigator.vibrate && navigator.vibrate({ ok: 12, halb: 20, no: [35, 45, 35], level: [30, 60, 30, 60, 80], rekord: [30, 60, 30, 60, 80] }[art] || 0); } catch (_) {} }
+function toast(html) { let el = document.getElementById('toast'); if (!el) { el = document.createElement('div'); el.id = 'toast'; document.body.appendChild(el); }
+  el.innerHTML = html; el.classList.add('da'); clearTimeout(el._t); el._t = setTimeout(() => el.classList.remove('da'), 2800); }
+function konfetti() {
+  try { if (window.matchMedia && matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (_) {}
+  const c = document.createElement('canvas'); c.id = 'konfetti'; document.body.appendChild(c);
+  const w = c.width = innerWidth, h = c.height = innerHeight, x = c.getContext('2d');
+  const farben = ['#E39A2D', '#2E8B57', '#3F8FB0', '#C2493A', '#FFD58A', '#6A4C93'];
+  const p = Array.from({ length: 130 }, () => ({ x: w / 2 + (Math.random() - .5) * 90, y: h * .3, vx: (Math.random() - .5) * 13, vy: -Math.random() * 12 - 4, r: Math.random() * 7 + 4, f: farben[Math.floor(Math.random() * 6)], a: Math.random() * 6 }));
+  let n = 0; const step = () => { x.clearRect(0, 0, w, h); p.forEach(q => { q.vy += .33; q.x += q.vx; q.y += q.vy; q.vx *= .99; q.a += .2; x.save(); x.translate(q.x, q.y); x.rotate(q.a); x.fillStyle = q.f; x.fillRect(-q.r / 2, -q.r / 4, q.r, q.r / 2); x.restore(); });
+    if (++n < 120) requestAnimationFrame(step); else c.remove(); }; step();
+}
+function themaSetzen() { const th = S.opt.theme; if (th === 'auto') document.documentElement.removeAttribute('data-theme'); else document.documentElement.setAttribute('data-theme', th); }
+themaSetzen();
+function rekordMin(key, wert) { S.rec = S.rec || {}; const alt = S.rec[key]; if (alt === undefined || wert < alt) { S.rec[key] = wert; save(); return true; } return false; }
+const zeitFmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+const TAGK = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+function wocheHtml() {
+  const t = heute(), tage = Array.from({ length: 7 }, (_, k) => t - 6 + k), werte = tage.map(d => (S.log[d] || {}).n || 0), max = Math.max(S.opt.ziel, ...werte);
+  return `<div class="woche">${tage.map((d, k) => `<div class="${d === t ? 'heute' : ''}"><b style="color:var(--ink);font-size:11px">${werte[k] || ''}</b><span style="height:${Math.max(werte[k] / max * 62, 3)}px;${werte[k] >= S.opt.ziel ? 'background:var(--ok)' : ''}"></span>${TAGK[new Date(d * 86400000).getUTCDay()]}</div>`).join('')}</div>
+    <p class="klein" style="margin-top:4px">Antworten pro Tag · <span style="color:var(--ok)">grün</span> = Tagesziel (${S.opt.ziel}) erreicht</p>`;
+}
+function ring(wert, ziel, gr = 64) { const a = Math.min(wert / ziel, 1), r = gr / 2 - 6, u = 2 * Math.PI * r;
+  return `<svg width="${gr}" height="${gr}" viewBox="0 0 ${gr} ${gr}"><circle cx="${gr / 2}" cy="${gr / 2}" r="${r}" stroke="rgba(255,255,255,.22)" stroke-width="7" fill="none"/><circle cx="${gr / 2}" cy="${gr / 2}" r="${r}" stroke="${a >= 1 ? '#7EE0A4' : '#FFD58A'}" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="${u * a} ${u}" transform="rotate(-90 ${gr / 2} ${gr / 2})"/><text x="50%" y="47%" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">${a >= 1 ? '🎯' : wert}</text><text x="50%" y="68%" text-anchor="middle" font-size="9.5" fill="rgba(255,255,255,.8)">${a >= 1 ? 'geschafft' : '/ ' + ziel}</text></svg>`; }
+
+const app = document.getElementById('app');
+const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const mischen = a => a.map(x => [Math.random(), x]).sort((p, q) => p[0] - q[0]).map(p => p[1]);
+const heute = () => { const d = new Date(); return Math.floor((d.getTime() - d.getTimezoneOffset() * 60000) / 86400000); };
+const top = () => { window.scrollTo(0, 0); app.scrollTop = 0; };
+const st = i => S.w[i] || { b: 0, d: 0, c: 0, x: 0, a: 0 };
+const status = i => { const b = st(i).b; return b === 0 ? 0 : b <= 2 ? 1 : b <= 4 ? 2 : 3; };
+const faellig = i => { const s = st(i); return s.b > 0 && s.d <= heute(); };
+const kurzDe = s => { let x = s.split(';')[0].split(' · ')[0].replace(/\s*\([^)]*\)\s*/g, ' ').trim(); return x || s; };
+const kern = s => s.replace(/\([^)]*\)/g, '').split(/ \/ | · /)[0].trim();
+
+// ---------- Spaced Repetition: ein gemeinsames Gedächtnis für alle Modi ----------
+function bewerten(i, ok, aktiv, halb) {
+  const t = heute(), s = Object.assign({ b: 0, d: 0, c: 0, x: 0, a: 0 }, S.w[i]);
+  const warFaellig = s.b === 0 || s.d <= t;
+  if (halb) { if (s.b === 0) s.b = 1; s.d = t + 1; }
+  else if (!ok) { s.b = 1; s.d = t; s.f = t; s.x++; }
+  else {
+    s.c++; if (aktiv) s.a = 1;
+    if (s.f === t) { s.d = Math.max(s.d, t + 1); }
+    else if (warFaellig) { let nb = Math.min(s.b + 1, 6); if (nb >= 5 && !s.a) nb = 4; s.b = nb; s.d = t + INT[nb]; }
+  }
+  s.l = t; S.w[i] = s;
+  if (!S.tage.includes(t)) S.tage.push(t);
+  belohnung(ok, aktiv, halb);
+  save();
+}
+function pool() {
+  return W.filter(w => (!S.set.th.length || S.set.th.includes(w.t)) && (!S.set.top || w.r <= S.set.top));
+}
+function auswahl(n, filter = () => true) {
+  const p = pool().filter(filter), t = heute();
+  const due = p.filter(w => st(w.i).b > 0 && st(w.i).d <= t).sort((a, b) => st(a.i).d - st(b.i).d || a.r - b.r);
+  const neu = p.filter(w => st(w.i).b === 0).sort((a, b) => a.r - b.r);
+  let out = due.slice(0, n), extra = false;
+  if (out.length < n) out = out.concat(neu.slice(0, n - out.length));
+  if (!out.length) { out = mischen(p).slice(0, n); extra = true; }
+  return { liste: mischen(out), extra };
+}
+const streak = () => streakBis(heute(), true);
+
+// ---------- Antworten prüfen ----------
+const norm = s => s.toLowerCase().replace(/[’‘`´]/g, "'").replace(/…/g, ' ').replace(/\s*'\s*/g, "'").replace(/\s+/g, ' ').replace(/[.!?]+$/, '').trim();
+const ohneAkz = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '');
+function varianten(fr) {
+  const alts = fr.replace(/\([^)]*\)/g, ' ').replace(/\s+/g, ' ').split(/ \/ | · |;/).map(x => norm(x)).filter(Boolean);
+  const out = new Set();
+  alts.forEach(a => {
+    const v = [a];
+    v.forEach(x => { out.add(x); out.add(x.replace(/\s(de|à|d'|qn|qc|que)(\s.*)?$/, '')); out.add(x.replace(/^ne\s/, '')); out.add(x.replace(/^(se|s')\s?/, '')); });
+  });
+  return [...out].map(x => x.trim()).filter(x => x.length > 0);
+}
+// Nomen: Artikel muss dabei sein, bestimmt oder unbestimmt ist egal (le voisin = un voisin, aber nicht nur „voisin“)
+const ART = { le: 'M', un: 'M', la: 'F', une: 'F', les: 'P', des: 'P', "l'": 'V' };
+const artTeil = s => { const m = s.match(/^(les|le|la|une|un|des)\s+|^(l')/); return m ? { k: ART[m[1] || m[2]], rest: s.slice(m[0].length).trim() } : null; };
+const artPasst = (a, b) => a === b || (a === 'V' && (b === 'M' || b === 'F')) || (b === 'V' && (a === 'M' || a === 'F'));
+function gleich(v, l, f) {
+  if (f(v) === f(l)) return true;
+  const a = artTeil(l), b = artTeil(v);
+  return !!(a && b && f(a.rest) === f(b.rest) && artPasst(a.k, b.k));
+}
+function pruefe(eingabe, loes) {
+  const v = norm(eingabe); if (!v) return 'no';
+  if (loes.some(l => gleich(v, l, x => x))) return 'ok';
+  if (loes.some(l => gleich(v, l, ohneAkz))) return 'fast';
+  return 'no';
+}
+
+
+// ---------- Nur ein Teil der Übersetzung abfragen ----------
+const splitTop = (s, sep) => { const out = []; let d = 0, cur = '';
+  for (let k = 0; k < s.length; k++) { const c = s[k]; if (c === '(') d++; if (c === ')') d--;
+    if (d === 0 && s.startsWith(sep, k)) { out.push(cur); cur = ''; k += sep.length - 1; } else cur += c; }
+  out.push(cur); return out.map(x => x.trim()).filter(Boolean); };
+const deKeys = de => new Set(de.replace(/\([^)]*\)/g, '').split(/\s*(?:;|,| · | \/ )\s*/).map(x => x.trim().toLowerCase()).filter(Boolean));
+const DEIDX = {}; W.forEach(w => deKeys(w.de).forEach(k => (DEIDX[k] = DEIDX[k] || []).push(w.i)));
+const gleicheBedeutung = (a, b) => { const kb = deKeys(b); return [...deKeys(a)].some(k => kb.has(k)); };
+function teil(w) {
+  const fr = splitTop(w.fr, ' · '), de = splitTop(w.de, ' · ');
+  const passt = fr.length === de.length, k = passt ? Math.floor(Math.random() * fr.length) : 0;
+  let f = fr[k], d = passt ? de[k] : w.de.replace(/\s*·\s*/g, '; ');
+  const fs = splitTop(f, ' / '), ds = splitTop(d, ' / ');
+  let loes = passt ? varianten(f) : varianten(w.fr);
+  if (fs.length > 1 && ds.length === fs.length) { const j = Math.floor(Math.random() * fs.length); f = fs[j]; d = ds[j]; loes = varianten(f); }
+  // andere Wörter mit derselben Bedeutung gelten auch (z. B. das Jahr = l’an / l’année)
+  const haupt = loes, alt = [], s = new Set(loes);
+  deKeys(d).forEach(k => (DEIDX[k] || []).forEach(i => { if (i !== w.i) { alt.push(W[i].fr); varianten(W[i].fr).forEach(v => s.add(v)); } }));
+  return { de: d, fr: f, loes: [...s], haupt, alt: [...new Set(alt)] };
+}
+// ---------- Startseite ----------
+function donut(z) {
+  const tot = z.reduce((a, b) => a + b, 0) || 1; let a0 = -Math.PI / 2, p = '';
+  z.forEach((v, k) => { if (!v) return; const a1 = a0 + v / tot * Math.PI * 2; const large = a1 - a0 > Math.PI ? 1 : 0;
+    const x0 = 56 + 46 * Math.cos(a0), y0 = 56 + 46 * Math.sin(a0), x1 = 56 + 46 * Math.cos(a1 - 0.0001), y1 = 56 + 46 * Math.sin(a1 - 0.0001);
+    p += `<path d="M${x0} ${y0} A46 46 0 ${large} 1 ${x1} ${y1}" stroke="${STAT[k].hex}" stroke-width="16" fill="none"/>`; a0 = a1; });
+  return `<svg viewBox="0 0 112 112" width="112" height="112">${p}<text x="56" y="54" text-anchor="middle" font-size="22" font-weight="bold" style="fill:var(--pet)">${Math.round(z[3] / tot * 100)} %</text><text x="56" y="72" text-anchor="middle" font-size="10" style="fill:var(--grau)">maîtrisés</text></svg>`;
+}
+const MODI = [
+  { id: 'karten', e: '🗂️', n: 'Cartes', d: 'Karteikarten umdrehen und selbst einschätzen', tag: 'classique' },
+  { id: 'qcm', e: '✅', n: 'QCM', d: 'Multiple Choice – die richtige Bedeutung wählen', tag: 'classique' },
+  { id: 'schreiben', e: '✍️', n: 'Écrire', d: 'Deutsch sehen, Französisch schreiben', tag: 'actif', akt: 1 },
+  { id: 'luecke', e: '🧩', n: 'Phrase à trous', d: 'Das Wort im Beispielsatz ergänzen', tag: 'actif', akt: 1 },
+  { id: 'memory', e: '🃏', n: 'Memory', d: 'Paare finden: Französisch – Deutsch', tag: 'jeu', spiel: 1 },
+  { id: 'runner', e: '🚇', n: 'Métro Rush', d: 'Durch das richtige Tor laufen – immer schneller!', tag: 'jeu', spiel: 1 },
+  { id: 'rooms', e: '🔐', n: 'Letter Rooms', d: 'Aus Buchstaben das Wort bauen und aus 5 Räumen entkommen', tag: 'jeu actif', spiel: 1, akt: 1 },
+  { id: 'astro', e: '☄️', n: 'Astéroïdes', d: 'Wort tippen, bevor der Asteroid einschlägt – Level für Level schneller', tag: 'jeu actif', spiel: 1, akt: 1 },
+  { id: 'motus', e: '🟩', n: 'Le Mot du jour', d: 'Jeden Tag ein Rätselwort wie bei Wordle – ohne Hinweis, für die ganze Klasse gleich', tag: 'jeu actif', spiel: 1, akt: 1 },
+];
+// ---------- Lernstand sichern / laden (als Code) ----------
+const b64u = bytes => { let s = ''; for (let k = 0; k < bytes.length; k += 8192) s += String.fromCharCode.apply(null, bytes.subarray(k, k + 8192)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); };
+const unb64u = str => { const s = atob(str.replace(/-/g, '+').replace(/_/g, '/')); return Uint8Array.from(s, c => c.charCodeAt(0)); };
+async function packen() {
+  const k = JSON.parse(JSON.stringify(S)), t0 = heute();
+  k.w = Object.entries(S.w).map(([i, s]) => [+i, s.b || 0, (s.d || 0) - t0, s.c || 0, s.x || 0, s.a ? 1 : 0, s.l ? s.l - t0 : 0].join('.')).join(',');
+  k.log = Object.entries(S.log || {}).filter(([d]) => +d > t0 - 30).map(([d, l]) => [d - t0, l.n, l.r, l.xp].join('.')).join(',');
+  k.t0 = t0; k.v = 1;
+  const json = JSON.stringify(k);
+  if (window.CompressionStream) { try { const cs = new Blob([json]).stream().pipeThrough(new CompressionStream('deflate-raw')); return 'VM1' + b64u(new Uint8Array(await new Response(cs).arrayBuffer())); } catch (_) {} }
+  return 'VM0' + b64u(new TextEncoder().encode(json));
+}
+async function entpacken(code) {
+  code = (code || '').replace(/\s+/g, ''); const art = code.slice(0, 3), roh = unb64u(code.slice(3)); let json;
+  if (art === 'VM1') { const ds = new Blob([roh]).stream().pipeThrough(new DecompressionStream('deflate-raw')); json = await new Response(ds).text(); }
+  else if (art === 'VM0') json = new TextDecoder().decode(roh); else throw new Error('kein Code');
+  const k = JSON.parse(json), t0 = k.t0, w = {}, log = {};
+  (k.w || '').split(',').filter(Boolean).forEach(z => { const [i, b, d, c, x, a, l] = z.split('.').map(Number); w[i] = { b, d: d + t0, c, x, a, l: l ? l + t0 : 0 }; });
+  (k.log || '').split(',').filter(Boolean).forEach(z => { const [d, n, r, xp] = z.split('.').map(Number); log[d + t0] = { n, r, xp }; });
+  k.w = w; k.log = log; delete k.t0; delete k.v; return k;
+}
+function sicherung() {
+  vollbild(false); top();
+  app.innerHTML = kopf('💾 Lernstand sichern') + `<div class="karte"><p>Dein Lernstand ist nur auf diesem Gerät gespeichert. Mit einem <b>Sicherungscode</b> holst du ihn jederzeit zurück – auch auf einem neuen Handy oder wenn der Browser ihn gelöscht hat.</p></div>
+   <h3>1 · Code erstellen</h3><div class="karte"><button class="btn" id="mach" style="margin-top:0">🔑 Sicherungscode erstellen</button><div id="codebox"></div></div>
+   <h3>2 · Lernstand laden</h3><div class="karte"><p class="klein">Füge hier deinen Code ein:</p><textarea id="ein2" rows="3" style="width:100%;margin-top:6px;font:inherit;font-size:13px;padding:10px;border-radius:10px;border:2px solid var(--linie);background:var(--feld);color:var(--ink)" placeholder="VM1…"></textarea>
+     <button class="btn zwei" id="lade">📥 Lernstand laden</button><div id="ladeinfo" class="klein" style="margin-top:6px"></div></div>`;
+  bindZur();
+  document.getElementById('mach').onclick = async () => {
+    const code = await packen(); S.gesichert = heute(); save();
+    document.getElementById('codebox').innerHTML = `<textarea readonly rows="4" id="codefeld" style="width:100%;margin-top:10px;font-size:12px;padding:10px;border-radius:10px;border:2px solid var(--ok);background:var(--feld);color:var(--ink);word-break:break-all">${code}</textarea>
+      <div class="modes" style="margin-top:8px"><button class="btn" id="kop" style="margin:0">📋 Kopieren</button><button class="btn amb" id="teil" style="margin:0">📤 An mich schicken</button></div>
+      <p class="klein" style="margin-top:8px">Speichere den Code z. B. in deiner Notizen-App oder schick ihn dir selbst. Erstelle ab und zu einen neuen Code – er enthält immer den Stand von heute.</p>`;
+    document.getElementById('kop').onclick = async () => { const f = document.getElementById('codefeld'); try { await navigator.clipboard.writeText(code); } catch (_) { f.select(); try { document.execCommand('copy'); } catch (__) {} } document.getElementById('kop').textContent = '✔ Kopiert'; };
+    document.getElementById('teil').onclick = async () => { try { if (navigator.share) await navigator.share({ title: 'Vocabulaire Matura – Sicherungscode', text: code }); else { await navigator.clipboard.writeText(code); document.getElementById('teil').textContent = '✔ Kopiert'; } } catch (_) {} };
+  };
+  document.getElementById('lade').onclick = async () => {
+    const info = document.getElementById('ladeinfo');
+    try {
+      const k = await entpacken(document.getElementById('ein2').value);
+      const n = Object.keys(k.w || {}).length;
+      if (!confirm(`Code gefunden: ${k.name || 'ohne Namen'}, ${n} geübte Wörter, ${k.xp || 0} XP.\nDein aktueller Lernstand auf diesem Gerät wird dadurch ersetzt. Fortfahren?`)) return;
+      S = Object.assign(leer(), k); S.set = Object.assign(leer().set, k.set || {}); S.opt = Object.assign({ ziel: 20, ton: true, vib: true, theme: 'auto' }, k.opt || {});
+      S.log = S.log || {}; S.rec = S.rec || {}; S.modeN = S.modeN || {}; S.jokerTage = S.jokerTage || []; S.joker = S.joker || 0; S.xp = S.xp || 0;
+      save(); themaSetzen(); toast('✔ Lernstand geladen – willkommen zurück!'); konfetti(); start();
+    } catch (e) { info.style.color = 'var(--no)'; info.textContent = 'Das ist kein gültiger Code. Bitte den ganzen Code einfügen (beginnt mit VM).'; }
+  };
+}
+try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (_) {}
+function rekordText(id) {
+  const r = S.rec || {};
+  if (id === 'runner' && r.runner) return `🏆 Rekord ⭐ ${r.runner}`;
+  if (id === 'astro' && r.astro) return `🏆 Rekord ⭐ ${r.astro}`;
+  if (id === 'memory' && r.memory !== undefined) return `🏆 Rekord ${r.memory} Coups`;
+  if (id === 'rooms' && r.rooms !== undefined) return `🏆 Rekord ${zeitFmt(r.rooms)}`;
+  if (id === 'motus' && S.mot && S.mot.stat) { const b = Object.keys(S.mot.stat).filter(k => k !== 'x').map(Number); if (b.length) return `🏆 Bestwert ${Math.min(...b)}/6 · Serie ${S.mot.serie || 0}`; }
+  return '';
+}
+const GRUPPEN = [['📚 Apprendre', ['karten', 'qcm']], ['✍️ Écrire', ['schreiben', 'luecke', 'rooms']], ['🎮 Jouer', ['memory', 'runner', 'astro', 'motus']]];
+function start() {
+  vollbild(false); top();
+  if (!S.name) {
+    app.innerHTML = `<p class="klein">Französisch-Matura B1</p><h1>Vocabulaire Matura</h1>
+    <div class="karte"><p>Die <b>574 wichtigsten Wörter</b> aus 34 Matura-Aufgabenheften – mit 9 Lernmodi, vom Karteikärtchen bis zum Spiel.</p></div>
+    <div class="karte"><b>💡 So bleibt alles im Langzeitgedächtnis</b><p style="margin-top:6px;font-size:14.5px">Jedes Wort hat eine <b>Stufe von 0 bis 6</b>. Weißt du es, steigt es eine Stufe und kommt erst später wieder: nach <b>1, 2, 4, 8, 16, 32 Tagen</b>. Weißt du es nicht, fällt es auf Stufe 1 zurück und kommt noch heute wieder. Alle Modi schreiben in <b>dasselbe Gedächtnis</b>.</p></div>
+    <label class="klein" for="nm">Ton prénom :</label><input type="text" id="nm" maxlength="24" autocomplete="off" placeholder="Prénom" style="margin-top:6px" autofocus>
+    <button class="btn" id="go" disabled>C’est parti !</button>
+    <button class="btn zwei" id="hab">💾 Ich habe schon einen Sicherungscode</button>`;
+    const nm = document.getElementById('nm'), go = document.getElementById('go');
+    nm.oninput = () => go.disabled = !nm.value.trim(); fokus(nm);
+    nm.onkeydown = e => { if (e.key === 'Enter' && nm.value.trim()) go.click(); };
+    go.onclick = () => { S.name = nm.value.trim(); save(); start(); };
+    document.getElementById('hab').onclick = sicherung;
+    return;
+  }
+  const p = pool(), z = [0, 0, 0, 0]; p.forEach(w => z[status(w.i)]++);
+  const due = p.filter(w => faellig(w.i)).length;
+  const li = levelInfo(), L = S.log[heute()] || { n: 0, xp: 0 }, st = streak();
+  const letzter = MODI.find(m => m.id === S.letzterModus) || MODI.find(m => m.id === 'qcm');
+  const mot = S.mot && S.mot.heute && S.mot.heute.tag === heute() ? S.mot.heute : null, motFertig = mot && mot.fertig;
+  const kachel = m => { const rk = rekordText(m.id); return `<button class="mode ${m.spiel ? 'spiel' : ''}" data-m="${m.id}"><span class="tag ${m.akt ? 'akt' : ''}">${m.tag}</span><div class="e">${m.e}</div><div class="n">${m.n}</div><div class="d">${m.d}</div>${rk ? `<div class="rek">${rk}</div>` : ''}</button>`; };
+  app.innerHTML = `<div class="zeile"><div><p class="klein">Salut ${esc(S.name)} !</p><h1 style="font-size:24px">Vocabulaire Matura</h1></div><button class="chip" id="themaBtn" title="Hell / Dunkel" style="font-size:18px;padding:6px 10px">${S.opt.theme === 'dark' ? '☀️' : S.opt.theme === 'light' ? '🌙' : '🌓'}</button></div>
+  <div class="held">
+    <div class="lvl"><div class="abz">${li.e}</div><div style="flex:1;min-width:0"><div class="klein">Niveau ${li.nr}</div><b style="font-size:18px">${li.n}</b>
+      <div class="xpbar"><div style="width:${Math.round(li.anteil * 100)}%"></div></div><div class="klein" style="margin-top:3px">${li.bis ? `${S.xp} / ${li.bis} XP bis zum nächsten Niveau` : `${S.xp} XP – höchstes Niveau!`}</div></div>
+      <div style="text-align:center">${ring(L.n, S.opt.ziel)}<div class="klein" style="font-size:11px">Tagesziel</div></div></div>
+    <div class="pillen"><span class="pille">🔥 ${st} Tag${st === 1 ? '' : 'e'}</span>${S.joker ? `<span class="pille">🧊 ${S.joker} Joker</span>` : ''}<span class="pille">📌 ${due} fällig</span><span class="pille">⭐ ${L.xp || 0} XP heute</span></div>
+    <button class="btn" data-m="${letzter.id}">▶ ${due ? `${due} Wörter wiederholen` : 'Weiterlernen'} · ${letzter.e} ${letzter.n}</button>
+  </div>
+  ${Object.keys(S.w).length >= 10 && (!S.gesichert || heute() - S.gesichert >= 7) ? `<button class="mode" id="erin" style="width:100%;min-height:0;display:flex;gap:12px;align-items:center;margin-bottom:8px;border-color:var(--ambre)"><span style="font-size:28px">💾</span><span><b>Sichere deinen Lernstand</b><br><span class="klein">${S.gesichert ? `Letzte Sicherung vor ${heute() - S.gesichert} Tagen` : 'Noch nie gesichert'} – dauert 10 Sekunden</span></span></button>` : ''}
+  <button class="mode spiel" data-m="motus" style="width:100%;min-height:0;display:flex;gap:12px;align-items:center"><span style="font-size:30px">🟩</span><span><b style="font-size:16px">${motFertig ? 'Mot du jour gelöst ✔' : 'Le Mot du jour wartet!'}</b><br><span class="klein">${motFertig ? `Serie: ${S.mot.serie || 0} Tag(e) · morgen gibt es ein neues Wort` : 'Ein Rätselwort pro Tag – dasselbe für die ganze Klasse'}</span></span></button>
+  ${GRUPPEN.map(([titel, ids]) => `<h3>${titel}</h3><div class="gruppe">${ids.map(id => kachel(MODI.find(m => m.id === id))).join('')}</div>`).join('')}
+  <h3>📊 Ma semaine</h3>
+  <div class="karte">${wocheHtml()}
+    <div class="stat" style="margin-top:12px">${donut(z)}<div class="leg">${STAT.map((s, k) => `<div><i style="background:${s.c}"></i><b>${z[k]}</b> ${s.n}</div>`).join('')}</div></div>
+    <details class="set" style="margin-top:10px"><summary>Progrès par thème</summary>${TH.map((t, k) => { const Lw = p.filter(w => w.t === k); if (!Lw.length) return ''; const q = [0, 0, 0, 0]; Lw.forEach(w => q[status(w.i)]++);
+      return `<div class="thema"><div class="t"><span>${esc(t[0])}</span><span class="klein">${q[3]} / ${Lw.length}</span></div><div class="leiste">${[3, 2, 1].map(s => `<span style="width:${q[s] / Lw.length * 100}%;background:${STAT[s].c}"></span>`).join('')}</div></div>`; }).join('')}</details>
+  </div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:6px"><button class="btn zwei" id="liste" style="margin:0;font-size:14.5px;padding:12px 4px">📖 Mes mots</button><button class="btn zwei" id="bil" style="margin:0;font-size:14.5px;padding:12px 4px">📸 Bilan</button><button class="btn zwei" id="sich" style="margin:0;font-size:14.5px;padding:12px 4px">💾 Sichern</button></div>
+  <div class="karte" style="margin-top:14px"><details class="set" id="einst"><summary>⚙️ Réglages</summary>
+    <p class="klein" style="margin:10px 0 6px">🎯 Tagesziel (Antworten pro Tag)</p><div class="chips" id="zlc">${[[10, '10 · locker'], [20, '20 · normal'], [35, '35 · ehrgeizig'], [50, '50 · Matura-Profi']].map(([v, l]) => `<button class="chip ${S.opt.ziel === v ? 'an' : ''}" data-v="${v}">${l}</button>`).join('')}</div>
+    <p class="klein" style="margin:12px 0 6px">Thèmes (nichts gewählt = alle)</p><div class="chips" id="thc">${TH.map((t, k) => `<button class="chip ${S.set.th.includes(k) ? 'an' : ''}" data-t="${k}">${esc(t[0])}</button>`).join('')}</div>
+    <p class="klein" style="margin:12px 0 6px">Mots (nach Häufigkeit)</p><div class="chips" id="tpc">${[[100, 'Top 100'], [250, 'Top 250'], [0, 'Tous (574)']].map(([v, l]) => `<button class="chip ${S.set.top === v ? 'an' : ''}" data-v="${v}">${l}</button>`).join('')}</div>
+    <p class="klein" style="margin:12px 0 6px">Mots par séance</p><div class="chips" id="lnc">${[10, 15, 20, 30].map(v => `<button class="chip ${S.set.len === v ? 'an' : ''}" data-v="${v}">${v}</button>`).join('')}</div>
+    <p class="klein" style="margin:12px 0 6px">Sens (QCM, Cartes)</p><div class="chips" id="drc">${[['fr', 'Français → Deutsch'], ['de', 'Deutsch → Français'], ['mix', 'Mélangé']].map(([v, l]) => `<button class="chip ${S.set.dir === v ? 'an' : ''}" data-v="${v}">${l}</button>`).join('')}</div>
+    <p class="klein" style="margin:12px 0 6px">Darstellung</p><div class="chips" id="thm">${[['auto', '🌓 wie Handy'], ['light', '☀️ hell'], ['dark', '🌙 dunkel']].map(([v, l]) => `<button class="chip ${S.opt.theme === v ? 'an' : ''}" data-v="${v}">${l}</button>`).join('')}</div>
+    <div class="schalter" style="margin-top:12px"><span>🔊 Töne</span><button class="chip ${S.opt.ton ? 'an' : ''}" id="tonBtn">${S.opt.ton ? 'an' : 'aus'}</button></div>
+    <div class="schalter"><span>📳 Vibration</span><button class="chip ${S.opt.vib ? 'an' : ''}" id="vibBtn">${S.opt.vib ? 'an' : 'aus'}</button></div>
+  </details></div>
+  <details class="karte set" style="margin-top:14px"><summary>💡 Comment ça marche ? / So funktioniert’s</summary><p style="margin-top:8px;font-size:14px">Jedes Wort hat eine <b>Stufe 0–6</b>. Richtig → eine Stufe höher, nächste Abfrage nach <b>1, 2, 4, 8, 16, 32 Tagen</b>. Falsch → zurück auf Stufe 1, das Wort kommt heute nochmal. Ein Wort, das noch nicht fällig ist, steigt nicht weiter – Wiederholen hilft nur mit Abstand! Stufe 5–6 („maîtrisé“) erreichst du nur, wenn du das Wort mindestens einmal <b>selbst geschrieben</b> hast.</p>
+  <p style="margin-top:8px;font-size:14px"><b>XP:</b> richtig 10, selbst geschrieben 15, knapp 5, falsch 2 (Üben zählt auch!). <b>Serien-Joker 🧊:</b> Nach je 7 Tagen in Folge bekommst du einen (max. 2). Verpasst du einen Tag, rettet er automatisch deine Serie. Alles wird auf diesem Gerät gespeichert.</p>
+  <p class="klein" style="margin-top:8px"><a href="#" id="reset" style="color:var(--grau)">Alles zurücksetzen</a></p></details>`;
+  app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => MODUS[b.dataset.m]());
+  const neu = () => { save(); start(); document.getElementById('einst').open = true; document.getElementById('einst').scrollIntoView({ block: 'start' }); };
+  app.querySelectorAll('#zlc .chip').forEach(b => b.onclick = () => { S.opt.ziel = +b.dataset.v; neu(); });
+  app.querySelectorAll('#thc .chip').forEach(b => b.onclick = () => { const k = +b.dataset.t; S.set.th = S.set.th.includes(k) ? S.set.th.filter(x => x !== k) : [...S.set.th, k]; neu(); });
+  app.querySelectorAll('#tpc .chip').forEach(b => b.onclick = () => { S.set.top = +b.dataset.v; neu(); });
+  app.querySelectorAll('#lnc .chip').forEach(b => b.onclick = () => { S.set.len = +b.dataset.v; neu(); });
+  app.querySelectorAll('#drc .chip').forEach(b => b.onclick = () => { S.set.dir = b.dataset.v; neu(); });
+  app.querySelectorAll('#thm .chip').forEach(b => b.onclick = () => { S.opt.theme = b.dataset.v; themaSetzen(); neu(); });
+  document.getElementById('tonBtn').onclick = () => { S.opt.ton = !S.opt.ton; if (S.opt.ton) ton('ok', true); neu(); };
+  document.getElementById('vibBtn').onclick = () => { S.opt.vib = !S.opt.vib; if (S.opt.vib) vib('ok'); neu(); };
+  document.getElementById('themaBtn').onclick = () => { const dunkel = document.documentElement.dataset.theme === 'dark' || (S.opt.theme === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+    S.opt.theme = dunkel ? 'light' : 'dark'; themaSetzen(); save(); start(); };
+  document.getElementById('liste').onclick = liste;
+  document.getElementById('bil').onclick = bilan;
+  document.getElementById('sich').onclick = sicherung;
+  const erin = document.getElementById('erin'); if (erin) erin.onclick = sicherung;
+  document.getElementById('reset').onclick = e => { e.preventDefault(); if (confirm('Wirklich den ganzen Lernstand löschen?')) { S = leer(); S.xp = 0; S.log = {}; S.modeN = {}; S.rec = {}; S.opt = { ziel: 20, ton: true, vib: true, theme: 'auto' }; S.joker = 0; S.jokerTage = []; save(); themaSetzen(); start(); } };
+}
+function kopf(titel, info) {
+  if (document.body.classList.contains('voll')) return `<div class="kopfzeile"><button class="zur" id="zur" aria-label="Zurück">✕</button><h2>${titel}</h2></div>${info ? `<p class="klein" style="line-height:1.3">${info}</p>` : ''}`;
+  return `<button class="zur" id="zur">← Accueil</button><h2>${titel}</h2>${info ? `<p class="klein">${info}</p>` : ''}`;
+}
+// ---------- Vollbild für alle Modi: passt sich an den sichtbaren Bereich (über der Handy-Tastatur) an ----------
+try { if (window.self !== window.top) document.body.classList.add('eingebettet'); } catch (_) { document.body.classList.add('eingebettet'); }
+function vollbild(an) { document.body.classList.toggle('voll', an); passeVoll(); }
+function passeVoll() {
+  const vv = window.visualViewport, voll = document.body.classList.contains('voll');
+  app.style.height = voll ? (vv ? vv.height : window.innerHeight) + 'px' : '';
+  app.style.top = voll && vv ? vv.offsetTop + 'px' : '';
+  window.dispatchEvent(new Event('vollgroesse'));
+}
+if (window.visualViewport) { window.visualViewport.addEventListener('resize', passeVoll); window.visualViewport.addEventListener('scroll', passeVoll); }
+window.addEventListener('resize', passeVoll);
+const bindZur = () => { const z = document.getElementById('zur'); if (z) z.onclick = () => { stopRunner(); start(); }; };
+function leerHinweis() {
+  app.innerHTML = kopf('Keine passenden Wörter') + `<div class="karte">Mit den gewählten Einstellungen gibt es für diesen Modus keine Wörter. Wähle mehr Themen aus.</div>`; bindZur();
+}
+function ende(titel, erg, extra, nochmal) {
+  vollbild(false); top();
+  if (/Rekord/.test(titel)) setTimeout(() => { konfetti(); ton('rekord', true); }, 200);
+  const ok = erg.filter(x => x.ok).length;
+  app.innerHTML = kopf(titel) + `<div class="karte" style="text-align:center"><div style="font-size:46px">${!erg.length ? '💪' : ok === erg.length ? '🏆' : ok >= erg.length * .7 ? '⭐' : '💪'}</div>
+   <h2>${erg.length ? `${ok} / ${erg.length} du premier coup` : 'Keine Wörter geschafft – nochmal!'}</h2><p class="klein" style="margin-top:4px">${extra ? 'Extra-Training: Heute war nichts mehr fällig – diese Runde verändert die Stufen nicht.' : 'Dein Lernstand ist gespeichert. Falsche Wörter kommen heute nochmal dran.'}</p></div>
+   <div class="karte"><table class="liste">${erg.map(x => `<tr><td>${x.ok ? '✅' : '❌'}</td><td><b>${esc(W[x.i].fr)}</b></td><td>${esc(kurzDe(W[x.i].de))}</td><td style="white-space:nowrap"><span class="dot" style="background:${STAT[status(x.i)].c}"></span> ${st(x.i).b}</td></tr>`).join('')}</table></div>
+   <button class="btn amb" id="nochmal">Encore une séance</button><button class="btn zwei" id="home">Accueil</button>`;
+  bindZur(); document.getElementById('nochmal').onclick = () => { vollbild(true); nochmal(); }; document.getElementById('home').onclick = start;
+}
+const fortschritt = (k, n) => `<div class="fort"><span>${k} / ${n}</span><span></span></div><div class="pbar"><div style="width:${k / n * 100}%"></div></div>`;
+
+// ---------- Session mit Wiederholung falscher Wörter ----------
+function session(liste, zeige, titel, extra, nochmal) {
+  const queue = liste.map(w => w.i), erst = {}, erg = [], nochmal_n = {};
+  let fertig = 0; const total = liste.length;
+  const weiter = () => {
+    if (!queue.length) return ende(titel, erg, extra, nochmal);
+    const i = queue.shift(); window.__cur = i;
+    zeige(W[i], { k: fertig, n: total, wieder: i in erst }, (ok, aktiv, halb) => {
+      if (!(i in erst)) { erst[i] = ok; erg.push({ i, ok }); }
+      bewerten(i, ok, aktiv, halb);
+      nochmal_n[i] = (nochmal_n[i] || 0) + 1;
+      if (!ok && !halb && nochmal_n[i] <= 2) queue.splice(Math.min(3, queue.length), 0, i); else fertig++;
+    }, weiter);
+  };
+  weiter();
+}
+const richtung = () => S.set.dir === 'mix' ? (Math.random() < .5 ? 'fr' : 'de') : S.set.dir;
+
+// ---------- Modus: Karteikarten ----------
+function karten() {
+  const { liste, extra } = auswahl(S.set.len); if (!liste.length) return leerHinweis();
+  session(liste, (w, f, rate, weiter) => {
+    top(); const d = richtung();
+    const vorne = d === 'fr' ? `<div class="prompt">${esc(w.fr)}</div><div class="sub">${esc(TH[w.t][0])}</div>` : `<div class="prompt" style="font-size:23px">${esc(w.de)}</div><div class="sub">Wie heißt das auf Französisch?</div>`;
+    const hinten = `<div class="prompt" style="font-size:${d === 'fr' ? 22 : 26}px">${esc(d === 'fr' ? w.de : w.fr)}</div><div class="bsp">${esc(w.ex)}</div>`;
+    app.innerHTML = kopf('🗂️ Cartes') + fortschritt(f.k, f.n) + (f.wieder ? '<p class="klein" style="color:var(--no)">🔁 Noch einmal</p>' : '') +
+      `<div class="flip" id="fl"><div class="in"><div class="s">${vorne}<p class="klein" style="margin-top:14px">Tippen zum Umdrehen</p></div><div class="s b">${hinten}</div></div></div>
+      <div id="bt"><button class="btn" id="um">Retourner la carte</button></div>`;
+    bindZur();
+    const fl = document.getElementById('fl');
+    const zeigeBt = () => { fl.classList.add('um'); document.getElementById('bt').innerHTML = `<p class="klein" style="text-align:center;margin-bottom:6px">Wusstest du es?</p><div class="drei"><button class="btn" style="background:var(--no)" data-r="0">✗ Pas encore</button><button class="btn amb" data-r="1">~ Presque</button><button class="btn" style="background:var(--ok)" data-r="2">✓ Je savais</button></div>`;
+      document.querySelectorAll('[data-r]').forEach(b => b.onclick = () => { const r = +b.dataset.r; rate(r === 2, false, r === 1); weiter(); }); };
+    fl.onclick = zeigeBt; document.getElementById('um').onclick = zeigeBt;
+  }, 'Cartes', extra, karten);
+}
+// ---------- Modus: QCM ----------
+function qcm() {
+  const { liste, extra } = auswahl(S.set.len); if (!liste.length) return leerHinweis();
+  session(liste, (w, f, rate, weiter) => {
+    top(); const d = richtung();
+    const frei = x => x.i !== w.i && !gleicheBedeutung(x.de, w.de) && !andere.some(a => gleicheBedeutung(a.de, x.de));
+    const andere = [];
+    mischen(W.filter(x => x.t === w.t)).forEach(x => { if (andere.length < 3 && frei(x)) andere.push(x); });
+    mischen(W).forEach(x => { if (andere.length < 3 && frei(x)) andere.push(x); });
+    const opts = mischen([w, ...andere]);
+    const txt = x => d === 'fr' ? kurzDe(x.de) : x.fr;
+    app.innerHTML = kopf('✅ QCM') + fortschritt(f.k, f.n) + `<div class="karte">${f.wieder ? '<p class="klein" style="color:var(--no)">🔁 Noch einmal</p>' : ''}
+      <div class="prompt" style="${d === 'de' ? 'font-size:22px' : ''}">${esc(d === 'fr' ? w.fr : w.de)}</div><div class="sub">${d === 'fr' ? 'Was bedeutet das?' : 'Wie heißt das auf Französisch?'}</div>
+      <div style="margin-top:10px">${opts.map(o => `<button class="opt" data-i="${o.i}">${esc(txt(o))}</button>`).join('')}</div><div id="fb"></div></div>`;
+    bindZur();
+    app.querySelectorAll('.opt').forEach(b => b.onclick = () => {
+      const ok = +b.dataset.i === w.i;
+      app.querySelectorAll('.opt').forEach(x => { x.disabled = true; if (+x.dataset.i === w.i) x.classList.add('r'); }); if (!ok) b.classList.add('f');
+      rate(ok, false);
+      document.getElementById('fb').innerHTML = `<div class="fb ${ok ? 'ok' : 'no'}">${ok ? '✔ <b>Bravo !</b>' : '✘ <b>Pas encore.</b>'} <b>${esc(w.fr)}</b> = ${esc(w.de)}<div class="bsp">${esc(w.ex)}</div></div><button class="btn" id="w">Continuer →</button>`;
+      document.getElementById('w').onclick = weiter; document.getElementById('w').focus({ preventScroll: true });
+    });
+  }, 'QCM', extra, qcm);
+}
+// ---------- Tipp-Eingabe (gemeinsam für Écrire und Phrase à trous) ----------
+function eingabe(ziel, onCheck) {
+  ziel.innerHTML = `<input type="text" id="ein" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="Écris en français" autofocus>
+   <div class="akz">${['é', 'è', 'ê', 'à', 'â', 'ç', 'ù', 'û', 'î', 'ô', 'œ', '’'].map(c => `<button data-c="${c}">${c}</button>`).join('')}</div>
+   <div class="modes" style="margin-top:8px"><button class="btn zwei" id="tipp" style="margin:0">💡 Indice</button><button class="btn" id="pr" style="margin:0" disabled>Vérifier</button></div>`;
+  const e = document.getElementById('ein'), pr = document.getElementById('pr');
+  e.oninput = () => pr.disabled = !e.value.trim();
+  ziel.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { const p = e.selectionStart ?? e.value.length; e.value = e.value.slice(0, p) + b.dataset.c + e.value.slice(e.selectionEnd ?? p); e.focus(); e.setSelectionRange(p + 1, p + 1); e.oninput(); });
+  e.onkeydown = ev => { if (ev.key === 'Enter' && !pr.disabled) pr.click(); };
+  let tipps = 0; document.getElementById('tipp').onclick = () => { tipps++; onCheck(null, tipps); };
+  pr.onclick = () => onCheck(e.value, tipps);
+  // Tastatur offen halten: Knöpfe nehmen dem Eingabefeld den Fokus nicht weg
+  ziel.querySelectorAll('button').forEach(b => b.addEventListener('pointerdown', ev => ev.preventDefault()));
+  fokus(e);
+  return e;
+}
+// Fokus sofort setzen (im selben Tipp/Klick – sonst öffnet das Handy die Tastatur nicht), zur Sicherheit nochmal kurz danach
+function fokus(el) { try { el.focus({ preventScroll: true }); } catch (_) {} setTimeout(() => { if (document.activeElement !== el && document.body.contains(el)) { try { el.focus({ preventScroll: true }); } catch (_) {} } }, 80); }
+// Nach der Kontrolle: Feld bleibt fokussiert, Enter (oder „Continuer“) geht weiter
+function nachKontrolle(inp, weiter) {
+  inp.readOnly = true;
+  // „Vérifier“ wird an derselben Stelle zu „Continuer“ – kein Scrollen, Tastatur bleibt offen
+  const pr = document.getElementById('pr'), tp = document.getElementById('tipp');
+  pr.disabled = false; pr.textContent = 'Continuer →'; pr.style.background = 'var(--ambre)'; pr.style.color = '#2a1a00';
+  pr.onclick = weiter;
+  if (tp) tp.disabled = true;
+  inp.onkeydown = ev => { if (ev.key === 'Enter') { ev.preventDefault(); weiter(); } };
+  fokus(inp);
+  // Satz steht ohnehin in der Rückmeldung → Aufgabe ausblenden, damit „Continuer“ über der Tastatur bleibt
+  document.querySelectorAll('.vorher').forEach(el => el.style.display = 'none');
+  const unten = () => { app.scrollTop = app.scrollHeight; try { pr.scrollIntoView({ block: 'end' }); } catch (_) {} };
+  unten(); setTimeout(unten, 60); setTimeout(unten, 300);
+}
+function schreiben() {
+  const { liste, extra } = auswahl(S.set.len); if (!liste.length) return leerHinweis();
+  session(liste, (w, f, rate, weiter) => {
+    top(); const tl = teil(w), loes = tl.loes, zielwort = kern(tl.fr);
+    const eintrag = tl.fr !== w.fr ? `<div class="klein" style="margin-top:4px">Ganzer Eintrag: ${esc(w.fr)} = ${esc(w.de)}</div>` : '';
+    app.innerHTML = kopf('✍️ Écrire') + fortschritt(f.k, f.n) + `<div class="karte">${f.wieder ? '<p class="klein" style="color:var(--no)">🔁 Noch einmal</p>' : ''}
+     <div class="prompt" style="font-size:23px">${esc(tl.de)}</div><div class="sub vorher">${esc(TH[w.t][0])} · Nomen mit Artikel (le oder un – egal)</div><div id="tip" class="sub vorher" style="margin-top:6px"></div>
+     <div id="fb"></div><div id="ein0" style="margin-top:10px"></div></div>`;
+    bindZur();
+    let fertig = false;
+    const inp = eingabe(document.getElementById('ein0'), (wert, tipps) => {
+      if (fertig) return;
+      if (wert === null) { document.getElementById('tip').innerHTML = `Indice : <b>${esc(zielwort.slice(0, Math.min(tipps + 1, zielwort.length)))}…</b> (${zielwort.length} Zeichen)`; return; }
+      const r = pruefe(wert, loes); fertig = true;
+      const andere = r !== 'no' && pruefe(wert, tl.haupt) === 'no';
+      const ok = r !== 'no' && tipps < 2;
+      rate(ok, ok);
+      inp.style.borderColor = ok ? 'var(--ok)' : 'var(--no)';
+      document.getElementById('fb').innerHTML = `<div class="fb ${r === 'ok' && ok ? 'ok' : r === 'fast' && ok ? 'fast' : 'no'}">${andere && ok ? `✔ <b>Auch richtig!</b> „${esc(wert.trim())}“ passt ebenfalls. Gesucht war hier:` : r === 'ok' ? (ok ? '✔ <b>Parfait !</b>' : '✔ Richtig – aber mit vielen Tipps, das Wort kommt nochmal.') : r === 'fast' ? '✔ <b>Presque !</b> Achte auf die Akzente:' : '✘ <b>Pas encore.</b> Richtig ist:'} <b>${esc(tl.fr)}</b>${!andere && tl.alt.length ? `<div class="klein" style="margin-top:4px">Auch richtig: ${tl.alt.map(esc).join(' · ')}</div>` : ''}${eintrag}<div class="bsp">${esc(w.ex)}</div></div>`;
+      nachKontrolle(inp, weiter);
+    });
+  }, 'Écrire', extra, schreiben);
+}
+// Phrase à trous: welche Antworten passen in die Lücke?
+function lueckenLoesungen(w, deTeil) {
+  const haupt = [norm(w.cz)], s = new Set(haupt);
+  // 1) Imperativ am Satzanfang: tu-, nous- und vous-Form gelten alle (Profite / Profitons / Profitez …)
+  const x = norm(w.cz), inf = norm(kern(w.fr)).split(' ')[0];
+  if ((w.t === 0 || w.t === 1) && w.ex.startsWith(w.cz) && /!\s*$/.test(w.ex) && /^[a-zàâçéèêëîïôûù]+$/.test(x)) {
+    const er = /er$/.test(inf), pl = er ? inf.slice(0, -2) : inf.replace(/(re|ir|oir)$/, '');
+    const sg = er ? pl + 'e' : (x.endsWith('ez') || x.endsWith('ons') ? null : x);
+    [pl + 'ez', pl + 'ons', sg, x].forEach(f => f && s.add(f));
+  }
+  // 2) andere Wörter mit derselben Bedeutung (également → aussi)
+  deKeys(deTeil || w.de).forEach(k => (DEIDX[k] || []).forEach(i => { if (i !== w.i) varianten(W[i].fr).forEach(v => s.add(v)); }));
+  return { alle: [...s] };
+}
+// Bei Einträgen mit mehreren Teilen (le corps · la tête · …) den Teil finden, der in der Lücke steht
+const VERBFORM = { avoir: /\b(ai|as|a|avons|avez|ont|avoir|eu|aura|aurai|aurait|avais|avait|avions|aviez|avaient|aie|ait|ayant)\b/, etre: /\b(suis|es|est|sommes|etes|sont|etre|ete|sera|serait|etais|etait|etions|etaient|soit)\b/, faire: /\b(fais|fait|faisons|faites|font|faire|fera|ferait|faisait)\b/, aller: /\b(vais|vas|va|allons|allez|vont|aller|alle|ira|irait|allait)\b/ };
+const ARTW = new Set(['le', 'la', 'les', 'l', 'un', 'une', 'des', 'de', 'd', 'du', 'a', 'au', 'en', 'qn', 'qc', 'se', 's', 'ne', 'que']);
+function lueckenTeil(w) {
+  const saetze = splitTop(w.ex, ' · ');
+  const satz = saetze.find(s => s.includes(w.cz)) || w.ex;
+  const fr = splitTop(w.fr, ' · '), de = splitTop(w.de, ' · ');
+  let frT = w.fr, deT = kurzDe(w.de);
+  if (fr.length > 1 && fr.length === de.length) {
+    const N = s => ohneAkz(norm(s.replace(/\([^)]*\)/g, ' '))).replace(/\s+/g, ' ').trim();
+    const cz = N(w.cz), sN = N(satz), pos = sN.indexOf(cz), davor = sN.slice(0, Math.max(pos, 0)).trim().split(/[\s']+/).pop() || '';
+    let best = null, bestS = -1;
+    fr.forEach((f, k) => {
+      const n = N(f), n0 = n.replace(/^(les|le|la|une|un|des)\s+|^(l')/, '');
+      const tok = n.split(/[\s']+/).filter(x => x && !ARTW.has(x));
+      if (!tok.some(wd => cz === wd || cz.startsWith(wd.slice(0, Math.min(wd.length, 4))))) return;
+      let sc = 0;
+      if (sN.includes(n0)) sc += 3 + n0.length / 10;
+      const v = n.split(' ')[0];
+      if (n.includes(' ') && VERBFORM[v] && VERBFORM[v].test(sN)) sc += 5;
+      if (/^(se |s')/.test(n)) { const vb = n.replace(/^(se |s')/, '').split(' ')[0]; if (new RegExp("\\b(me|te|se|nous|vous|m'|t'|s')\\s*" + vb.slice(0, 3)).test(sN)) sc += 5; }
+      if (/(e|es|ee|ees|i|is|ie|u|us)$/.test(cz) && /^[a-z]+(er|ir|re)$/.test(n) && /(é|ée|és|ées|i|is|ie|u|us)$/.test(norm(w.cz)) && !/^(le|la|les|l'|un|une)/.test(n)) sc += 4;
+      if (sc === 0 && /^(les|le|la|l'|un|une)/.test(n) && /^(le|la|les|l|un|une|des|du)$/.test(davor)) sc += 1;
+      if (sc > bestS) { bestS = sc; best = k; }
+    });
+    if (best !== null) { frT = fr[best]; deT = de[best]; }
+  }
+  return { satz, fr: frT, de: deT };
+}
+function luecke() {
+  const { liste, extra } = auswahl(S.set.len, w => !!w.cz); if (!liste.length) return leerHinweis();
+  session(liste, (w, f, rate, weiter) => {
+    top();
+    const LT = lueckenTeil(w);
+    const idx = LT.satz.indexOf(w.cz);
+    const satz = esc(LT.satz.slice(0, idx)) + `<span style="display:inline-block;min-width:70px;border-bottom:3px solid var(--pet);color:var(--pet);font-weight:bold;text-align:center">?</span>` + esc(LT.satz.slice(idx + w.cz.length));
+    app.innerHTML = kopf('🧩 Phrase à trous') + fortschritt(f.k, f.n) + `<div class="karte">${f.wieder ? '<p class="klein" style="color:var(--no)">🔁 Noch einmal</p>' : ''}
+     <p class="vorher" style="font-size:20px;line-height:1.5;margin-top:6px">${satz}</p><p class="sub vorher" style="text-align:left;margin-top:8px">Gesucht: <b>${esc(LT.de)}</b> – in der passenden Form</p><div id="tip" class="sub vorher" style="text-align:left"></div>
+     <div id="fb"></div><div id="ein0" style="margin-top:10px"></div></div>`;
+    bindZur();
+    let fertig = false;
+    const inp = eingabe(document.getElementById('ein0'), (wert, tipps) => {
+      if (fertig) return;
+      if (wert === null) { document.getElementById('tip').innerHTML = `Indice : <b>${esc(w.cz.slice(0, Math.min(tipps + 1, w.cz.length)))}…</b> · Grundform: ${esc(LT.fr)}`; return; }
+      const L = lueckenLoesungen(w, LT.de);
+      const r = pruefe(wert, L.alle); fertig = true; const ok = r !== 'no' && tipps < 2;
+      const genau = pruefe(wert, [norm(w.cz)]) !== 'no', andereForm = r !== 'no' && !genau;
+      rate(ok, ok); inp.style.borderColor = ok ? 'var(--ok)' : 'var(--no)';
+      document.getElementById('fb').innerHTML = `<div class="fb ${r === 'ok' && ok ? 'ok' : r === 'fast' && ok ? 'fast' : 'no'}">${andereForm && ok ? `✔ <b>Auch richtig!</b> „${esc(wert.trim())}“ passt ebenfalls. Im Original steht:` : r === 'ok' ? (ok ? '✔ <b>Parfait !</b>' : '✔ Richtig – mit Tipps, kommt nochmal.') : r === 'fast' ? '✔ <b>Presque !</b> Akzente:' : '✘ <b>Pas encore.</b> Richtig:'} <b>${esc(w.cz)}</b> (${esc(LT.fr)} = ${esc(LT.de)})<div class="bsp">${esc(LT.satz)}</div></div>`;
+      nachKontrolle(inp, weiter);
+    });
+  }, 'Phrase à trous', extra, luecke);
+}
+// ---------- Modus: Memory ----------
+function memory() {
+  const { liste, extra } = auswahl(10); if (liste.length < 3) return leerHinweis();
+  const paare = [];
+  liste.forEach(w => { if (paare.length < 6 && !paare.some(p => gleicheBedeutung(p.de, w.de) || kern(p.fr) === kern(w.fr))) paare.push(w); }); const fehler = {}; paare.forEach(w => fehler[w.i] = 0);
+  const karten = mischen(paare.flatMap(w => [{ i: w.i, s: 'fr', t: kern(w.fr) }, { i: w.i, s: 'de', t: kurzDe(w.de) }]));
+  let offen = [], gefunden = 0, zuege = 0, sperre = false;
+  top();
+  app.innerHTML = kopf('🃏 Memory', 'Finde die Paare: französisches Wort und deutsche Bedeutung.') + `<div class="fort"><span id="mz">Coups : 0</span><span id="mg">0 / ${paare.length} paires</span></div>
+   <div class="mem">${karten.map((k, n) => `<button class="mk" data-n="${n}">?</button>`).join('')}</div><div id="fb"></div>`;
+  bindZur();
+  const els = [...app.querySelectorAll('.mk')];
+  els.forEach(el => el.onclick = () => {
+    const n = +el.dataset.n, k = karten[n];
+    if (sperre || el.classList.contains('weg') || offen.includes(n)) return;
+    el.classList.add('auf'); if (k.s === 'fr') el.classList.add('fr'); el.textContent = k.t; offen.push(n);
+    if (offen.length === 2) {
+      zuege++; document.getElementById('mz').textContent = 'Coups : ' + zuege;
+      const [a, b] = offen.map(x => karten[x]);
+      if (a.i === b.i) { offen.forEach(x => els[x].classList.add('weg')); offen = []; gefunden++; document.getElementById('mg').textContent = `${gefunden} / ${paare.length} paires`;
+        if (gefunden === paare.length) { const erg = paare.map(w => ({ i: w.i, ok: fehler[w.i] <= 1 })); erg.forEach(x => bewerten(x.i, x.ok, false)); const neu = rekordMin('memory', zuege); setTimeout(() => ende(`🃏 ${zuege} Coups${neu ? ' · 🏆 Rekord!' : ''}`, erg, extra, memory), 600); } }
+      else { sperre = true; fehler[a.i]++; fehler[b.i]++; offen.forEach(x => els[x].classList.add('falsch'));
+        setTimeout(() => { offen.forEach(x => { els[x].classList.remove('auf', 'fr', 'falsch'); els[x].textContent = '?'; }); offen = []; sperre = false; }, 900); }
+    }
+  });
+}
+// ---------- Modus: Letter Rooms ----------
+const FARBEN = ['#1F5B6E', '#6A4C93', '#B5651D', '#2E7D5B', '#A23B4C'];
+function rooms() {
+  const ok = w => { const k = kern(w.fr).replace(/^(le |la |les |un |une |l’|l')/, ''); return /^[a-zàâäçéèêëîïôöùûüÿœ’'-]{3,11}$/i.test(k); };
+  const { liste, extra } = auswahl(5, ok); if (!liste.length) return leerHinweis();
+  const raeume = liste.slice(0, 5), erg = []; let r = 0; const t0 = Date.now();
+  const raum = () => {
+    top(); const w = raeume[r];
+    const wort = kern(w.fr).replace(/^(le |la |les |un |une |l’|l')/, '').replace(/'/g, '’');
+    const buchst = [...wort];
+    const deko = mischen([...'aeioursntlmc'].filter(c => !buchst.includes(c))).slice(0, 2);
+    const tiles = mischen([...buchst, ...deko].map((c, n) => ({ c, n })));
+    let gebaut = [], tipps = 0, fehler = 0;
+    app.innerHTML = kopf('🔐 Letter Rooms') + `<div class="raum" style="background:${FARBEN[r % 5]}">
+      <div class="zeile"><span style="font-weight:bold">Salle ${r + 1} / ${raeume.length}</span><span>${'🔑'.repeat(erg.filter(x => x.ok).length)}</span></div>
+      <div class="tuer" id="tuer">🚪</div>
+      <p style="font-size:14px;opacity:.85">Pour ouvrir la porte, écris le mot français :</p>
+      <div style="font-size:22px;font-weight:bold;margin-top:4px">${esc(kurzDe(w.de))}</div>
+      <div class="slots" id="slots">${buchst.map(() => '<div class="slot"></div>').join('')}</div>
+      <div class="tiles" id="tiles">${tiles.map((t, k) => `<button class="tile" data-k="${k}">${esc(t.c)}</button>`).join('')}</div>
+      <div class="modes" style="margin-top:14px"><button class="btn zwei" id="zurueck" style="margin:0;color:#fff;border-color:#fff">⌫ Effacer</button><button class="btn zwei" id="tipp" style="margin:0;color:#fff;border-color:#fff">💡 Indice</button></div></div><div id="fb"></div>`;
+    bindZur();
+    const slots = [...document.querySelectorAll('.slot')], tb = [...document.querySelectorAll('.tile')];
+    const zeichne = () => slots.forEach((s, n) => s.textContent = gebaut[n] ? tiles[gebaut[n].k].c : '');
+    const pruefeWort = () => {
+      if (gebaut.length < buchst.length) return;
+      const v = gebaut.map(g => tiles[g.k].c).join('');
+      if (v === wort) {
+        const gut = tipps === 0 && fehler === 0; erg.push({ i: w.i, ok: gut }); bewerten(w.i, gut, gut, !gut && tipps > 0 && fehler === 0 ? true : false);
+        document.getElementById('tuer').classList.add('offen'); document.getElementById('tuer').textContent = '🔓';
+        document.getElementById('fb').innerHTML = `<div class="fb ok">🔑 <b>Porte ouverte !</b> ${esc(w.fr)} = ${esc(w.de)}<div class="bsp">${esc(w.ex)}</div></div><button class="btn amb" id="w">${r + 1 < raeume.length ? 'Salle suivante →' : 'Sortir ! 🏃'}</button>`;
+        document.getElementById('w').onclick = () => { r++; if (r < raeume.length) return raum(); const sek = Math.round((Date.now() - t0) / 1000), sauber = erg.every(x => x.ok) && raeume.length === 5, neu = sauber && rekordMin('rooms', sek); ende(sauber ? `🔐 Évadé·e en ${zeitFmt(sek)}${neu ? ' · 🏆 Rekord!' : ''}` : `🔐 Entkommen in ${zeitFmt(sek)}`, erg, extra, rooms); };
+      } else {
+        fehler++; slots.forEach(s => s.style.background = 'rgba(255,80,80,.55)');
+        setTimeout(() => { slots.forEach(s => s.style.background = ''); gebaut = []; tb.forEach(b => b.disabled = false); zeichne(); }, 700);
+      }
+    };
+    tb.forEach(b => b.onclick = () => { if (gebaut.length >= buchst.length) return; gebaut.push({ k: +b.dataset.k }); b.disabled = true; zeichne(); pruefeWort(); });
+    document.getElementById('zurueck').onclick = () => { const g = gebaut.pop(); if (g) tb[g.k].disabled = false; zeichne(); };
+    document.getElementById('tipp').onclick = () => {
+      tipps++; gebaut.forEach(g => tb[g.k].disabled = false); gebaut = [];
+      for (let n = 0; n < Math.min(tipps, buchst.length); n++) { const k = tiles.findIndex((t, kk) => t.c === buchst[n] && !gebaut.some(g => g.k === kk)); gebaut.push({ k }); tb[k].disabled = true; }
+      zeichne(); pruefeWort();
+    };
+  };
+  raum();
+}
+// ---------- Modus: Métro Rush (Runner) ----------
+let rnStop = null;
+function stopRunner() { if (rnStop) { rnStop(); rnStop = null; } }
+function runner() {
+  const { liste, extra } = auswahl(Math.max(S.set.len, 15)); if (liste.length < 3) return leerHinweis();
+  top();
+  app.innerHTML = kopf('🚇 Métro Rush', 'Lauf durch das Tor mit der richtigen Übersetzung – mal von Französisch nach Deutsch, mal umgekehrt! Tippe auf eine Spur (oder wische / ← →). Tippst du nochmal auf deine Spur (oder ↑), sprintest du los – ⚡ +5 Bonus, wenn es stimmt!') +
+    `<div class="hud"><span id="hl">❤️❤️❤️</span><span id="hs">⭐ 0</span></div><div id="rnbox" style="flex:1;min-height:200px;display:flex;justify-content:center;align-items:flex-start"><canvas id="rn" width="360" height="520"></canvas></div>
+     <div id="fb"></div><button class="btn amb" id="los">▶ Start ${S.rec && S.rec.runner ? `<span style="font-weight:normal">· Rekord ⭐ ${S.rec.runner}</span>` : ''}</button>`;
+  bindZur();
+  const cv = document.getElementById('rn'), cx = cv.getContext('2d');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2); const Wd = 360, Hd = 520; cv.width = Wd * dpr; cv.height = Hd * dpr; cx.scale(dpr, dpr);
+  const rnbox = document.getElementById('rnbox');
+  const skaliere = () => { if (!document.body.contains(cv)) { window.removeEventListener('vollgroesse', skaliere); return; }
+    const w = rnbox.clientWidth, h = rnbox.clientHeight; const s = Math.min(w / Wd, h / Hd) || 1; cv.style.width = Wd * s + 'px'; cv.style.height = Hd * s + 'px'; };
+  window.addEventListener('vollgroesse', skaliere); setTimeout(skaliere, 0);
+  const lanes = [60, 180, 300];
+  let lane = 1, px = lanes[1], leben = 3, score = 0, speed = 1.3, tor = null, queue = liste.map(w => w.i), erg = [], erst = {}, laeuft = false, t0 = 0, raf = 0, msg = null, coins = [], sprint = false;
+  const neuesTor = () => {
+    if (!queue.length || leben <= 0) return fertig();
+    const i = queue.shift(), w = W[i];
+    const andere = [];
+    mischen(W).forEach(x => { if (andere.length < 2 && x.i !== i && !gleicheBedeutung(x.de, w.de) && !andere.some(a => gleicheBedeutung(a.de, x.de))) andere.push(x); });
+    const opts = mischen([w, ...andere]);
+    const vonDe = Math.random() < .5; // Ausgangswort gemischt: mal Französisch, mal Deutsch
+    const deKurz = x => kurzDe(x.de).split(', ')[0];
+    tor = { i, y: -70, vonDe, opts: opts.map(o => ({ i: o.i, t: vonDe ? kern(o.fr) : deKurz(o) })), prompt: vonDe ? deKurz(w) : kern(w.fr) };
+  };
+  const fertig = () => { laeuft = false; cancelAnimationFrame(raf); const neu = rekord('runner', score); setTimeout(() => ende((leben > 0 ? '🚇 Terminus ! ⭐ ' : '🚇 Game over – ⭐ ') + score + (neu && score ? ' · 🏆 Rekord!' : ''), erg, extra, runner), 400); };
+  const fit = (t, max, size) => { let s = size; cx.font = `bold ${s}px Arial`; while (cx.measureText(t).width > max && s > 10) { s--; cx.font = `bold ${s}px Arial`; } return s; };
+  const torText = (t, x, y) => {
+    cx.textAlign = 'center'; cx.fillStyle = '#1C2A31';
+    if (fit(t, 100, 16) >= 13) { cx.fillText(t, x, y + 33); return; }
+    const w = t.split(' '); let best = [t, ''], diff = 1e9;
+    for (let k = 1; k < w.length; k++) { const a = w.slice(0, k).join(' '), b = w.slice(k).join(' '); const d = Math.abs(a.length - b.length); if (d < diff) { diff = d; best = [a, b]; } }
+    const s = Math.min(fit(best[0], 100, 15), fit(best[1] || ' ', 100, 15)); cx.font = `bold ${s}px Arial`;
+    cx.fillText(best[0], x, y + 24); cx.fillText(best[1], x, y + 24 + s + 2);
+  };
+  const zeichne = (dt) => {
+    cx.fillStyle = '#20304A'; cx.fillRect(0, 0, Wd, Hd);
+    // Schienen
+    const off = (t0 * speed * 0.6) % 40;
+    lanes.forEach(x => { cx.strokeStyle = '#5B6B85'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(x - 28, 0); cx.lineTo(x - 28, Hd); cx.moveTo(x + 28, 0); cx.lineTo(x + 28, Hd); cx.stroke();
+      cx.strokeStyle = '#3B4A63'; cx.lineWidth = 6; for (let y = -40 + off; y < Hd; y += 40) { cx.beginPath(); cx.moveTo(x - 34, y); cx.lineTo(x + 34, y); cx.stroke(); } });
+    // Aufgabe
+    cx.fillStyle = 'rgba(0,0,0,.45)'; cx.fillRect(0, 0, Wd, 64);
+    if (tor) { cx.fillStyle = 'rgba(255,255,255,.55)'; cx.font = 'bold 11px Arial'; cx.textAlign = 'left'; cx.fillText(tor.vonDe ? 'DE → FR' : 'FR → DE', 8, 14);
+      cx.fillStyle = '#FFD58A'; const s = fit(tor.prompt, Wd - 40, 30); cx.textAlign = 'center'; cx.fillText(tor.prompt, Wd / 2, 44); }
+    // Tor
+    if (tor) tor.opts.forEach((o, k) => { const x = lanes[k]; cx.fillStyle = '#F4F1EA'; cx.strokeStyle = '#E39A2D'; cx.lineWidth = 3;
+      cx.beginPath(); cx.roundRect ? cx.roundRect(x - 56, tor.y, 112, 54, 10) : cx.rect(x - 56, tor.y, 112, 54); cx.fill(); cx.stroke();
+      torText(o.t, x, tor.y); });
+    // Münzen
+    coins = coins.filter(c => c.a > 0); coins.forEach(c => { c.y -= 2; c.a -= .03; cx.globalAlpha = Math.max(c.a, 0); cx.font = '22px Arial'; cx.fillText('⭐', c.x, c.y); cx.globalAlpha = 1; });
+    // Spieler
+    px += (lanes[lane] - px) * 0.3;
+    if (sprint) { cx.strokeStyle = 'rgba(255,213,138,.8)'; cx.lineWidth = 3; for (let k = 0; k < 4; k++) { const yy = Hd - 70 + k * 10 + ((t0 * 3) % 10); cx.beginPath(); cx.moveTo(px - 18, yy); cx.lineTo(px - 18 - 20 - k * 6, yy); cx.stroke(); }
+      cx.fillStyle = '#FFD58A'; cx.font = 'bold 16px Arial'; cx.textAlign = 'center'; cx.fillText('⚡ SPRINT', px, Hd - 100); }
+    cx.font = (sprint ? '52px' : '46px') + ' Arial'; cx.textAlign = 'center'; cx.fillText('🏃', px, Hd - 40);
+    if (msg && msg.t > 0) { msg.t -= 1; cx.fillStyle = msg.ok ? 'rgba(46,139,87,.92)' : 'rgba(194,73,58,.92)'; cx.fillRect(20, Hd / 2 - 40, Wd - 40, 80);
+      cx.fillStyle = '#fff'; fit(msg.a, Wd - 60, 20); cx.fillText(msg.a, Wd / 2, Hd / 2 - 8); fit(msg.b, Wd - 60, 17); cx.fillText(msg.b, Wd / 2, Hd / 2 + 22); }
+  };
+  let last = 0;
+  const loop = (ts) => {
+    if (!laeuft) return;
+    const f = last ? Math.min((ts - last) / 16.67, 3) : 1; last = ts;
+    t0 += f;
+    if (tor) {
+      tor.y += speed * f * (sprint && !tor.done ? 6 : 1);
+      if (tor.y + 54 >= Hd - 90 && !tor.done) {
+        tor.done = true; const gewaehlt = tor.opts[lane], ok = gewaehlt.i === tor.i, w = W[tor.i];
+        if (!(tor.i in erst)) { erst[tor.i] = ok; erg.push({ i: tor.i, ok }); }
+        bewerten(tor.i, ok, false);
+        const warSprint = sprint; sprint = false;
+        if (ok) { score += 10 + Math.round(speed * 2) + (warSprint ? 5 : 0); coins.push({ x: lanes[lane], y: Hd - 110, a: 1 }); msg = { ok: true, a: (warSprint ? '⚡ +5 ' : '✔ ') + kern(w.fr), b: kurzDe(w.de), t: 28 }; speed = Math.min(speed + 0.07, 3.6); }
+        else { leben--; msg = { ok: false, a: '✘ ' + kern(w.fr) + ' =', b: kurzDe(w.de), t: 70 }; queue.splice(Math.min(3, queue.length), 0, tor.i); try { navigator.vibrate && navigator.vibrate(120); } catch (_) {} }
+        document.getElementById('hl').textContent = '❤️'.repeat(Math.max(leben, 0)) + '🖤'.repeat(3 - Math.max(leben, 0)); document.getElementById('hs').textContent = '⭐ ' + score;
+      }
+      if (tor.y > Hd) { tor = null; if (leben <= 0) return fertig(); setTimeout(() => { if (laeuft) neuesTor(); }, msg && !msg.ok ? 900 : 150); }
+    }
+    zeichne(); raf = requestAnimationFrame(loop);
+  };
+  const links = () => { if (!sprint) lane = Math.max(0, lane - 1); }, rechts = () => { if (!sprint) lane = Math.min(2, lane + 1); };
+  const losSprinten = () => { if (laeuft && tor && !tor.done && tor.y > -40) sprint = true; };
+  const key = e => { if (!laeuft) return; if (e.key === 'ArrowLeft') { e.preventDefault(); links(); } if (e.key === 'ArrowRight') { e.preventDefault(); rechts(); } if (e.key === 'ArrowUp' || e.key === ' ') { e.preventDefault(); losSprinten(); } };
+  window.addEventListener('keydown', key);
+  let sx = null;
+  cv.addEventListener('pointerdown', e => { sx = e.clientX; });
+  cv.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; const r = cv.getBoundingClientRect();
+    if (Math.abs(dx) > 25) { dx < 0 ? links() : rechts(); } else { const x = (e.clientX - r.left) / r.width * Wd; const neu = x < 120 ? 0 : x < 240 ? 1 : 2; if (neu === lane) losSprinten(); else if (!sprint) lane = neu; } sx = null; });
+  rnStop = () => { laeuft = false; cancelAnimationFrame(raf); window.removeEventListener('keydown', key); };
+  zeichne();
+  document.getElementById('los').onclick = () => { document.getElementById('los').remove(); skaliere(); laeuft = true; neuesTor(); raf = requestAnimationFrame(loop); };
+  window.__runner = { lane: () => lane, setLane: l => lane = l, tor: () => tor, turbo: v => speed = v, sprint: losSprinten };
+}
+// ---------- Rekorde ----------
+function rekord(key, wert) {
+  S.rec = S.rec || {}; const alt = S.rec[key] || 0;
+  if (wert > alt) { S.rec[key] = wert; save(); return true; } return false;
+}
+// ---------- Modus: Le Mot du jour (nach Wordle / Motus) ----------
+const motBasis = w => kern(w.fr).replace(/^(le |la |les |un |une |l’|l')/, '');
+const motFlach = s => ohneAkz(s.toLowerCase()).replace(/œ/g, 'oe').replace(/æ/g, 'ae');
+const MOTS = W.filter(w => { const b = motBasis(w); const f = motFlach(b); return /^[a-zàâäçéèêëîïôöùûüÿœ]+$/i.test(b) && /^[a-z]{5,7}$/.test(f) && w.r <= 350; });
+function motDuJourWort(tag) {
+  let h = (tag * 2654435761) >>> 0; h ^= h >>> 15; h = Math.imul(h, 2246822519) >>> 0; h ^= h >>> 13;
+  return MOTS[h % MOTS.length];
+}
+function bewerteGuess(g, z) {
+  const res = Array(z.length).fill('x'), rest = {};
+  [...z].forEach((c, k) => { if (g[k] === c) res[k] = 'g'; else rest[c] = (rest[c] || 0) + 1; });
+  [...g].forEach((c, k) => { if (res[k] !== 'g' && rest[c]) { res[k] = 'y'; rest[c]--; } });
+  return res;
+}
+const MOT_FARBE = { g: '#2E8B57', y: '#E3A52D', x: '#8C969A' };
+function motus(training) {
+  top(); const t = heute();
+  S.mot = S.mot || {};
+  let w, zustand;
+  if (!training) {
+    if (!S.mot.heute || S.mot.heute.tag !== t) S.mot.heute = { tag: t, i: motDuJourWort(t).i, g: [], fertig: false, h: 0 };
+    zustand = S.mot.heute; w = W[zustand.i];
+  } else {
+    const due = MOTS.filter(x => faellig(x.i)), kand = due.length ? due : MOTS.filter(x => st(x.i).b < 5);
+    w = mischen(kand.length ? kand : MOTS)[0]; zustand = { tag: t, i: w.i, g: [], fertig: false, h: 0 };
+  }
+  const ziel = motFlach(motBasis(w)), L = ziel.length, MAX = 6;
+  let aktuell = '', unbekannt = '';
+  zustand.h = zustand.h || 0;
+  const nr = t - 20819 + 1;
+  const render = () => {
+    const keyFarbe = {};
+    zustand.g.forEach(g => bewerteGuess(g, ziel).forEach((r, k) => { const c = g[k], alt = keyFarbe[c]; if (r === 'g' || (r === 'y' && alt !== 'g') || (!alt)) keyFarbe[c] = r; }));
+    const zeilen = [];
+    for (let z = 0; z < MAX; z++) {
+      const g = zustand.g[z], res = g ? bewerteGuess(g, ziel) : null;
+      const txt = g || (z === zustand.g.length && !zustand.fertig ? aktuell : '');
+      zeilen.push(`<div style="display:flex;gap:5px;justify-content:center;margin:5px 0">${Array.from({ length: L }, (_, k) => `<div style="width:${L > 6 ? 40 : 46}px;height:${L > 6 ? 44 : 50}px;border-radius:8px;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:bold;text-transform:uppercase;${res ? `background:${MOT_FARBE[res[k]]};color:#fff` : `background:var(--feld);color:var(--ink);border:2px solid ${txt[k] ? 'var(--pet)' : 'var(--linie)'}`}">${esc(txt[k] || '')}</div>`).join('')}</div>`);
+    }
+    const reihen = ['azertyuiop', 'qsdfghjklm', '⏎wxcvbn⌫'];
+    const tast = reihen.map(r => `<div style="display:flex;gap:4px;justify-content:center;margin-top:5px">${[...r].map(c => { const f = keyFarbe[c]; const breit = c === '⏎' || c === '⌫';
+      return `<button data-k="${c}" style="flex:${breit ? 1.5 : 1};max-width:${breit ? 54 : 36}px;height:48px;border:none;border-radius:7px;font:inherit;font-weight:bold;font-size:${breit ? 18 : 16}px;text-transform:uppercase;cursor:pointer;${f ? `background:${MOT_FARBE[f]};color:#fff` : 'background:var(--taste);color:var(--ink)'}">${c}</button>`; }).join('')}</div>`).join('');
+    const gewonnen = zustand.g.includes(ziel);
+    let unten = '';
+    if (zustand.fertig) {
+      const grid = zustand.g.map(g => bewerteGuess(g, ziel).map(r => r === 'g' ? '🟩' : r === 'y' ? '🟨' : '⬜').join('')).join('\n');
+      const teilen = `Le Mot du jour #${nr} – ${gewonnen ? zustand.g.length : 'X'}/6${zustand.h ? ' 💡'.repeat(zustand.h) : ''}\n${grid}`;
+      const frage = zustand.sinn === undefined ? `<div class="karte" style="text-align:center;margin-top:10px"><b>Wusstest du, was <i>${esc(motBasis(w))}</i> bedeutet?</b>${zustand.h >= 2 ? '<div class="klein">(Du hast den deutschen Joker benutzt.)</div>' : ''}<div class="modes" style="margin-top:8px"><button class="btn" style="margin:0;background:var(--no)" id="sinn0">Nein</button><button class="btn" style="margin:0;background:var(--ok)" id="sinn1">Ja</button></div></div>` : '';
+      unten = `<div class="fb ${gewonnen ? 'ok' : 'no'}" style="margin-top:12px">${gewonnen ? `🎉 <b>Bravo !</b> Gefunden in ${zustand.g.length} Versuch${zustand.g.length > 1 ? 'en' : ''}.` : '😬 <b>Dommage !</b> Das Wort war:'} <b>${esc(w.fr)}</b>${zustand.sinn === undefined ? '' : ` = ${esc(w.de)}<div class="bsp">${esc(w.ex)}</div>`}</div>${frage}
+        ${zustand.sinn === undefined ? '' : training ? '' : `<pre id="grid" style="text-align:center;font-size:20px;line-height:1.2;margin-top:10px">${grid}</pre><button class="btn zwei" id="kopie">📋 Ergebnis kopieren und mit der Klasse teilen</button>
+        <p class="klein" style="text-align:center;margin-top:8px">🗓️ Serie: ${S.mot.serie || 0} Tag(e) · Morgen gibt es ein neues Wort – für alle dasselbe!</p>`}
+        ${zustand.sinn === undefined ? '' : '<button class="btn amb" id="train">🔁 Entraînement: noch ein Wort</button>'}`;
+      setTimeout(() => { const k = document.getElementById('kopie'); const tr = document.getElementById('train'); if (!tr) document.getElementById('train') ; if (k) k.onclick = () => { try { navigator.clipboard.writeText(teilen).then(() => k.textContent = '✔ Kopiert!'); } catch (_) { k.textContent = 'Kopieren geht hier nicht – mach einen Screenshot.'; } };
+        if (tr) tr.onclick = () => motus(true);
+        [0, 1].forEach(v => { const b = document.getElementById('sinn' + v); if (b) b.onclick = () => { zustand.sinn = v; bewerten(w.i, gewonnen && v === 1 && zustand.h < 2, false, gewonnen && v === 1 && zustand.h >= 2); save(); render(); }; }); }, 0);
+    }
+    app.innerHTML = kopf(training ? '🟩 Mot – Entraînement' : `🟩 Le Mot du jour <span class="klein">#${nr}</span>`) +
+      `<div class="karte" style="text-align:center;padding:10px"><div><b>Finde ein französisches Wort mit ${L} Buchstaben.</b></div><div class="klein">Es kommt aus dem Matura-Wortschatz · ohne Akzente tippen · Start: irgendein echtes Wort!</div>
+        ${zustand.h >= 1 ? `<div style="margin-top:6px">💡 Thema: <b>${esc(TH[w.t][0])}</b></div>` : ''}${zustand.h >= 2 && !zustand.fertig ? `<div>💡 Deutsch: <b>${esc(kurzDe(w.de))}</b></div>` : ''}
+        ${!zustand.fertig && zustand.g.length >= 3 && zustand.h < 2 ? `<button class="chip" id="joker" style="margin-top:8px">💡 Joker ${zustand.h + 1}: ${zustand.h === 0 ? 'Thema zeigen' : 'deutsches Wort zeigen'}</button>` : !zustand.fertig && zustand.h < 2 ? `<div class="klein" style="margin-top:4px">Ab dem 4. Versuch gibt es Joker.</div>` : ''}</div>
+      ${zeilen.join('')}<div id="meld" class="klein" style="text-align:center;min-height:18px;color:var(--no)"></div>${zustand.fertig ? unten : tast}
+      ${!zustand.fertig ? `<details class="karte set" style="margin-top:12px"><summary>💡 Spielregeln</summary><p style="font-size:14px;margin-top:6px">6 Versuche. Nach jedem Versuch: <b style="color:#2E8B57">grün</b> = richtiger Buchstabe an der richtigen Stelle, <b style="color:#C98A14">gelb</b> = kommt vor, aber woanders, <b style="color:#8C969A">grau</b> = kommt nicht vor. Jeder Versuch muss ein echtes französisches Wort sein. Ab dem 4. Versuch kannst du Joker nehmen (Thema, dann das deutsche Wort). Am Ende sagst du ehrlich, ob du die Bedeutung kanntest – das zählt für deinen Lernstand. Das Mot du jour ist für die ganze Klasse gleich – vergleicht eure Ergebnisse, aber verratet das Wort nicht!</p></details>` : ''}`;
+    bindZur();
+    app.querySelectorAll('[data-k]').forEach(b => b.onclick = () => taste(b.dataset.k));
+    const j = document.getElementById('joker'); if (j) j.onclick = () => { zustand.h++; save(); render(); };
+
+  };
+  const taste = c => {
+    if (zustand.fertig) return;
+    if (c === '⌫' || c === 'Backspace') aktuell = aktuell.slice(0, -1);
+    else if (c === '⏎' || c === 'Enter') {
+      if (aktuell.length < L) { const m = document.getElementById('meld'); m.textContent = `Das Wort hat ${L} Buchstaben.`; return; }
+      if (!DICO.has(aktuell) && aktuell !== ziel && unbekannt !== 'x' + aktuell) {
+        unbekannt = 'x' + aktuell; document.getElementById('meld').innerHTML = `„${esc(aktuell.toUpperCase())}“ steht nicht in meinem Wörterbuch. Nochmal ⏎, wenn du sicher bist.`; return;
+      }
+      unbekannt = '';
+      zustand.g.push(aktuell); aktuell = '';
+      if (zustand.g[zustand.g.length - 1] === ziel || zustand.g.length >= MAX) {
+        zustand.fertig = true; const ok = zustand.g.includes(ziel);
+        if (!training) { S.mot.serie = ok && S.mot.letzter === t - 1 ? (S.mot.serie || 0) + 1 : ok ? 1 : 0; if (ok) S.mot.letzter = t; S.mot.stat = S.mot.stat || {}; S.mot.stat[ok ? zustand.g.length : 'x'] = (S.mot.stat[ok ? zustand.g.length : 'x'] || 0) + 1; }
+      }
+      save();
+    } else if (/^[a-z]$/i.test(c) && aktuell.length < L) aktuell += c.toLowerCase();
+    render();
+  };
+  const key = e => { if (!document.getElementById('meld')) { window.removeEventListener('keydown', key); return; } if (e.ctrlKey || e.metaKey || e.altKey) return; if (/^[a-z]$/i.test(e.key) || e.key === 'Enter' || e.key === 'Backspace') { e.preventDefault(); taste(e.key); } };
+  window.addEventListener('keydown', key);
+  window.__motus = { ziel: () => ziel, taste };
+  render();
+}
+// ---------- Modus: Astéroïdes (nach Quizlet „Gravity“) ----------
+function astro() {
+  top(); stopRunner();
+  const basis = auswahl(Math.max(S.set.len, 20));
+  if (basis.liste.length < 3) return leerHinweis();
+  let vorrat = basis.liste.map(w => w.i);
+  const nachschub = () => mischen(pool()).map(w => w.i);
+  app.innerHTML = kopf('☄️ Astéroïdes') + `<div class="karte"><p>Auf den Asteroiden stehen deutsche Wörter. <b>Tippe das französische Wort</b> und drücke Enter, bevor der Asteroid die Stadt trifft.</p>
+     <p style="margin-top:8px">🔴 Rote Asteroiden = Wörter, die du üben musst → doppelte Punkte.<br>🛡️ 3 Schutzschilde · alle 5 Treffer ein Niveau höher.<br>✏️ Nomen immer mit Artikel (le/la oder un/une – egal). Fehlende Akzente zählen trotzdem als Treffer.</p></div>
+     <button class="btn amb" id="alos">▶ Start ${S.rec && S.rec.astro ? `<span style="font-weight:normal">· Rekord ⭐ ${S.rec.astro}</span>` : ''}</button>`;
+  bindZur();
+  document.getElementById('alos').onclick = () => spiel();
+  function spiel() {
+    const box = document.createElement('div');
+    box.id = 'astroBox';
+    box.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:50;background:#0E1630;display:flex;flex-direction:column;padding:max(8px,env(safe-area-inset-top)) 10px 8px;box-sizing:border-box;color:#fff';
+    box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:16px;gap:8px">
+        <button id="aexit" style="background:rgba(255,255,255,.15);border:none;color:#fff;font:inherit;border-radius:8px;padding:5px 10px;cursor:pointer">✕</button>
+        <span id="al">🛡️🛡️🛡️</span><span id="alv">Niveau 1</span><span id="as">⭐ 0</span></div>
+      <canvas id="ac" style="flex:1;min-height:0;width:100%;display:block;margin-top:6px;border-radius:12px;touch-action:manipulation"></canvas>
+      <div id="ainfo" style="min-height:22px;font-size:14px;margin:6px 2px;color:#DDE6F3">Tippe das französische Wort + Enter</div>
+      <div style="display:flex;gap:6px"><input type="text" id="ain" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="send" placeholder="en français…" style="flex:1;font-size:19px;padding:10px 12px">
+        <button id="afeu" style="border:none;border-radius:10px;background:#E39A2D;font-size:22px;padding:0 16px;cursor:pointer">🚀</button></div>`;
+    document.body.appendChild(box);
+    const altOverflow = document.body.style.overflow; document.body.style.overflow = 'hidden';
+    const cv = document.getElementById('ac'), cx = cv.getContext('2d'), inp = document.getElementById('ain');
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
+    let Wd = 360, Hd = 300, sterne = [];
+    const vv = window.visualViewport;
+    const groesse = () => {
+      const h = vv ? vv.height : window.innerHeight; box.style.height = h + 'px'; box.style.top = (vv ? vv.offsetTop : 0) + 'px';
+      const r = cv.getBoundingClientRect(); if (r.width < 10 || r.height < 10) return;
+      Wd = r.width; Hd = r.height; cv.width = Wd * dpr; cv.height = Hd * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      sterne = Array.from({ length: 60 }, () => ({ x: Math.random() * Wd, y: Math.random() * Hd, r: Math.random() * 1.4 + .3 }));
+      if (!laeuft) zeichne();
+    };
+    let steine = [], boom = [], leben = 3, score = 0, level = 1, treffer = 0, laeuft = false, raf = 0, last = 0, spawnT = 0, erg = [], erst = {}, wieder = [];
+    const info = h => document.getElementById('ainfo').innerHTML = h;
+    const neuerStein = () => {
+      let i;
+      if (wieder.length && Math.random() < .6) i = wieder.shift();
+      else { if (!vorrat.length) vorrat = nachschub(); i = vorrat.shift(); }
+      if (steine.some(s => s.i === i)) return;
+      const w = W[i], rot = status(i) === 1 || faellig(i);
+      const tl = teil(w), txt = tl.de.split(/; |, /)[0].replace(/\s*\((?![rs]\)|in\))[^)]*\)/g, '').trim() || tl.de;
+      cx.font = 'bold 15px Arial'; const br = Math.min(Math.max(cx.measureText(txt).width + 26, 70), Math.min(200, Wd - 12));
+      steine.push({ i, txt, rot, x: br / 2 + 6 + Math.random() * Math.max(Wd - br - 12, 0), y: -30, br, v: (0.3 + level * 0.06) * (0.85 + Math.random() * .3), loes: tl.loes, fr: tl.fr });
+    };
+    const hud = () => { document.getElementById('al').textContent = '🛡️'.repeat(Math.max(leben, 0)) + '💥'.repeat(3 - Math.max(leben, 0)); document.getElementById('as').textContent = '⭐ ' + score; document.getElementById('alv').textContent = 'Niveau ' + level; };
+    const notiere = (i, ok) => { if (!(i in erst)) { erst[i] = ok; erg.push({ i, ok }); bewerten(i, ok, ok); } };
+    const boden = () => Hd - 44;
+    const zeichne = () => {
+      cx.fillStyle = '#0E1630'; cx.fillRect(0, 0, Wd, Hd);
+      sterne.forEach(s => { cx.fillStyle = 'rgba(255,255,255,.7)'; cx.beginPath(); cx.arc(s.x, s.y, s.r, 0, 7); cx.fill(); });
+      const n = 12, bw = Wd / n;
+      cx.fillStyle = leben > 0 ? '#2B3F66' : '#552'; for (let k = 0; k < n; k++) { const h = 14 + ((k * 37) % 22); cx.fillRect(k * bw + 2, Hd - h, bw - 4, h); }
+      cx.fillStyle = '#FFD58A'; for (let k = 0; k < n; k++) for (let j = 0; j < 2; j++) cx.fillRect(k * bw + bw * .25 + j * bw * .33, Hd - 10, 4, 4);
+      cx.strokeStyle = `rgba(110,200,255,${0.25 * leben})`; cx.lineWidth = 2; cx.beginPath(); cx.moveTo(0, Hd - 40); cx.quadraticCurveTo(Wd / 2, Hd - 60, Wd, Hd - 40); cx.stroke();
+      steine.forEach(s => {
+        cx.fillStyle = s.rot ? '#8E2F2A' : '#5A4A3C'; cx.strokeStyle = s.rot ? '#FF7A6B' : '#A88F76'; cx.lineWidth = 2.5;
+        cx.beginPath(); cx.ellipse(s.x, s.y, s.br / 2, 20, 0, 0, 7); cx.fill(); cx.stroke();
+        cx.fillStyle = 'rgba(255,170,60,.35)'; cx.beginPath(); cx.ellipse(s.x, s.y - 24, s.br / 4, 8, 0, 0, 7); cx.fill();
+        cx.fillStyle = '#fff'; cx.textAlign = 'center'; let f = 15; cx.font = `bold ${f}px Arial`; while (cx.measureText(s.txt).width > s.br - 14 && f > 10) { f--; cx.font = `bold ${f}px Arial`; }
+        cx.fillText(s.txt, s.x, s.y + 5);
+      });
+      boom = boom.filter(b => b.a > 0); boom.forEach(b => { b.a -= .04; b.r += 2; cx.strokeStyle = `rgba(255,213,138,${b.a})`; cx.lineWidth = 3; cx.beginPath(); cx.arc(b.x, b.y, b.r, 0, 7); cx.stroke();
+        if (b.t) { cx.fillStyle = `rgba(144,238,170,${b.a})`; cx.font = 'bold 16px Arial'; cx.textAlign = 'center'; cx.fillText(b.t, b.x, b.y - b.r / 2); } });
+    };
+    const aufraeumen = () => {
+      laeuft = false; cancelAnimationFrame(raf);
+      if (vv) { vv.removeEventListener('resize', groesse); vv.removeEventListener('scroll', groesse); } window.removeEventListener('resize', groesse);
+      inp.blur(); box.remove(); document.body.style.overflow = altOverflow; rnStop = null;
+    };
+    const ende2 = () => {
+      laeuft = false; cancelAnimationFrame(raf);
+      const neu = rekord('astro', score);
+      setTimeout(() => { aufraeumen(); ende(`☄️ ⭐ ${score} · Niv. ${level}${neu && score ? ' · 🏆 Rekord!' : ''}`, erg, basis.extra, astro); }, 700);
+    };
+    const loop = ts => {
+      if (!laeuft) return;
+      const f = last ? Math.min((ts - last) / 16.67, 3) : 1; last = ts;
+      spawnT -= f;
+      const maxSteine = level < 3 ? 1 : level < 6 ? 2 : 3;
+      if ((spawnT <= 0 && steine.length < maxSteine) || steine.length === 0) { neuerStein(); spawnT = Math.max(260 - level * 18, 120); }
+      const tempo = Math.max(Hd, 200) / 300; // gleiche Fallzeit, egal wie hoch der Bildschirm ist
+      steine.forEach(s => s.y += s.v * f * tempo);
+      const unten = steine.filter(s => s.y + 20 >= boden());
+      unten.forEach(s => {
+        leben--; notiere(s.i, false); wieder.push(s.i); boom.push({ x: s.x, y: Hd - 40, r: 10, a: 1 });
+        info(`💥 <b>${esc(s.txt)}</b> = <b style="color:#FF9E90">${esc(s.fr)}</b> – kommt gleich nochmal!`);
+        try { navigator.vibrate && navigator.vibrate(150); } catch (_) {}
+      });
+      steine = steine.filter(s => !unten.includes(s));
+      hud(); zeichne();
+      if (leben <= 0) return ende2();
+      raf = requestAnimationFrame(loop);
+    };
+    const feuer = () => {
+      if (!laeuft) return;
+      const v = inp.value; if (!v.trim()) { inp.focus(); return; }
+      const s = steine.find(x => pruefe(v, x.loes) !== 'no');
+      if (s) {
+        const fast = pruefe(v, s.loes) === 'fast';
+        const pkt = (s.rot ? 20 : 10) + level * 2; score += pkt; treffer++;
+        notiere(s.i, true); boom.push({ x: s.x, y: s.y, r: 8, a: 1, t: '+' + pkt });
+        steine = steine.filter(x => x !== s); inp.value = '';
+        info(fast ? `✔ Treffer! Mit Akzenten: <b>${esc(s.fr)}</b>` : `✔ <b>${esc(s.fr)}</b>`);
+        if (treffer % 5 === 0) { level++; document.getElementById('ainfo').innerHTML += ' · 🚀 <b>Niveau ' + level + '!</b>'; }
+        hud();
+      } else { inp.style.outline = '3px solid #FF7A6B'; inp.animate && inp.animate([{ transform: 'translateX(-6px)' }, { transform: 'translateX(6px)' }, { transform: 'none' }], { duration: 250 }); setTimeout(() => inp.style.outline = '', 400); }
+      inp.focus();
+    };
+    inp.onkeydown = e => { if (e.key === 'Enter') { e.preventDefault(); feuer(); } };
+    const fb = document.getElementById('afeu');
+    fb.addEventListener('pointerdown', e => e.preventDefault()); // Tastatur bleibt offen
+    fb.onclick = feuer;
+    cv.onclick = () => inp.focus();
+    document.getElementById('aexit').onclick = () => { aufraeumen(); start(); };
+    rnStop = aufraeumen;
+    if (vv) { vv.addEventListener('resize', groesse); vv.addEventListener('scroll', groesse); } window.addEventListener('resize', groesse);
+    groesse();
+    inp.focus();
+    laeuft = true; raf = requestAnimationFrame(loop);
+    setTimeout(groesse, 350);
+    window.__astro = { steine: () => steine, feuer, inp };
+  }
+}
+// ---------- Wortliste und Bilan ----------
+function liste() {
+  vollbild(false); top(); let q = '';
+  const male = () => {
+    const L = pool().filter(w => !q || (w.fr + ' ' + w.de).toLowerCase().includes(q)).sort((a, b) => a.r - b.r).slice(0, 200);
+    document.getElementById('tb').innerHTML = L.map(w => { const s = st(w.i), t = heute(); const due = s.b === 0 ? 'neu' : s.d <= t ? 'heute fällig' : `in ${s.d - t} T.`;
+      return `<tr><td><span class="dot" style="background:${STAT[status(w.i)].c}"></span></td><td><b>${esc(w.fr)}</b><div class="klein">${esc(kurzDe(w.de))}</div></td><td class="klein" style="white-space:nowrap;text-align:right">Stufe ${s.b}<br>${due}</td></tr>`; }).join('');
+  };
+  app.innerHTML = kopf('📖 Mes mots', 'Nach Häufigkeit sortiert (max. 200 angezeigt) – Punkt = Status.') + `<input type="text" id="q" placeholder="Suchen … (französisch oder deutsch)" style="margin:8px 0">
+   <div class="karte" style="padding:6px 10px"><table class="liste"><tbody id="tb"></tbody></table></div>`;
+  bindZur(); document.getElementById('q').oninput = e => { q = e.target.value.toLowerCase().trim(); male(); }; male();
+}
+function bilan() {
+  vollbild(false); top(); const z = [0, 0, 0, 0]; W.forEach(w => z[status(w.i)]++);
+  const d = new Date().toLocaleDateString('fr-FR'), li = levelInfo();
+  const t = heute(), wo = Array.from({ length: 7 }, (_, k) => S.log[t - 6 + k] || { n: 0, r: 0 }), summe = wo.reduce((a, b) => a + b.n, 0), richtig = wo.reduce((a, b) => a + b.r, 0);
+  const lieb = Object.entries(S.modeN || {}).sort((a, b) => b[1] - a[1])[0], liebM = lieb && MODI.find(m => m.id === lieb[0]);
+  const schwer = Object.entries(S.w).filter(([i, s]) => s.x > 0).sort((a, b) => b[1].x - a[1].x).slice(0, 5);
+  app.innerHTML = kopf('📸 Mon bilan') + `<div class="bilan"><p class="klein">Vocabulaire Matura · B1</p><h2>${esc(S.name)}</h2>
+   <p style="margin-top:4px">${li.e} Niveau ${li.nr} · <b>${li.n}</b> · ${S.xp} XP</p>
+   <div class="stat" style="justify-content:center;margin-top:10px">${donut(z)}<div class="leg" style="text-align:left">${STAT.map((s, k) => `<div><i style="background:${s.c}"></i><b>${z[k]}</b> ${s.n}</div>`).join('')}</div></div>
+   <p style="margin-top:10px">🔥 ${streak()} jour(s) de suite · 📅 ${S.tage.length} jours d’entraînement</p>
+   <h3 style="text-align:left">Cette semaine</h3>${wocheHtml()}
+   <p style="text-align:left;margin-top:6px;font-size:14.5px">✅ ${summe} Antworten, davon ${summe ? Math.round(richtig / summe * 100) : 0} % richtig${liebM ? ` · Lieblingsmodus: ${liebM.e} ${liebM.n}` : ''}</p>
+   ${schwer.length ? `<h3 style="text-align:left">Meine schwierigsten Wörter</h3><table class="liste" style="text-align:left">${schwer.map(([i, s]) => `<tr><td><b>${esc(W[i].fr)}</b></td><td>${esc(kurzDe(W[i].de))}</td><td style="text-align:right;color:var(--no)">${s.x}×</td></tr>`).join('')}</table>` : ''}
+   <h3 style="text-align:left">Maîtrisés par thème</h3>
+   <table class="liste" style="text-align:left">${TH.map((th, k) => { const L = W.filter(w => w.t === k); const m = L.filter(w => status(w.i) === 3).length; return `<tr><td>${esc(th[0])}</td><td style="text-align:right">${m} / ${L.length}</td></tr>`; }).join('')}</table>
+   <p class="klein" style="margin-top:8px;text-align:right">${d}</p></div><p class="klein" style="text-align:center;margin-top:10px">📸 Mach einen Screenshot für deine Lehrkraft.</p>`;
+  bindZur();
+}
+const MODUS = { karten, qcm, schreiben, luecke, memory, runner, rooms, motus: () => motus(false), astro };
+jokerEinsetzen();
+Object.keys(MODUS).forEach(k => { const f = MODUS[k]; MODUS[k] = () => { aktModus = k; if (k !== 'motus') { S.letzterModus = k; save(); } vollbild(true); f(); }; });
+start();
+}
+</script>
+<script>
+// Offline-Fähigkeit (nur auf einer eigenen Webadresse)
+if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
+  window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
+}
+</script>
+</body>
+</html>
