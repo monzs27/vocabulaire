@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
-<meta name="theme-color" content="#1F5B6E">
+<meta name="theme-color" content="#3A424B">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="favicon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -15,15 +15,15 @@
 <meta name="claude:search" content="Application pour apprendre les 574 mots les plus importants de la Matura de français (B1) : cartes, QCM, écriture, textes à trous, memory, jeu de course Métro Rush et Letter Rooms, avec répétition espacée.">
 <style>
 /* VOICE: coach de révision motivant · IDEA: un seul carnet de progrès pour tous les jeux · COLOUR: nuit bleu pétrole + ambre + 4 couleurs de statut · TYPE: Arial, gros chiffres · LAYOUT: tableau de bord mobile, modes en grille */
-:root{--bg:#F4F1EA;--card:#FFFDF8;--ink:#1C2A31;--grau:#6B7A80;--pet:#1F5B6E;--pet2:#E2EDF0;--ambre:#E39A2D;--linie:#E2D9C8;
---neu:#C9C2B3;--lern:#E39A2D;--gef:#3F8FB0;--ok:#2E8B57;--no:#C2493A;--okbg:#E3F4EA;--nobg:#FBE7E3;
---feld:#fff;--fastbg:#FFF3DA;--rueck:#FFF8EC;--spiel1:#FFF4E0;--aktbg:#FCEBD0;--aktink:#8A4E00;--taste:#DCD5C6;--held1:#1F5B6E;--held2:#2D7A8F;--auf:#fff;color-scheme:light}
-:root[data-theme=dark]{--bg:#10181D;--card:#18232A;--ink:#E6EDF0;--grau:#93A4AB;--pet:#6DB6CC;--pet2:#1F3640;--linie:#2C3B44;--neu:#4A555B;
---okbg:#173327;--nobg:#3B1F1B;--feld:#22303A;--fastbg:#3A3018;--rueck:#22303A;--spiel1:#2A2418;--aktbg:#3A2C16;--aktink:#F2B766;--taste:#34434C;--held1:#123640;--held2:#1D5161;--auf:#0E1A20;color-scheme:dark}
-@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#10181D;--card:#18232A;--ink:#E6EDF0;--grau:#93A4AB;--pet:#6DB6CC;--pet2:#1F3640;--linie:#2C3B44;--neu:#4A555B;
---okbg:#173327;--nobg:#3B1F1B;--feld:#22303A;--fastbg:#3A3018;--rueck:#22303A;--spiel1:#2A2418;--aktbg:#3A2C16;--aktink:#F2B766;--taste:#34434C;--held1:#123640;--held2:#1D5161;--auf:#0E1A20;color-scheme:dark}}
+:root{--bg:#F5F6F6;--card:#FFFFFF;--ink:#1F2328;--grau:#5E666E;--pet:#0F5C4D;--pet2:#E3F0EC;--ambre:#12876F;--linie:#E2E5E7;
+--neu:#C9CDD0;--lern:#E39A2D;--gef:#3F8FB0;--ok:#2E8B57;--no:#C2493A;--okbg:#E3F4EA;--nobg:#FBE7E3;
+--feld:#fff;--fastbg:#FFF4D6;--rueck:#F7F8F8;--spiel1:#FFFFFF;--aktbg:#E3F0EC;--aktink:#0F5C4D;--taste:#DDE1E3;--held1:#3A424B;--held2:#4C5660;--auf:#fff;--glanz:#4FD1B0;--t0:#E3F0EC;--t0i:#0F5C4D;--t1:#E4ECF7;--t1i:#2B5C9E;--t2:#FBEEDB;--t2i:#A25A12;color-scheme:light}
+:root[data-theme=dark]{--bg:#0F1214;--card:#181C1F;--ink:#E7EAEC;--grau:#98A1A8;--pet:#3FBF9B;--pet2:#1B2E29;--linie:#2A3035;--ambre:#1FA383;--neu:#454C52;
+--okbg:#173327;--nobg:#3B1F1B;--feld:#20262A;--fastbg:#3A3018;--rueck:#20262A;--spiel1:#181C1F;--aktbg:#1B2E29;--aktink:#6FD9BB;--taste:#2E353A;--held1:#1B1F22;--held2:#2A3136;--auf:#0B1512;--glanz:#4FD1B0;--t0:#173029;--t0i:#5FD3B2;--t1:#1A2638;--t1i:#8DB5EC;--t2:#33261A;--t2i:#F0B46C;color-scheme:dark}
+@media (prefers-color-scheme:dark){:root:not([data-theme=light]){--bg:#0F1214;--card:#181C1F;--ink:#E7EAEC;--grau:#98A1A8;--pet:#3FBF9B;--pet2:#1B2E29;--linie:#2A3035;--ambre:#1FA383;--neu:#454C52;
+--okbg:#173327;--nobg:#3B1F1B;--feld:#20262A;--fastbg:#3A3018;--rueck:#20262A;--spiel1:#181C1F;--aktbg:#1B2E29;--aktink:#6FD9BB;--taste:#2E353A;--held1:#1B1F22;--held2:#2A3136;--auf:#0B1512;--glanz:#4FD1B0;--t0:#173029;--t0i:#5FD3B2;--t1:#1A2638;--t1i:#8DB5EC;--t2:#33261A;--t2i:#F0B46C;color-scheme:dark}}
 *{box-sizing:border-box;margin:0}
-html,body{background:var(--bg);color:var(--ink);font-family:Arial,Helvetica,sans-serif;line-height:1.45;-webkit-text-size-adjust:100%}
+html,body{background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;line-height:1.45;-webkit-text-size-adjust:100%}
 .wrap{max-width:640px;margin:0 auto;padding:max(14px,env(safe-area-inset-top)) 14px 40px}
 h1{font-size:27px;color:var(--pet);line-height:1.1}
 h2{font-size:21px;color:var(--pet);line-height:1.2}
@@ -31,7 +31,7 @@ h3{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gra
 .klein{font-size:13px;color:var(--grau)}
 .karte{background:var(--card);border:1px solid var(--linie);border-radius:14px;padding:14px 15px;margin:10px 0}
 .btn{display:block;width:100%;font:inherit;font-weight:bold;font-size:17px;border:none;border-radius:12px;padding:14px;background:var(--pet);color:var(--auf);cursor:pointer;margin-top:10px}
-.btn.amb{background:var(--ambre);color:#2a1a00}
+.btn.amb{background:var(--ambre);color:#fff}
 .btn.zwei{background:transparent;color:var(--pet);border:2px solid var(--pet)}
 .btn:disabled{opacity:.35}
 .zur{background:none;border:none;font:inherit;font-weight:bold;color:var(--pet);cursor:pointer;padding:4px 0;margin-bottom:6px}
@@ -41,7 +41,7 @@ h3{font-size:12.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--gra
 .leg i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:6px;vertical-align:-1px}
 .big{font-size:30px;font-weight:bold;color:var(--pet)}
 .modes{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.mode{background:var(--card);border:1px solid var(--linie);border-radius:14px;padding:12px;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:104px;position:relative}
+.mode{box-shadow:0 1px 2px rgba(0,0,0,.05);background:var(--card);border:1px solid var(--linie);border-radius:14px;padding:12px;text-align:left;font:inherit;color:inherit;cursor:pointer;min-height:104px;position:relative}
 .mode .e{font-size:28px}
 .mode .n{font-weight:bold;font-size:15.5px;margin-top:2px}
 .mode .d{font-size:12.5px;color:var(--grau);line-height:1.3;margin-top:2px}
@@ -94,7 +94,7 @@ input[type=text]:focus{outline:none;border-color:var(--pet)}
 .tuer{font-size:54px;transition:transform .6s}
 .tuer.offen{transform:scale(1.25) rotate(-8deg)}
 /* Runner */
-#rn{width:100%;display:block;border-radius:16px;touch-action:none;background:#20304A}
+#rn{display:block;touch-action:none}
 .hud{display:flex;justify-content:space-between;font-weight:bold;margin:6px 2px;font-size:16px}
 body.voll{overflow:hidden}
 body.voll .wrap{position:fixed;left:0;right:0;top:0;height:100%;overflow-y:auto;-webkit-overflow-scrolling:touch;overscroll-behavior:contain;padding:max(8px,env(safe-area-inset-top)) 12px 10px;display:flex;flex-direction:column}
@@ -108,10 +108,10 @@ body.voll .prompt{margin:8px 0 2px}
 /* Startseite */
 .held{background:linear-gradient(135deg,var(--held1),var(--held2));color:#fff;border-radius:18px;padding:14px 15px;margin:10px 0;position:relative;overflow:hidden}
 .held .klein{color:rgba(255,255,255,.78)}
-.held .btn{background:var(--ambre);color:#2a1a00;margin-top:12px}
+.held .btn{background:var(--ambre);color:#fff;margin-top:12px}
 .lvl{display:flex;align-items:center;gap:10px}
 .lvl .abz{width:46px;height:46px;border-radius:14px;background:rgba(255,255,255,.16);display:flex;align-items:center;justify-content:center;font-size:26px;flex:0 0 46px}
-.xpbar{height:7px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:5px}.xpbar div{height:100%;background:#FFD58A;border-radius:99px}
+.xpbar{height:7px;border-radius:99px;background:rgba(255,255,255,.22);overflow:hidden;margin-top:5px}.xpbar div{height:100%;background:var(--glanz);border-radius:99px}
 .pillen{display:flex;gap:6px;flex-wrap:wrap;margin-top:10px}
 .pille{background:rgba(255,255,255,.14);border-radius:99px;padding:4px 10px;font-size:13px;font-weight:bold}
 .gruppe{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -120,12 +120,40 @@ body.voll .prompt{margin:8px 0 2px}
 .rek{font-size:11.5px;font-weight:bold;color:var(--aktink);margin-top:4px}
 .woche{display:flex;align-items:flex-end;gap:6px;height:86px;margin-top:8px}
 .woche div{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;font-size:11px;color:var(--grau)}
-.woche span{display:block;width:100%;border-radius:6px 6px 2px 2px;background:var(--pet);min-height:3px}
-.woche .heute span{background:var(--ambre)}
+.woche span{display:block;width:100%;border-radius:6px 6px 2px 2px;background:var(--neu);min-height:3px}
+.woche .heute{color:var(--ink);font-weight:bold}
 .schalter{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-top:1px solid var(--linie)}
 #toast{position:fixed;left:50%;top:14px;transform:translate(-50%,-140%);z-index:90;background:var(--card);color:var(--ink);border:2px solid var(--ambre);border-radius:14px;padding:10px 16px;font-weight:bold;box-shadow:0 8px 24px rgba(0,0,0,.2);transition:transform .35s;max-width:92vw;text-align:center}
 #toast.da{transform:translate(-50%,0)}
 #konfetti{position:fixed;inset:0;pointer-events:none;z-index:89}
+/* Icons und Kacheln */
+.ico{display:inline-block;vertical-align:-4px;flex:0 0 auto}
+.kachel{display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+.ik{width:40px;height:40px;border-radius:12px;display:flex;align-items:center;justify-content:center;margin-bottom:8px}
+.g0 .ik,.ik.g0{background:var(--t0);color:var(--t0i)}.g1 .ik,.ik.g1{background:var(--t1);color:var(--t1i)}.g2 .ik,.ik.g2{background:var(--t2);color:var(--t2i)}
+.gruppe .mode .n{font-size:15.5px;margin-top:0}
+.gruppe > .kachel:last-child:nth-child(odd){grid-column:1/-1;display:grid;grid-template-columns:40px 1fr;column-gap:12px;align-items:center}
+.gruppe > .kachel:last-child:nth-child(odd) .ik{grid-row:1/4;margin:0}
+.kopf-logo{display:flex;align-items:center;gap:10px}
+.logo{width:40px;height:40px;border-radius:12px;background:var(--held1);color:#fff;display:flex;align-items:center;justify-content:center}
+.rund{width:40px;height:40px;border-radius:50%;border:1px solid var(--linie);background:var(--card);color:var(--ink);display:flex;align-items:center;justify-content:center;cursor:pointer}
+.pille .ico{vertical-align:-3px;margin-right:3px}
+.abz.zahl{font-size:20px;font-weight:800;background:rgba(255,255,255,.14);border:2px solid rgba(255,255,255,.35)}
+.banner{width:100%;min-height:0;display:flex;gap:12px;align-items:center}
+.zeilenknopf{display:flex;align-items:center;justify-content:center;gap:7px}
+summary .ico{margin-right:6px}
+.kopfzeile .ik{width:34px;height:34px;border-radius:10px;margin:0}
+.endicon{width:64px;height:64px;border-radius:20px;margin:0 auto 6px;display:flex;align-items:center;justify-content:center;background:var(--t0);color:var(--t0i)}
+.rn-hud{display:flex;align-items:center;gap:10px;margin:4px 2px 8px}
+.rn-leben{display:flex;gap:2px}.rn-punkte{margin-left:auto;font-weight:800;font-size:18px;display:flex;align-items:center;gap:5px}
+.rn-combo{font-weight:800;color:var(--ambre);display:flex;align-items:center;gap:3px}
+.rn-box{flex:1;min-height:320px;position:relative;border-radius:18px;overflow:hidden;background:#1A2229}
+.rn-box canvas{display:block;touch-action:none}
+.rn-start{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:center;gap:10px;padding:22px;background:linear-gradient(180deg,rgba(26,34,41,.55),rgba(26,34,41,.92));color:#fff}
+.rn-start-titel{font-size:28px;font-weight:800;letter-spacing:-.5px;margin-bottom:4px}
+.rn-regel{display:flex;gap:10px;align-items:flex-start;font-size:14.5px;line-height:1.35;color:rgba(255,255,255,.88)}
+.rn-regel .ico{color:#4FD1B0;margin-top:1px}
+.rn-start .btn{background:#12876F;color:#fff;margin-top:10px}
 table.liste{width:100%;border-collapse:collapse;font-size:14px}
 table.liste td{padding:6px 4px;border-bottom:1px solid var(--linie);vertical-align:top}
 .dot{display:inline-block;width:10px;height:10px;border-radius:50%}
@@ -208,11 +236,11 @@ const zeitFmt = s => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
 const TAGK = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
 function wocheHtml() {
   const t = heute(), tage = Array.from({ length: 7 }, (_, k) => t - 6 + k), werte = tage.map(d => (S.log[d] || {}).n || 0), max = Math.max(S.opt.ziel, ...werte);
-  return `<div class="woche">${tage.map((d, k) => `<div class="${d === t ? 'heute' : ''}"><b style="color:var(--ink);font-size:11px">${werte[k] || ''}</b><span style="height:${Math.max(werte[k] / max * 62, 3)}px;${werte[k] >= S.opt.ziel ? 'background:var(--ok)' : ''}"></span>${TAGK[new Date(d * 86400000).getUTCDay()]}</div>`).join('')}</div>
-    <p class="klein" style="margin-top:4px">Antworten pro Tag · <span style="color:var(--ok)">grün</span> = Tagesziel (${S.opt.ziel}) erreicht</p>`;
+  return `<div class="woche">${tage.map((d, k) => `<div class="${d === t ? 'heute' : ''}"><b style="color:var(--ink);font-size:11px">${werte[k] || ''}</b><span style="height:${Math.max(werte[k] / max * 62, 3)}px;${werte[k] >= S.opt.ziel ? 'background:var(--ambre)' : ''}"></span>${TAGK[new Date(d * 86400000).getUTCDay()]}</div>`).join('')}</div>
+    <p class="klein" style="margin-top:4px">Antworten pro Tag · <span style="color:var(--ambre);font-weight:bold">grün</span> = Tagesziel (${S.opt.ziel}) erreicht</p>`;
 }
 function ring(wert, ziel, gr = 64) { const a = Math.min(wert / ziel, 1), r = gr / 2 - 6, u = 2 * Math.PI * r;
-  return `<svg width="${gr}" height="${gr}" viewBox="0 0 ${gr} ${gr}"><circle cx="${gr / 2}" cy="${gr / 2}" r="${r}" stroke="rgba(255,255,255,.22)" stroke-width="7" fill="none"/><circle cx="${gr / 2}" cy="${gr / 2}" r="${r}" stroke="${a >= 1 ? '#7EE0A4' : '#FFD58A'}" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="${u * a} ${u}" transform="rotate(-90 ${gr / 2} ${gr / 2})"/><text x="50%" y="47%" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">${a >= 1 ? '🎯' : wert}</text><text x="50%" y="68%" text-anchor="middle" font-size="9.5" fill="rgba(255,255,255,.8)">${a >= 1 ? 'geschafft' : '/ ' + ziel}</text></svg>`; }
+  return `<svg width="${gr}" height="${gr}" viewBox="0 0 ${gr} ${gr}"><circle cx="${gr / 2}" cy="${gr / 2}" r="${r}" stroke="rgba(255,255,255,.22)" stroke-width="7" fill="none"/><circle cx="${gr / 2}" cy="${gr / 2}" r="${r}" stroke="${a >= 1 ? '#7EE0A4' : '#4FD1B0'}" stroke-width="7" fill="none" stroke-linecap="round" stroke-dasharray="${u * a} ${u}" transform="rotate(-90 ${gr / 2} ${gr / 2})"/><text x="50%" y="47%" text-anchor="middle" font-size="15" font-weight="bold" fill="#fff">${a >= 1 ? '🎯' : wert}</text><text x="50%" y="68%" text-anchor="middle" font-size="9.5" fill="rgba(255,255,255,.8)">${a >= 1 ? 'geschafft' : '/ ' + ziel}</text></svg>`; }
 
 const app = document.getElementById('app');
 const esc = s => String(s).replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
@@ -372,25 +400,58 @@ function sicherung() {
   };
 }
 try { navigator.storage && navigator.storage.persist && navigator.storage.persist(); } catch (_) {}
+// ---------- Eigenes Icon-Set (SVG, passt sich Farbe und Dunkelmodus an) ----------
+const ICONS = {
+  karten: '<rect x="3" y="7.5" width="13.5" height="12.5" rx="2.2"/><path d="M7.5 7.5V5.2A2.2 2.2 0 0 1 9.7 3h9.1A2.2 2.2 0 0 1 21 5.2v9.1a2.2 2.2 0 0 1-2.2 2.2h-2.3"/><path d="M6.5 12h6.5M6.5 15.5h4"/>',
+  qcm: '<path d="m3.5 6.5 1.6 1.6L8.3 5"/><path d="M11.5 6.8H21"/><rect x="3.8" y="14" width="4.4" height="4.4" rx="1.1"/><path d="M11.5 16.2H21"/>',
+  schreiben: '<path d="M12 20.5h8.5"/><path d="M16.4 3.6a2.1 2.1 0 0 1 3 3L7.2 18.8l-4 1 1-4Z"/><path d="m14.5 5.5 3 3"/>',
+  luecke: '<path d="M3 8h3.5M17.5 8H21M3 16h18"/><rect x="9" y="4.8" width="6" height="6.4" rx="1.2" stroke-dasharray="2.1 1.7"/>',
+  rooms: '<path d="M6 21V4.2A1.2 1.2 0 0 1 7.2 3h9.6A1.2 1.2 0 0 1 18 4.2V21"/><path d="M3.5 21h17"/><circle cx="12" cy="10.5" r="1.7"/><path d="M12 12.2v3.3"/>',
+  memory: '<rect x="3" y="3" width="8" height="8" rx="1.8"/><rect x="13" y="3" width="8" height="8" rx="1.8" fill="currentColor" fill-opacity=".22"/><rect x="3" y="13" width="8" height="8" rx="1.8" fill="currentColor" fill-opacity=".22"/><rect x="13" y="13" width="8" height="8" rx="1.8"/>',
+  runner: '<rect x="5" y="3" width="14" height="14.5" rx="3.2"/><path d="M5 10.5h14"/><circle cx="9" cy="14" r=".9" fill="currentColor"/><circle cx="15" cy="14" r=".9" fill="currentColor"/><path d="m8.2 21 1.8-3.5M15.8 21 14 17.5"/>',
+  astro: '<circle cx="15" cy="15" r="4.8"/><path d="M11.3 11.3 4 4M12.8 9.2 8 4.4M9.2 12.8 4.4 8"/>',
+  motus: '<rect x="2.5" y="7.5" width="5.6" height="9" rx="1.3"/><rect x="9.2" y="7.5" width="5.6" height="9" rx="1.3" fill="currentColor" fill-opacity=".25"/><rect x="15.9" y="7.5" width="5.6" height="9" rx="1.3"/>',
+  flamme: '<path d="M12 21.5c3.9 0 6.8-2.6 6.8-6.3 0-3.6-2.7-5.6-3.9-9.2-1.5 1.8-2 3.3-2 4.9-1.1-.9-2.1-2.5-2.1-4.6-2.8 2.2-5.6 5.3-5.6 8.9 0 3.7 2.9 6.3 6.8 6.3Z"/>',
+  uhr: '<circle cx="12" cy="12" r="8.8"/><path d="M12 7.3V12l3.1 2"/>',
+  blitz: '<path d="M13.2 2.5 4.5 13.6h6.8l-1 7.9 8.7-11.1h-6.8Z"/>',
+  joker: '<path d="M12 2.5v19M3.8 7.3l16.4 9.4M20.2 7.3 3.8 16.7"/><path d="m9.6 3.9 2.4 2.2 2.4-2.2M9.6 20.1l2.4-2.2 2.4 2.2"/>',
+  buch: '<path d="M4 19.2A2.3 2.3 0 0 1 6.3 17H20V3H6.3A2.3 2.3 0 0 0 4 5.3Z"/><path d="M4 19.2A2.3 2.3 0 0 0 6.3 21.5H20V17"/>',
+  bilan: '<path d="M3.5 3.5v17h17"/><path d="M8 16.5v-4M12.5 16.5v-8M17 16.5v-6"/>',
+  sichern: '<path d="M12 3.5v11"/><path d="m7.5 10 4.5 4.5 4.5-4.5"/><path d="M4 16.5v2.2A1.8 1.8 0 0 0 5.8 20.5h12.4a1.8 1.8 0 0 0 1.8-1.8v-2.2"/>',
+  sonne: '<circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M5.3 5.3l1.4 1.4M17.3 17.3l1.4 1.4M2.5 12h2M19.5 12h2M5.3 18.7l1.4-1.4M17.3 6.7l1.4-1.4"/>',
+  mond: '<path d="M20.5 13A8.6 8.6 0 1 1 11 3.5a6.7 6.7 0 0 0 9.5 9.5Z"/>',
+  regler: '<path d="M4 20.5V14M4 10V3.5M12 20.5V12M12 8V3.5M20 20.5V16M20 12V3.5M1.5 14h5M9.5 8h5M17.5 16h5"/>',
+  hilfe: '<circle cx="12" cy="12" r="8.8"/><path d="M9.3 9.2a2.8 2.8 0 0 1 5.4.9c0 1.9-2.7 2.6-2.7 2.6M12 16.6h.01"/>',
+  pokal: '<path d="M8 21h8M12 16.5V21M7 3.5h10V9a5 5 0 0 1-10 0Z"/><path d="M17 5h2.8v1.7A3.3 3.3 0 0 1 17 10M7 5H4.2v1.7A3.3 3.3 0 0 0 7 10"/>',
+  ziel: '<circle cx="12" cy="12" r="8.8"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.3" fill="currentColor"/>',
+  play: '<path d="M7.5 4.8v14.4L19.5 12Z" fill="currentColor"/>',
+  x: '<path d="M17.5 6.5l-11 11M6.5 6.5l11 11"/>',
+  stern: '<path d="m12 3.2 2.7 5.5 6 .9-4.4 4.2 1 6-5.3-2.8-5.3 2.8 1-6L3.3 9.6l6-.9Z"/>',
+  muskel: '<path d="M4 15.5 9 20.5M15 4.5l5 5M7.5 12.5l4 4M12.5 7.5l4 4M3.5 18l2.5 2.5M18 3.5l2.5 2.5M9.5 14.5l5-5"/>',
+  logo: '<rect x="3" y="6.5" width="13.5" height="11" rx="2.2" fill="currentColor" fill-opacity=".18"/><rect x="6.5" y="3.5" width="14.5" height="11" rx="2.2"/><path d="M10 7.5l1.8 4 1.8-4M15.5 7.5h2.5"/>'
+};
+function ico(name, gr = 22, extra = '') { return `<svg class="ico" width="${gr}" height="${gr}" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" ${extra}>${ICONS[name] || ''}</svg>`; }
+const EMOJI_ICON = { '🗂️': 'karten', '✅': 'qcm', '✍️': 'schreiben', '🧩': 'luecke', '🔐': 'rooms', '🃏': 'memory', '🚇': 'runner', '☄️': 'astro', '🟩': 'motus', '📸': 'bilan', '📖': 'buch', '💾': 'sichern' };
+const GRUPPE_VON = { karten: 0, qcm: 0, schreiben: 1, luecke: 1, rooms: 1, memory: 2, runner: 2, astro: 2, motus: 2 };
 function rekordText(id) {
   const r = S.rec || {};
-  if (id === 'runner' && r.runner) return `🏆 Rekord ⭐ ${r.runner}`;
-  if (id === 'astro' && r.astro) return `🏆 Rekord ⭐ ${r.astro}`;
-  if (id === 'memory' && r.memory !== undefined) return `🏆 Rekord ${r.memory} Coups`;
-  if (id === 'rooms' && r.rooms !== undefined) return `🏆 Rekord ${zeitFmt(r.rooms)}`;
-  if (id === 'motus' && S.mot && S.mot.stat) { const b = Object.keys(S.mot.stat).filter(k => k !== 'x').map(Number); if (b.length) return `🏆 Bestwert ${Math.min(...b)}/6 · Serie ${S.mot.serie || 0}`; }
+  if (id === 'runner' && r.runner) return `Rekord: ${r.runner} Punkte`;
+  if (id === 'astro' && r.astro) return `Rekord: ${r.astro} Punkte`;
+  if (id === 'memory' && r.memory !== undefined) return `Rekord: ${r.memory} Züge`;
+  if (id === 'rooms' && r.rooms !== undefined) return `Rekord: ${zeitFmt(r.rooms)} min`;
+  if (id === 'motus' && S.mot && S.mot.stat) { const b = Object.keys(S.mot.stat).filter(k => k !== 'x').map(Number); if (b.length) return `Bestwert: ${Math.min(...b)}/6`; }
   return '';
 }
-const GRUPPEN = [['📚 Apprendre', ['karten', 'qcm']], ['✍️ Écrire', ['schreiben', 'luecke', 'rooms']], ['🎮 Jouer', ['memory', 'runner', 'astro', 'motus']]];
+const GRUPPEN = [['📚 Apprendre', ['karten', 'qcm']], ['✍️ Écrire', ['schreiben', 'luecke', 'rooms']], ['🎮 Jouer', ['memory', 'runner', 'astro']]];
 function start() {
   vollbild(false); top();
   if (!S.name) {
-    app.innerHTML = `<p class="klein">Französisch-Matura B1</p><h1>Vocabulaire Matura</h1>
+    app.innerHTML = `<div class="kopf-logo" style="margin:6px 0 4px"><div class="logo"><span style="font-weight:800;font-size:19px;letter-spacing:-.5px">V<span style="color:var(--glanz)">m</span></span></div><div><p class="klein" style="line-height:1.2">Französisch-Matura B1</p><h1 style="font-size:23px;color:var(--ink)">Vocabulaire Matura</h1></div></div>
     <div class="karte"><p>Die <b>574 wichtigsten Wörter</b> aus 34 Matura-Aufgabenheften – mit 9 Lernmodi, vom Karteikärtchen bis zum Spiel.</p></div>
     <div class="karte"><b>💡 So bleibt alles im Langzeitgedächtnis</b><p style="margin-top:6px;font-size:14.5px">Jedes Wort hat eine <b>Stufe von 0 bis 6</b>. Weißt du es, steigt es eine Stufe und kommt erst später wieder: nach <b>1, 2, 4, 8, 16, 32 Tagen</b>. Weißt du es nicht, fällt es auf Stufe 1 zurück und kommt noch heute wieder. Alle Modi schreiben in <b>dasselbe Gedächtnis</b>.</p></div>
     <label class="klein" for="nm">Ton prénom :</label><input type="text" id="nm" maxlength="24" autocomplete="off" placeholder="Prénom" style="margin-top:6px" autofocus>
     <button class="btn" id="go" disabled>C’est parti !</button>
-    <button class="btn zwei" id="hab">💾 Ich habe schon einen Sicherungscode</button>`;
+    <button class="btn zwei zeilenknopf" id="hab">${ico('sichern', 18)} Ich habe schon einen Sicherungscode</button>`;
     const nm = document.getElementById('nm'), go = document.getElementById('go');
     nm.oninput = () => go.disabled = !nm.value.trim(); fokus(nm);
     nm.onkeydown = e => { if (e.key === 'Enter' && nm.value.trim()) go.click(); };
@@ -403,36 +464,37 @@ function start() {
   const li = levelInfo(), L = S.log[heute()] || { n: 0, xp: 0 }, st = streak();
   const letzter = MODI.find(m => m.id === S.letzterModus) || MODI.find(m => m.id === 'qcm');
   const mot = S.mot && S.mot.heute && S.mot.heute.tag === heute() ? S.mot.heute : null, motFertig = mot && mot.fertig;
-  const kachel = m => { const rk = rekordText(m.id); return `<button class="mode ${m.spiel ? 'spiel' : ''}" data-m="${m.id}"><span class="tag ${m.akt ? 'akt' : ''}">${m.tag}</span><div class="e">${m.e}</div><div class="n">${m.n}</div><div class="d">${m.d}</div>${rk ? `<div class="rek">${rk}</div>` : ''}</button>`; };
-  app.innerHTML = `<div class="zeile"><div><p class="klein">Salut ${esc(S.name)} !</p><h1 style="font-size:24px">Vocabulaire Matura</h1></div><button class="chip" id="themaBtn" title="Hell / Dunkel" style="font-size:18px;padding:6px 10px">${S.opt.theme === 'dark' ? '☀️' : S.opt.theme === 'light' ? '🌙' : '🌓'}</button></div>
+  const kachel = m => { const rk = rekordText(m.id), g = GRUPPE_VON[m.id]; return `<button class="mode kachel g${g}" data-m="${m.id}"><span class="ik">${ico(m.id)}</span><div class="n">${m.n}</div><div class="d">${m.d}</div>${rk ? `<div class="rek">${ico('pokal', 13)} ${rk.replace(/^🏆\s*/, '')}</div>` : ''}</button>`; };
+  const dunkelJetzt = document.documentElement.dataset.theme === 'dark' || (S.opt.theme === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
+  app.innerHTML = `<div class="zeile"><div class="kopf-logo"><div class="logo"><span style="font-weight:800;font-size:19px;letter-spacing:-.5px">V<span style="color:var(--glanz)">m</span></span></div><div><p class="klein" style="line-height:1.2">Bonjour ${esc(S.name)}</p><h1 style="font-size:21px;color:var(--ink)">Vocabulaire Matura</h1></div></div><button class="rund" id="themaBtn" aria-label="Hell / Dunkel">${ico(dunkelJetzt ? 'sonne' : 'mond', 19)}</button></div>
   <div class="held">
-    <div class="lvl"><div class="abz">${li.e}</div><div style="flex:1;min-width:0"><div class="klein">Niveau ${li.nr}</div><b style="font-size:18px">${li.n}</b>
-      <div class="xpbar"><div style="width:${Math.round(li.anteil * 100)}%"></div></div><div class="klein" style="margin-top:3px">${li.bis ? `${S.xp} / ${li.bis} XP bis zum nächsten Niveau` : `${S.xp} XP – höchstes Niveau!`}</div></div>
+    <div class="lvl"><div class="abz zahl">${li.nr}</div><div style="flex:1;min-width:0"><div class="klein">Niveau ${li.nr} von ${LEVEL.length}</div><b style="font-size:18px">${li.n}</b>
+      <div class="xpbar"><div style="width:${Math.round(li.anteil * 100)}%"></div></div><div class="klein" style="margin-top:3px">${li.bis ? `${S.xp} / ${li.bis} XP` : `${S.xp} XP – höchstes Niveau`}</div></div>
       <div style="text-align:center">${ring(L.n, S.opt.ziel)}<div class="klein" style="font-size:11px">Tagesziel</div></div></div>
-    <div class="pillen"><span class="pille">🔥 ${st} Tag${st === 1 ? '' : 'e'}</span>${S.joker ? `<span class="pille">🧊 ${S.joker} Joker</span>` : ''}<span class="pille">📌 ${due} fällig</span><span class="pille">⭐ ${L.xp || 0} XP heute</span></div>
-    <button class="btn" data-m="${letzter.id}">▶ ${due ? `${due} Wörter wiederholen` : 'Weiterlernen'} · ${letzter.e} ${letzter.n}</button>
+    <div class="pillen"><span class="pille">${ico('flamme', 15)}${st} Tag${st === 1 ? '' : 'e'}</span>${S.joker ? `<span class="pille">${ico('joker', 15)}${S.joker} Joker</span>` : ''}<span class="pille">${ico('uhr', 15)}${due} fällig</span><span class="pille">${ico('blitz', 15)}${L.xp || 0} XP</span></div>
+    <button class="btn zeilenknopf" data-m="${letzter.id}">${ico('play', 18)} ${due ? `${due} Wörter wiederholen` : 'Weiterlernen'} <span style="opacity:.75;font-weight:normal">· ${letzter.n}</span></button>
   </div>
-  ${Object.keys(S.w).length >= 10 && (!S.gesichert || heute() - S.gesichert >= 7) ? `<button class="mode" id="erin" style="width:100%;min-height:0;display:flex;gap:12px;align-items:center;margin-bottom:8px;border-color:var(--ambre)"><span style="font-size:28px">💾</span><span><b>Sichere deinen Lernstand</b><br><span class="klein">${S.gesichert ? `Letzte Sicherung vor ${heute() - S.gesichert} Tagen` : 'Noch nie gesichert'} – dauert 10 Sekunden</span></span></button>` : ''}
-  <button class="mode spiel" data-m="motus" style="width:100%;min-height:0;display:flex;gap:12px;align-items:center"><span style="font-size:30px">🟩</span><span><b style="font-size:16px">${motFertig ? 'Mot du jour gelöst ✔' : 'Le Mot du jour wartet!'}</b><br><span class="klein">${motFertig ? `Serie: ${S.mot.serie || 0} Tag(e) · morgen gibt es ein neues Wort` : 'Ein Rätselwort pro Tag – dasselbe für die ganze Klasse'}</span></span></button>
-  ${GRUPPEN.map(([titel, ids]) => `<h3>${titel}</h3><div class="gruppe">${ids.map(id => kachel(MODI.find(m => m.id === id))).join('')}</div>`).join('')}
-  <h3>📊 Ma semaine</h3>
+  ${Object.keys(S.w).length >= 10 && (!S.gesichert || heute() - S.gesichert >= 7) ? `<button class="mode banner" id="erin" style="margin-bottom:8px;border-color:var(--ambre)"><span class="ik g0" style="margin:0">${ico('sichern')}</span><span><b>Sichere deinen Lernstand</b><br><span class="klein">${S.gesichert ? `Letzte Sicherung vor ${heute() - S.gesichert} Tagen` : 'Noch nie gesichert'} – dauert 10 Sekunden</span></span></button>` : ''}
+  <button class="mode banner g2" data-m="motus"><span class="ik" style="margin:0">${ico('motus')}</span><span style="flex:1"><b style="font-size:15.5px">${motFertig ? 'Mot du jour gelöst' : 'Le Mot du jour'}</b><br><span class="klein">${motFertig ? `Serie: ${S.mot.serie || 0} Tag(e) · morgen gibt es ein neues Wort` : 'Das Rätselwort von heute – für die ganze Klasse gleich'}</span></span>${motFertig ? `<span style="color:var(--ok)">${ico('qcm', 20)}</span>` : ''}</button>
+  ${GRUPPEN.map(([titel, ids]) => `<h3>${titel.replace(/^\S+\s+/, '')}</h3><div class="gruppe">${ids.map(id => kachel(MODI.find(m => m.id === id))).join('')}</div>`).join('')}
+  <h3>Ma semaine</h3>
   <div class="karte">${wocheHtml()}
     <div class="stat" style="margin-top:12px">${donut(z)}<div class="leg">${STAT.map((s, k) => `<div><i style="background:${s.c}"></i><b>${z[k]}</b> ${s.n}</div>`).join('')}</div></div>
     <details class="set" style="margin-top:10px"><summary>Progrès par thème</summary>${TH.map((t, k) => { const Lw = p.filter(w => w.t === k); if (!Lw.length) return ''; const q = [0, 0, 0, 0]; Lw.forEach(w => q[status(w.i)]++);
       return `<div class="thema"><div class="t"><span>${esc(t[0])}</span><span class="klein">${q[3]} / ${Lw.length}</span></div><div class="leiste">${[3, 2, 1].map(s => `<span style="width:${q[s] / Lw.length * 100}%;background:${STAT[s].c}"></span>`).join('')}</div></div>`; }).join('')}</details>
   </div>
-  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:6px"><button class="btn zwei" id="liste" style="margin:0;font-size:14.5px;padding:12px 4px">📖 Mes mots</button><button class="btn zwei" id="bil" style="margin:0;font-size:14.5px;padding:12px 4px">📸 Bilan</button><button class="btn zwei" id="sich" style="margin:0;font-size:14.5px;padding:12px 4px">💾 Sichern</button></div>
-  <div class="karte" style="margin-top:14px"><details class="set" id="einst"><summary>⚙️ Réglages</summary>
-    <p class="klein" style="margin:10px 0 6px">🎯 Tagesziel (Antworten pro Tag)</p><div class="chips" id="zlc">${[[10, '10 · locker'], [20, '20 · normal'], [35, '35 · ehrgeizig'], [50, '50 · Matura-Profi']].map(([v, l]) => `<button class="chip ${S.opt.ziel === v ? 'an' : ''}" data-v="${v}">${l}</button>`).join('')}</div>
+  <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:6px"><button class="btn zwei zeilenknopf" id="liste" style="margin:0;font-size:14px;padding:12px 4px">${ico('buch', 17)} Mots</button><button class="btn zwei zeilenknopf" id="bil" style="margin:0;font-size:14px;padding:12px 4px">${ico('bilan', 17)} Bilan</button><button class="btn zwei zeilenknopf" id="sich" style="margin:0;font-size:14px;padding:12px 4px">${ico('sichern', 17)} Sichern</button></div>
+  <div class="karte" style="margin-top:14px"><details class="set" id="einst"><summary>${ico('regler', 18)}Réglages</summary>
+    <p class="klein" style="margin:10px 0 6px">Tagesziel (Antworten pro Tag)</p><div class="chips" id="zlc">${[[10, '10 · locker'], [20, '20 · normal'], [35, '35 · ehrgeizig'], [50, '50 · Matura-Profi']].map(([v, l]) => `<button class="chip ${S.opt.ziel === v ? 'an' : ''}" data-v="${v}">${l}</button>`).join('')}</div>
     <p class="klein" style="margin:12px 0 6px">Thèmes (nichts gewählt = alle)</p><div class="chips" id="thc">${TH.map((t, k) => `<button class="chip ${S.set.th.includes(k) ? 'an' : ''}" data-t="${k}">${esc(t[0])}</button>`).join('')}</div>
     <p class="klein" style="margin:12px 0 6px">Mots (nach Häufigkeit)</p><div class="chips" id="tpc">${[[100, 'Top 100'], [250, 'Top 250'], [0, 'Tous (574)']].map(([v, l]) => `<button class="chip ${S.set.top === v ? 'an' : ''}" data-v="${v}">${l}</button>`).join('')}</div>
     <p class="klein" style="margin:12px 0 6px">Mots par séance</p><div class="chips" id="lnc">${[10, 15, 20, 30].map(v => `<button class="chip ${S.set.len === v ? 'an' : ''}" data-v="${v}">${v}</button>`).join('')}</div>
     <p class="klein" style="margin:12px 0 6px">Sens (QCM, Cartes)</p><div class="chips" id="drc">${[['fr', 'Français → Deutsch'], ['de', 'Deutsch → Français'], ['mix', 'Mélangé']].map(([v, l]) => `<button class="chip ${S.set.dir === v ? 'an' : ''}" data-v="${v}">${l}</button>`).join('')}</div>
-    <p class="klein" style="margin:12px 0 6px">Darstellung</p><div class="chips" id="thm">${[['auto', '🌓 wie Handy'], ['light', '☀️ hell'], ['dark', '🌙 dunkel']].map(([v, l]) => `<button class="chip ${S.opt.theme === v ? 'an' : ''}" data-v="${v}">${l}</button>`).join('')}</div>
-    <div class="schalter" style="margin-top:12px"><span>🔊 Töne</span><button class="chip ${S.opt.ton ? 'an' : ''}" id="tonBtn">${S.opt.ton ? 'an' : 'aus'}</button></div>
-    <div class="schalter"><span>📳 Vibration</span><button class="chip ${S.opt.vib ? 'an' : ''}" id="vibBtn">${S.opt.vib ? 'an' : 'aus'}</button></div>
+    <p class="klein" style="margin:12px 0 6px">Darstellung</p><div class="chips" id="thm">${[['auto', 'wie Handy'], ['light', 'hell'], ['dark', 'dunkel']].map(([v, l]) => `<button class="chip ${S.opt.theme === v ? 'an' : ''}" data-v="${v}">${l}</button>`).join('')}</div>
+    <div class="schalter" style="margin-top:12px"><span>Töne</span><button class="chip ${S.opt.ton ? 'an' : ''}" id="tonBtn">${S.opt.ton ? 'an' : 'aus'}</button></div>
+    <div class="schalter"><span>Vibration</span><button class="chip ${S.opt.vib ? 'an' : ''}" id="vibBtn">${S.opt.vib ? 'an' : 'aus'}</button></div>
   </details></div>
-  <details class="karte set" style="margin-top:14px"><summary>💡 Comment ça marche ? / So funktioniert’s</summary><p style="margin-top:8px;font-size:14px">Jedes Wort hat eine <b>Stufe 0–6</b>. Richtig → eine Stufe höher, nächste Abfrage nach <b>1, 2, 4, 8, 16, 32 Tagen</b>. Falsch → zurück auf Stufe 1, das Wort kommt heute nochmal. Ein Wort, das noch nicht fällig ist, steigt nicht weiter – Wiederholen hilft nur mit Abstand! Stufe 5–6 („maîtrisé“) erreichst du nur, wenn du das Wort mindestens einmal <b>selbst geschrieben</b> hast.</p>
+  <details class="karte set" style="margin-top:14px"><summary>${ico('hilfe', 18)}So funktioniert’s</summary><p style="margin-top:8px;font-size:14px">Jedes Wort hat eine <b>Stufe 0–6</b>. Richtig → eine Stufe höher, nächste Abfrage nach <b>1, 2, 4, 8, 16, 32 Tagen</b>. Falsch → zurück auf Stufe 1, das Wort kommt heute nochmal. Ein Wort, das noch nicht fällig ist, steigt nicht weiter – Wiederholen hilft nur mit Abstand! Stufe 5–6 („maîtrisé“) erreichst du nur, wenn du das Wort mindestens einmal <b>selbst geschrieben</b> hast.</p>
   <p style="margin-top:8px;font-size:14px"><b>XP:</b> richtig 10, selbst geschrieben 15, knapp 5, falsch 2 (Üben zählt auch!). <b>Serien-Joker 🧊:</b> Nach je 7 Tagen in Folge bekommst du einen (max. 2). Verpasst du einen Tag, rettet er automatisch deine Serie. Alles wird auf diesem Gerät gespeichert.</p>
   <p class="klein" style="margin-top:8px"><a href="#" id="reset" style="color:var(--grau)">Alles zurücksetzen</a></p></details>`;
   app.querySelectorAll('[data-m]').forEach(b => b.onclick = () => MODUS[b.dataset.m]());
@@ -445,8 +507,7 @@ function start() {
   app.querySelectorAll('#thm .chip').forEach(b => b.onclick = () => { S.opt.theme = b.dataset.v; themaSetzen(); neu(); });
   document.getElementById('tonBtn').onclick = () => { S.opt.ton = !S.opt.ton; if (S.opt.ton) ton('ok', true); neu(); };
   document.getElementById('vibBtn').onclick = () => { S.opt.vib = !S.opt.vib; if (S.opt.vib) vib('ok'); neu(); };
-  document.getElementById('themaBtn').onclick = () => { const dunkel = document.documentElement.dataset.theme === 'dark' || (S.opt.theme === 'auto' && window.matchMedia && matchMedia('(prefers-color-scheme: dark)').matches);
-    S.opt.theme = dunkel ? 'light' : 'dark'; themaSetzen(); save(); start(); };
+  document.getElementById('themaBtn').onclick = () => { S.opt.theme = dunkelJetzt ? 'light' : 'dark'; themaSetzen(); save(); start(); };
   document.getElementById('liste').onclick = liste;
   document.getElementById('bil').onclick = bilan;
   document.getElementById('sich').onclick = sicherung;
@@ -454,8 +515,13 @@ function start() {
   document.getElementById('reset').onclick = e => { e.preventDefault(); if (confirm('Wirklich den ganzen Lernstand löschen?')) { S = leer(); S.xp = 0; S.log = {}; S.modeN = {}; S.rec = {}; S.opt = { ziel: 20, ton: true, vib: true, theme: 'auto' }; S.joker = 0; S.jokerTage = []; save(); themaSetzen(); start(); } };
 }
 function kopf(titel, info) {
-  if (document.body.classList.contains('voll')) return `<div class="kopfzeile"><button class="zur" id="zur" aria-label="Zurück">✕</button><h2>${titel}</h2></div>${info ? `<p class="klein" style="line-height:1.3">${info}</p>` : ''}`;
-  return `<button class="zur" id="zur">← Accueil</button><h2>${titel}</h2>${info ? `<p class="klein">${info}</p>` : ''}`;
+  // führendes Emoji durch das passende Icon ersetzen
+  let ik = '';
+  const m = titel.match(/^(\S+)\s+(.*)$/);
+  if (m && EMOJI_ICON[m[1]]) { const n = EMOJI_ICON[m[1]]; ik = `<span class="ik g${GRUPPE_VON[n] ?? 0}">${ico(n, 20)}</span>`; titel = m[2]; }
+  else { const mm = MODI.find(x => x.n === titel); if (mm) ik = `<span class="ik g${GRUPPE_VON[mm.id]}">${ico(mm.id, 20)}</span>`; }
+  if (document.body.classList.contains('voll')) return `<div class="kopfzeile"><button class="zur" id="zur" aria-label="Zurück">${ico('x', 18)}</button>${ik}<h2>${titel}</h2></div>${info ? `<p class="klein" style="line-height:1.3">${info}</p>` : ''}`;
+  return `<button class="zur" id="zur">← Accueil</button><div class="kopfzeile" style="margin-top:4px">${ik}<h2>${titel}</h2></div>${info ? `<p class="klein">${info}</p>` : ''}`;
 }
 // ---------- Vollbild für alle Modi: passt sich an den sichtbaren Bereich (über der Handy-Tastatur) an ----------
 try { if (window.self !== window.top) document.body.classList.add('eingebettet'); } catch (_) { document.body.classList.add('eingebettet'); }
@@ -476,9 +542,9 @@ function ende(titel, erg, extra, nochmal) {
   vollbild(false); top();
   if (/Rekord/.test(titel)) setTimeout(() => { konfetti(); ton('rekord', true); }, 200);
   const ok = erg.filter(x => x.ok).length;
-  app.innerHTML = kopf(titel) + `<div class="karte" style="text-align:center"><div style="font-size:46px">${!erg.length ? '💪' : ok === erg.length ? '🏆' : ok >= erg.length * .7 ? '⭐' : '💪'}</div>
+  app.innerHTML = kopf(titel) + `<div class="karte" style="text-align:center"><div class="endicon">${ico(!erg.length ? 'blitz' : ok === erg.length ? 'pokal' : ok >= erg.length * .7 ? 'stern' : 'blitz', 32)}</div>
    <h2>${erg.length ? `${ok} / ${erg.length} du premier coup` : 'Keine Wörter geschafft – nochmal!'}</h2><p class="klein" style="margin-top:4px">${extra ? 'Extra-Training: Heute war nichts mehr fällig – diese Runde verändert die Stufen nicht.' : 'Dein Lernstand ist gespeichert. Falsche Wörter kommen heute nochmal dran.'}</p></div>
-   <div class="karte"><table class="liste">${erg.map(x => `<tr><td>${x.ok ? '✅' : '❌'}</td><td><b>${esc(W[x.i].fr)}</b></td><td>${esc(kurzDe(W[x.i].de))}</td><td style="white-space:nowrap"><span class="dot" style="background:${STAT[status(x.i)].c}"></span> ${st(x.i).b}</td></tr>`).join('')}</table></div>
+   <div class="karte"><table class="liste">${erg.map(x => `<tr><td>${x.ok ? '<b style="color:var(--ok)">✓</b>' : '<b style="color:var(--no)">✗</b>'}</td><td><b>${esc(W[x.i].fr)}</b></td><td>${esc(kurzDe(W[x.i].de))}</td><td style="white-space:nowrap"><span class="dot" style="background:${STAT[status(x.i)].c}"></span> ${st(x.i).b}</td></tr>`).join('')}</table></div>
    <button class="btn amb" id="nochmal">Encore une séance</button><button class="btn zwei" id="home">Accueil</button>`;
   bindZur(); document.getElementById('nochmal').onclick = () => { vollbild(true); nochmal(); }; document.getElementById('home').onclick = start;
 }
@@ -509,7 +575,7 @@ function karten() {
     top(); const d = richtung();
     const vorne = d === 'fr' ? `<div class="prompt">${esc(w.fr)}</div><div class="sub">${esc(TH[w.t][0])}</div>` : `<div class="prompt" style="font-size:23px">${esc(w.de)}</div><div class="sub">Wie heißt das auf Französisch?</div>`;
     const hinten = `<div class="prompt" style="font-size:${d === 'fr' ? 22 : 26}px">${esc(d === 'fr' ? w.de : w.fr)}</div><div class="bsp">${esc(w.ex)}</div>`;
-    app.innerHTML = kopf('🗂️ Cartes') + fortschritt(f.k, f.n) + (f.wieder ? '<p class="klein" style="color:var(--no)">🔁 Noch einmal</p>' : '') +
+    app.innerHTML = kopf('🗂️ Cartes') + fortschritt(f.k, f.n) + (f.wieder ? '<p class="klein" style="color:var(--no)">↻ Noch einmal</p>' : '') +
       `<div class="flip" id="fl"><div class="in"><div class="s">${vorne}<p class="klein" style="margin-top:14px">Tippen zum Umdrehen</p></div><div class="s b">${hinten}</div></div></div>
       <div id="bt"><button class="btn" id="um">Retourner la carte</button></div>`;
     bindZur();
@@ -530,7 +596,7 @@ function qcm() {
     mischen(W).forEach(x => { if (andere.length < 3 && frei(x)) andere.push(x); });
     const opts = mischen([w, ...andere]);
     const txt = x => d === 'fr' ? kurzDe(x.de) : x.fr;
-    app.innerHTML = kopf('✅ QCM') + fortschritt(f.k, f.n) + `<div class="karte">${f.wieder ? '<p class="klein" style="color:var(--no)">🔁 Noch einmal</p>' : ''}
+    app.innerHTML = kopf('✅ QCM') + fortschritt(f.k, f.n) + `<div class="karte">${f.wieder ? '<p class="klein" style="color:var(--no)">↻ Noch einmal</p>' : ''}
       <div class="prompt" style="${d === 'de' ? 'font-size:22px' : ''}">${esc(d === 'fr' ? w.fr : w.de)}</div><div class="sub">${d === 'fr' ? 'Was bedeutet das?' : 'Wie heißt das auf Französisch?'}</div>
       <div style="margin-top:10px">${opts.map(o => `<button class="opt" data-i="${o.i}">${esc(txt(o))}</button>`).join('')}</div><div id="fb"></div></div>`;
     bindZur();
@@ -547,7 +613,7 @@ function qcm() {
 function eingabe(ziel, onCheck) {
   ziel.innerHTML = `<input type="text" id="ein" autocomplete="off" autocorrect="off" autocapitalize="off" spellcheck="false" enterkeyhint="go" placeholder="Écris en français" autofocus>
    <div class="akz">${['é', 'è', 'ê', 'à', 'â', 'ç', 'ù', 'û', 'î', 'ô', 'œ', '’'].map(c => `<button data-c="${c}">${c}</button>`).join('')}</div>
-   <div class="modes" style="margin-top:8px"><button class="btn zwei" id="tipp" style="margin:0">💡 Indice</button><button class="btn" id="pr" style="margin:0" disabled>Vérifier</button></div>`;
+   <div class="modes" style="margin-top:8px"><button class="btn zwei zeilenknopf" id="tipp" style="margin:0">${ico('hilfe', 18)} Indice</button><button class="btn" id="pr" style="margin:0" disabled>Vérifier</button></div>`;
   const e = document.getElementById('ein'), pr = document.getElementById('pr');
   e.oninput = () => pr.disabled = !e.value.trim();
   ziel.querySelectorAll('[data-c]').forEach(b => b.onclick = () => { const p = e.selectionStart ?? e.value.length; e.value = e.value.slice(0, p) + b.dataset.c + e.value.slice(e.selectionEnd ?? p); e.focus(); e.setSelectionRange(p + 1, p + 1); e.oninput(); });
@@ -566,7 +632,7 @@ function nachKontrolle(inp, weiter) {
   inp.readOnly = true;
   // „Vérifier“ wird an derselben Stelle zu „Continuer“ – kein Scrollen, Tastatur bleibt offen
   const pr = document.getElementById('pr'), tp = document.getElementById('tipp');
-  pr.disabled = false; pr.textContent = 'Continuer →'; pr.style.background = 'var(--ambre)'; pr.style.color = '#2a1a00';
+  pr.disabled = false; pr.textContent = 'Continuer →'; pr.style.background = 'var(--ambre)'; pr.style.color = '#fff';
   pr.onclick = weiter;
   if (tp) tp.disabled = true;
   inp.onkeydown = ev => { if (ev.key === 'Enter') { ev.preventDefault(); weiter(); } };
@@ -581,7 +647,7 @@ function schreiben() {
   session(liste, (w, f, rate, weiter) => {
     top(); const tl = teil(w), loes = tl.loes, zielwort = kern(tl.fr);
     const eintrag = tl.fr !== w.fr ? `<div class="klein" style="margin-top:4px">Ganzer Eintrag: ${esc(w.fr)} = ${esc(w.de)}</div>` : '';
-    app.innerHTML = kopf('✍️ Écrire') + fortschritt(f.k, f.n) + `<div class="karte">${f.wieder ? '<p class="klein" style="color:var(--no)">🔁 Noch einmal</p>' : ''}
+    app.innerHTML = kopf('✍️ Écrire') + fortschritt(f.k, f.n) + `<div class="karte">${f.wieder ? '<p class="klein" style="color:var(--no)">↻ Noch einmal</p>' : ''}
      <div class="prompt" style="font-size:23px">${esc(tl.de)}</div><div class="sub vorher">${esc(TH[w.t][0])} · Nomen mit Artikel (le oder un – egal)</div><div id="tip" class="sub vorher" style="margin-top:6px"></div>
      <div id="fb"></div><div id="ein0" style="margin-top:10px"></div></div>`;
     bindZur();
@@ -649,7 +715,7 @@ function luecke() {
     const LT = lueckenTeil(w);
     const idx = LT.satz.indexOf(w.cz);
     const satz = esc(LT.satz.slice(0, idx)) + `<span style="display:inline-block;min-width:70px;border-bottom:3px solid var(--pet);color:var(--pet);font-weight:bold;text-align:center">?</span>` + esc(LT.satz.slice(idx + w.cz.length));
-    app.innerHTML = kopf('🧩 Phrase à trous') + fortschritt(f.k, f.n) + `<div class="karte">${f.wieder ? '<p class="klein" style="color:var(--no)">🔁 Noch einmal</p>' : ''}
+    app.innerHTML = kopf('🧩 Phrase à trous') + fortschritt(f.k, f.n) + `<div class="karte">${f.wieder ? '<p class="klein" style="color:var(--no)">↻ Noch einmal</p>' : ''}
      <p class="vorher" style="font-size:20px;line-height:1.5;margin-top:6px">${satz}</p><p class="sub vorher" style="text-align:left;margin-top:8px">Gesucht: <b>${esc(LT.de)}</b> – in der passenden Form</p><div id="tip" class="sub vorher" style="text-align:left"></div>
      <div id="fb"></div><div id="ein0" style="margin-top:10px"></div></div>`;
     bindZur();
@@ -712,7 +778,7 @@ function rooms() {
       <div style="font-size:22px;font-weight:bold;margin-top:4px">${esc(kurzDe(w.de))}</div>
       <div class="slots" id="slots">${buchst.map(() => '<div class="slot"></div>').join('')}</div>
       <div class="tiles" id="tiles">${tiles.map((t, k) => `<button class="tile" data-k="${k}">${esc(t.c)}</button>`).join('')}</div>
-      <div class="modes" style="margin-top:14px"><button class="btn zwei" id="zurueck" style="margin:0;color:#fff;border-color:#fff">⌫ Effacer</button><button class="btn zwei" id="tipp" style="margin:0;color:#fff;border-color:#fff">💡 Indice</button></div></div><div id="fb"></div>`;
+      <div class="modes" style="margin-top:14px"><button class="btn zwei" id="zurueck" style="margin:0;color:#fff;border-color:#fff">⌫ Effacer</button><button class="btn zwei zeilenknopf" id="tipp" style="margin:0;color:#fff;border-color:#fff">💡 Indice</button></div></div><div id="fb"></div>`;
     bindZur();
     const slots = [...document.querySelectorAll('.slot')], tb = [...document.querySelectorAll('.tile')];
     const zeichne = () => slots.forEach((s, n) => s.textContent = gebaut[n] ? tiles[gebaut[n].k].c : '');
@@ -745,94 +811,204 @@ function stopRunner() { if (rnStop) { rnStop(); rnStop = null; } }
 function runner() {
   const { liste, extra } = auswahl(Math.max(S.set.len, 15)); if (liste.length < 3) return leerHinweis();
   top();
-  app.innerHTML = kopf('🚇 Métro Rush', 'Lauf durch das Tor mit der richtigen Übersetzung – mal von Französisch nach Deutsch, mal umgekehrt! Tippe auf eine Spur (oder wische / ← →). Tippst du nochmal auf deine Spur (oder ↑), sprintest du los – ⚡ +5 Bonus, wenn es stimmt!') +
-    `<div class="hud"><span id="hl">❤️❤️❤️</span><span id="hs">⭐ 0</span></div><div id="rnbox" style="flex:1;min-height:200px;display:flex;justify-content:center;align-items:flex-start"><canvas id="rn" width="360" height="520"></canvas></div>
-     <div id="fb"></div><button class="btn amb" id="los">▶ Start ${S.rec && S.rec.runner ? `<span style="font-weight:normal">· Rekord ⭐ ${S.rec.runner}</span>` : ''}</button>`;
+  app.innerHTML = kopf('🚇 Métro Rush') +
+    `<div class="rn-hud"><span id="hl" class="rn-leben"></span><span id="hc" class="rn-combo"></span><span id="hs" class="rn-punkte">0</span></div>
+     <div id="rnbox" class="rn-box"><canvas id="rn"></canvas>
+       <div id="rnstart" class="rn-start">
+         <div class="rn-start-titel">Métro Rush</div>
+         <div class="rn-regel">${ico('runner', 18)}<span>Lauf durch das Tor mit der <b>richtigen Übersetzung</b> – mal FR → DE, mal DE → FR.</span></div>
+         <div class="rn-regel">${ico('play', 16)}<span><b>Spur antippen</b> (oder wischen, ← →) zum Wechseln.</span></div>
+         <div class="rn-regel">${ico('blitz', 18)}<span><b>Nochmal auf deine Spur tippen</b> (oder ↑) = Sprint, +5 Bonus.</span></div>
+         <div class="rn-regel">${ico('flamme', 18)}<span>3 richtige hintereinander = <b>Punkte ×2</b>, 6 = <b>×3</b>.</span></div>
+         <button class="btn" id="los">${ico('play', 18)} Start${S.rec && S.rec.runner ? ` <span style="font-weight:normal;opacity:.8">· Rekord ${S.rec.runner}</span>` : ''}</button>
+       </div></div>`;
   bindZur();
-  const cv = document.getElementById('rn'), cx = cv.getContext('2d');
-  const dpr = Math.min(window.devicePixelRatio || 1, 2); const Wd = 360, Hd = 520; cv.width = Wd * dpr; cv.height = Hd * dpr; cx.scale(dpr, dpr);
-  const rnbox = document.getElementById('rnbox');
-  const skaliere = () => { if (!document.body.contains(cv)) { window.removeEventListener('vollgroesse', skaliere); return; }
-    const w = rnbox.clientWidth, h = rnbox.clientHeight; const s = Math.min(w / Wd, h / Hd) || 1; cv.style.width = Wd * s + 'px'; cv.style.height = Hd * s + 'px'; };
-  window.addEventListener('vollgroesse', skaliere); setTimeout(skaliere, 0);
-  const lanes = [60, 180, 300];
-  let lane = 1, px = lanes[1], leben = 3, score = 0, speed = 1.3, tor = null, queue = liste.map(w => w.i), erg = [], erst = {}, laeuft = false, t0 = 0, raf = 0, msg = null, coins = [], sprint = false;
+  const cv = document.getElementById('rn'), cx = cv.getContext('2d'), rnbox = document.getElementById('rnbox');
+  const dpr = Math.min(window.devicePixelRatio || 1, 2);
+  let Wd = 360, Hd = 520;
+  const skaliere = () => {
+    if (!document.body.contains(cv)) { window.removeEventListener('vollgroesse', skaliere); return; }
+    const w = rnbox.clientWidth, h = rnbox.clientHeight; if (w < 50 || h < 50) return;
+    Wd = w; Hd = h; cv.width = w * dpr; cv.height = h * dpr; cv.style.width = w + 'px'; cv.style.height = h + 'px'; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+    skyline = baueSkyline(); if (!laeuft) zeichne();
+  };
+  // ---- Spielzustand ----
+  let lane = 1, px = 0, leben = 3, score = 0, speed = 1.3, tor = null, queue = liste.map(w => w.i), erg = [], erst = {}, laeuft = false, t0 = 0, raf = 0, sprint = false;
+  let serie = 0, funken = [], texte = [], hinweis = null, wackeln = 0, blitzRot = 0, skyline = [];
+  const mult = () => serie >= 6 ? 3 : serie >= 3 ? 2 : 1;
+  // ---- Geometrie (Perspektive) ----
+  const horizont = () => Math.max(Hd * 0.27, 96);
+  const spielerY = () => Hd - Math.max(Hd * 0.11, 58);
+  const tiefe = p => p * p;                          // 0 = Horizont, 1 = beim Läufer
+  const yAuf = p => horizont() + (spielerY() - horizont()) * tiefe(p);
+  const spurX = (k, p) => Wd / 2 + (k - 1) * Wd * 0.31 * (0.5 + 0.5 * tiefe(p));
+  const schildB = p => Wd * 0.29 * (0.74 + 0.26 * tiefe(p));
+  const schildX = (k, p) => Wd / 2 + (k - 1) * Wd * 0.31 * (0.8 + 0.2 * tiefe(p)); // Schilder hängen wie an einer Anzeigetafel über den Gleisen
+  function baueSkyline() {
+    let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    const b = []; let x = -10; while (x < Wd + 10) { const w = 18 + rnd() * 34, h = 14 + rnd() * 46; b.push({ x, w, h, f: Array.from({ length: 6 }, () => rnd() < .35) }); x += w + 2; }
+    return b;
+  }
+  const rr = (x, y, w, h, r) => { cx.beginPath(); if (cx.roundRect) cx.roundRect(x, y, w, h, r); else cx.rect(x, y, w, h); };
+  const schrift = (t, max, gr, gew = 'bold') => { let s = gr; cx.font = `${gew} ${s}px -apple-system,Segoe UI,Roboto,Arial`; while (cx.measureText(t).width > max && s > 9) { s--; cx.font = `${gew} ${s}px -apple-system,Segoe UI,Roboto,Arial`; } return s; };
+  function textZweizeilig(t, x, y, max, gr, farbe) {
+    cx.fillStyle = farbe; cx.textAlign = 'center'; cx.textBaseline = 'middle';
+    if (schrift(t, max, gr) >= gr * 0.8 || !t.includes(' ')) { cx.fillText(t, x, y); return; }
+    const w = t.split(' '); let best = [t, ''], diff = 1e9;
+    for (let k = 1; k < w.length; k++) { const a = w.slice(0, k).join(' '), b = w.slice(k).join(' '), d = Math.abs(a.length - b.length); if (d < diff) { diff = d; best = [a, b]; } }
+    const s = Math.min(schrift(best[0], max, gr * .9), schrift(best[1], max, gr * .9)); cx.font = `bold ${s}px -apple-system,Segoe UI,Roboto,Arial`;
+    cx.fillText(best[0], x, y - s * .55); cx.fillText(best[1], x, y + s * .6);
+  }
+  // ---- Ablauf ----
   const neuesTor = () => {
     if (!queue.length || leben <= 0) return fertig();
-    const i = queue.shift(), w = W[i];
-    const andere = [];
+    const i = queue.shift(), w = W[i], andere = [];
     mischen(W).forEach(x => { if (andere.length < 2 && x.i !== i && !gleicheBedeutung(x.de, w.de) && !andere.some(a => gleicheBedeutung(a.de, x.de))) andere.push(x); });
-    const opts = mischen([w, ...andere]);
-    const vonDe = Math.random() < .5; // Ausgangswort gemischt: mal Französisch, mal Deutsch
-    const deKurz = x => kurzDe(x.de).split(', ')[0];
-    tor = { i, y: -70, vonDe, opts: opts.map(o => ({ i: o.i, t: vonDe ? kern(o.fr) : deKurz(o) })), prompt: vonDe ? deKurz(w) : kern(w.fr) };
+    const opts = mischen([w, ...andere]), vonDe = Math.random() < .5, deKurz = x => kurzDe(x.de).split(', ')[0];
+    tor = { i, p: 0, vonDe, opts: opts.map(o => ({ i: o.i, t: vonDe ? kern(o.fr) : deKurz(o) })), prompt: vonDe ? deKurz(w) : kern(w.fr), fade: 1 };
   };
-  const fertig = () => { laeuft = false; cancelAnimationFrame(raf); const neu = rekord('runner', score); setTimeout(() => ende((leben > 0 ? '🚇 Terminus ! ⭐ ' : '🚇 Game over – ⭐ ') + score + (neu && score ? ' · 🏆 Rekord!' : ''), erg, extra, runner), 400); };
-  const fit = (t, max, size) => { let s = size; cx.font = `bold ${s}px Arial`; while (cx.measureText(t).width > max && s > 10) { s--; cx.font = `bold ${s}px Arial`; } return s; };
-  const torText = (t, x, y) => {
-    cx.textAlign = 'center'; cx.fillStyle = '#1C2A31';
-    if (fit(t, 100, 16) >= 13) { cx.fillText(t, x, y + 33); return; }
-    const w = t.split(' '); let best = [t, ''], diff = 1e9;
-    for (let k = 1; k < w.length; k++) { const a = w.slice(0, k).join(' '), b = w.slice(k).join(' '); const d = Math.abs(a.length - b.length); if (d < diff) { diff = d; best = [a, b]; } }
-    const s = Math.min(fit(best[0], 100, 15), fit(best[1] || ' ', 100, 15)); cx.font = `bold ${s}px Arial`;
-    cx.fillText(best[0], x, y + 24); cx.fillText(best[1], x, y + 24 + s + 2);
+  const hud = () => {
+    document.getElementById('hl').innerHTML = [0, 1, 2].map(k => `<svg width="20" height="20" viewBox="0 0 24 24" fill="${k < leben ? '#E5484D' : 'none'}" stroke="${k < leben ? '#E5484D' : 'var(--grau)'}" stroke-width="2"><path d="M12 20.5s-7.5-4.4-7.5-10A4.3 4.3 0 0 1 12 7.7a4.3 4.3 0 0 1 7.5 2.8c0 5.6-7.5 10-7.5 10Z"/></svg>`).join('');
+    document.getElementById('hs').innerHTML = `${ico('stern', 16)} ${score}`;
+    document.getElementById('hc').innerHTML = mult() > 1 ? `${ico('flamme', 15)} ×${mult()}` : '';
   };
-  const zeichne = (dt) => {
-    cx.fillStyle = '#20304A'; cx.fillRect(0, 0, Wd, Hd);
-    // Schienen
-    const off = (t0 * speed * 0.6) % 40;
-    lanes.forEach(x => { cx.strokeStyle = '#5B6B85'; cx.lineWidth = 3; cx.beginPath(); cx.moveTo(x - 28, 0); cx.lineTo(x - 28, Hd); cx.moveTo(x + 28, 0); cx.lineTo(x + 28, Hd); cx.stroke();
-      cx.strokeStyle = '#3B4A63'; cx.lineWidth = 6; for (let y = -40 + off; y < Hd; y += 40) { cx.beginPath(); cx.moveTo(x - 34, y); cx.lineTo(x + 34, y); cx.stroke(); } });
-    // Aufgabe
-    cx.fillStyle = 'rgba(0,0,0,.45)'; cx.fillRect(0, 0, Wd, 64);
-    if (tor) { cx.fillStyle = 'rgba(255,255,255,.55)'; cx.font = 'bold 11px Arial'; cx.textAlign = 'left'; cx.fillText(tor.vonDe ? 'DE → FR' : 'FR → DE', 8, 14);
-      cx.fillStyle = '#FFD58A'; const s = fit(tor.prompt, Wd - 40, 30); cx.textAlign = 'center'; cx.fillText(tor.prompt, Wd / 2, 44); }
-    // Tor
-    if (tor) tor.opts.forEach((o, k) => { const x = lanes[k]; cx.fillStyle = '#F4F1EA'; cx.strokeStyle = '#E39A2D'; cx.lineWidth = 3;
-      cx.beginPath(); cx.roundRect ? cx.roundRect(x - 56, tor.y, 112, 54, 10) : cx.rect(x - 56, tor.y, 112, 54); cx.fill(); cx.stroke();
-      torText(o.t, x, tor.y); });
-    // Münzen
-    coins = coins.filter(c => c.a > 0); coins.forEach(c => { c.y -= 2; c.a -= .03; cx.globalAlpha = Math.max(c.a, 0); cx.font = '22px Arial'; cx.fillText('⭐', c.x, c.y); cx.globalAlpha = 1; });
-    // Spieler
-    px += (lanes[lane] - px) * 0.3;
-    if (sprint) { cx.strokeStyle = 'rgba(255,213,138,.8)'; cx.lineWidth = 3; for (let k = 0; k < 4; k++) { const yy = Hd - 70 + k * 10 + ((t0 * 3) % 10); cx.beginPath(); cx.moveTo(px - 18, yy); cx.lineTo(px - 18 - 20 - k * 6, yy); cx.stroke(); }
-      cx.fillStyle = '#FFD58A'; cx.font = 'bold 16px Arial'; cx.textAlign = 'center'; cx.fillText('⚡ SPRINT', px, Hd - 100); }
-    cx.font = (sprint ? '52px' : '46px') + ' Arial'; cx.textAlign = 'center'; cx.fillText('🏃', px, Hd - 40);
-    if (msg && msg.t > 0) { msg.t -= 1; cx.fillStyle = msg.ok ? 'rgba(46,139,87,.92)' : 'rgba(194,73,58,.92)'; cx.fillRect(20, Hd / 2 - 40, Wd - 40, 80);
-      cx.fillStyle = '#fff'; fit(msg.a, Wd - 60, 20); cx.fillText(msg.a, Wd / 2, Hd / 2 - 8); fit(msg.b, Wd - 60, 17); cx.fillText(msg.b, Wd / 2, Hd / 2 + 22); }
-  };
-  let last = 0;
-  const loop = (ts) => {
-    if (!laeuft) return;
-    const f = last ? Math.min((ts - last) / 16.67, 3) : 1; last = ts;
-    t0 += f;
+  const fertig = () => { laeuft = false; cancelAnimationFrame(raf); const neu = rekord('runner', score); setTimeout(() => ende((leben > 0 ? '🚇 Terminus ! ' : '🚇 Game over – ') + score + ' Punkte' + (neu && score ? ' · 🏆 Rekord!' : ''), erg, extra, runner), 500); };
+  // ---- Zeichnen ----
+  function zeichne() {
+    const H0 = horizont(), PY = spielerY();
+    cx.save();
+    if (wackeln > 0) cx.translate((Math.random() - .5) * wackeln, (Math.random() - .5) * wackeln);
+    // Himmel
+    let g = cx.createLinearGradient(0, 0, 0, H0); g.addColorStop(0, '#1A2229'); g.addColorStop(1, '#27454A'); cx.fillStyle = g; cx.fillRect(-10, -10, Wd + 20, H0 + 10);
+    // Skyline
+    skyline.forEach(b => { cx.fillStyle = '#18242A'; cx.fillRect(b.x, H0 - b.h, b.w, b.h);
+      b.f.forEach((an, k) => { if (an) { cx.fillStyle = 'rgba(255,213,138,.55)'; cx.fillRect(b.x + 4 + (k % 2) * (b.w / 2 - 2), H0 - b.h + 6 + Math.floor(k / 2) * 9, 3, 4); } }); });
+    // Boden
+    g = cx.createLinearGradient(0, H0, 0, Hd); g.addColorStop(0, '#232C31'); g.addColorStop(1, '#2E383E'); cx.fillStyle = g; cx.fillRect(-10, H0, Wd + 20, Hd - H0 + 10);
+    // Bahnsteigkanten
+    cx.fillStyle = '#3A464D';
+    [[-1.5, -2.6], [1.5, 2.6]].forEach(([a, b]) => { cx.beginPath(); cx.moveTo(Wd / 2 + a * Wd * .31 * .5, H0); cx.lineTo(Wd / 2 + b * Wd * .31 * .5, H0); cx.lineTo(Wd / 2 + b * Wd * .31 * 1.1, Hd); cx.lineTo(Wd / 2 + a * Wd * .31 * 1.02, Hd); cx.closePath(); cx.fill(); });
+    cx.strokeStyle = 'rgba(255,213,138,.55)'; cx.lineWidth = 2;
+    [-1.5, 1.5].forEach(a => { cx.beginPath(); cx.moveTo(Wd / 2 + a * Wd * .31 * .5, H0); cx.lineTo(Wd / 2 + a * Wd * .31 * 1.02, Hd); cx.stroke(); });
+    // Gleise: Schwellen (bewegt) und Schienen
+    const fahrt = (t0 * speed * (sprint ? 4 : 1)) / 420;
+    for (let n = 0; n < 16; n++) {
+      const p = ((n / 16) + fahrt) % 1, y = yAuf(p), sc = 0.5 + 0.5 * tiefe(p);
+      cx.fillStyle = `rgba(92,74,60,${0.35 + 0.5 * tiefe(p)})`;
+      [0, 1, 2].forEach(k => { const x = spurX(k, p), b = Wd * 0.13 * sc; cx.fillRect(x - b, y - 2 * sc, 2 * b, 4 * sc); });
+    }
+    [0, 1, 2].forEach(k => {
+      if (k === lane) { cx.fillStyle = sprint ? 'rgba(79,209,176,.22)' : 'rgba(79,209,176,.12)'; cx.beginPath();
+        cx.moveTo(spurX(k, 0) - Wd * .075, H0); cx.lineTo(spurX(k, 0) + Wd * .075, H0); cx.lineTo(spurX(k, 1.08) + Wd * .15, Hd); cx.lineTo(spurX(k, 1.08) - Wd * .15, Hd); cx.closePath(); cx.fill(); }
+      [-1, 1].forEach(sg => { cx.strokeStyle = '#9AA7AE'; cx.lineWidth = 2; cx.beginPath();
+        cx.moveTo(spurX(k, 0) + sg * Wd * .045, H0); cx.lineTo(spurX(k, 1.08) + sg * Wd * .09, Hd); cx.stroke(); });
+    });
+    // Tor (drei Schilder)
+    if (tor && tor.fade > 0) {
+      const p = Math.min(tor.p, 1.12), y = yAuf(p), sc = 0.74 + 0.26 * tiefe(p), bw = schildB(p), bh = 58 * sc + 8;
+      cx.globalAlpha = tor.fade;
+      tor.opts.forEach((o, k) => {
+        const x = schildX(k, p), richtig = tor.done && o.i === tor.i, gewaehlt = tor.done && k === tor.gewaehlt;
+        // Pfosten
+        cx.fillStyle = '#56646C'; cx.fillRect(x - bw / 2 + 4, y - bh, 3 * sc, bh + 6); cx.fillRect(x + bw / 2 - 7, y - bh, 3 * sc, bh + 6);
+        // Schild
+        cx.shadowColor = 'rgba(0,0,0,.35)'; cx.shadowBlur = 10 * sc; cx.shadowOffsetY = 3 * sc;
+        cx.fillStyle = richtig ? '#2E8B57' : gewaehlt ? '#C2493A' : '#FFFFFF'; rr(x - bw / 2, y - bh - 8 * sc, bw, bh, 9 * sc); cx.fill();
+        cx.shadowColor = 'transparent';
+        cx.fillStyle = richtig || gewaehlt ? 'rgba(255,255,255,.25)' : '#12876F'; rr(x - bw / 2, y - bh - 8 * sc, bw, 6 * sc, [9 * sc, 9 * sc, 0, 0]); cx.fill();
+        textZweizeilig(o.t, x, y - bh / 2 - 5 * sc, bw - 12 * sc, 17 * sc, richtig || gewaehlt ? '#fff' : '#1F2328');
+      });
+      cx.globalAlpha = 1;
+    }
+    // Läufer
+    px += (Wd / 2 + (lane - 1) * Wd * 0.31 - px) * 0.28;
+    zeichneLaeufer(px, PY);
+    // Funken und Punkte
+    funken = funken.filter(f => f.a > 0); funken.forEach(f => { f.x += f.vx; f.y += f.vy; f.vy += .25; f.a -= .03; cx.globalAlpha = Math.max(f.a, 0); cx.fillStyle = f.c; cx.fillRect(f.x, f.y, 4, 4); }); cx.globalAlpha = 1;
+    texte = texte.filter(t => t.a > 0); texte.forEach(t => { t.y -= 1.2; t.a -= .02; cx.globalAlpha = Math.max(t.a, 0); cx.fillStyle = t.c; cx.font = 'bold 20px -apple-system,Segoe UI,Roboto,Arial'; cx.textAlign = 'center'; cx.fillText(t.t, t.x, t.y); }); cx.globalAlpha = 1;
+    // Roter Rand bei Fehler
+    if (blitzRot > 0) { const rg = cx.createRadialGradient(Wd / 2, Hd / 2, Math.min(Wd, Hd) * .3, Wd / 2, Hd / 2, Math.max(Wd, Hd) * .7); rg.addColorStop(0, 'rgba(229,72,77,0)'); rg.addColorStop(1, `rgba(229,72,77,${blitzRot * .55})`); cx.fillStyle = rg; cx.fillRect(0, 0, Wd, Hd); }
+    cx.restore();
+    // Aufgabenkarte
     if (tor) {
-      tor.y += speed * f * (sprint && !tor.done ? 6 : 1);
-      if (tor.y + 54 >= Hd - 90 && !tor.done) {
-        tor.done = true; const gewaehlt = tor.opts[lane], ok = gewaehlt.i === tor.i, w = W[tor.i];
+      const kw = Wd - 24, kh = 70; cx.shadowColor = 'rgba(0,0,0,.3)'; cx.shadowBlur = 14; cx.fillStyle = '#FFFFFF'; rr(12, 12, kw, kh, 14); cx.fill(); cx.shadowColor = 'transparent';
+      const chip = tor.vonDe ? 'DE → FR' : 'FR → DE'; cx.font = 'bold 11px -apple-system,Segoe UI,Roboto,Arial'; const cw = cx.measureText(chip).width + 14;
+      cx.fillStyle = '#E3F0EC'; rr(24, 20, cw, 18, 9); cx.fill(); cx.fillStyle = '#0F5C4D'; cx.textAlign = 'left'; cx.textBaseline = 'middle'; cx.fillText(chip, 31, 29.5);
+      if (sprint) { cx.fillStyle = '#12876F'; cx.textAlign = 'right'; cx.fillText('SPRINT', Wd - 26, 29.5); }
+      cx.fillStyle = '#1F2328'; schrift(tor.prompt, kw - 30, 26); cx.textAlign = 'center'; cx.fillText(tor.prompt, Wd / 2, 60);
+    }
+    // Hinweis bei Fehler
+    if (hinweis && hinweis.t > 0) {
+      hinweis.t--; const a = Math.min(1, hinweis.t / 20);
+      cx.globalAlpha = a; cx.fillStyle = '#C2493A'; rr(12, 90, Wd - 24, 46, 12); cx.fill();
+      cx.fillStyle = '#fff'; cx.textAlign = 'center'; cx.textBaseline = 'middle'; schrift(hinweis.txt, Wd - 50, 16); cx.fillText(hinweis.txt, Wd / 2, 113); cx.globalAlpha = 1;
+    }
+  }
+  function zeichneLaeufer(x, y) {
+    const s = Math.min(Wd / 360, 1.25) * (sprint ? 1.06 : 1), lauf = laeuft ? Math.sin(t0 * (sprint ? .55 : .3)) : 0;
+    cx.save(); cx.translate(x, y); cx.scale(s, s);
+    if (sprint) { cx.strokeStyle = 'rgba(79,209,176,.7)'; cx.lineWidth = 3; for (let k = 0; k < 5; k++) { const yy = -40 + k * 12 + ((t0 * 4) % 12); cx.beginPath(); cx.moveTo(-26 - k % 2 * 6, yy); cx.lineTo(-26 - k % 2 * 6, yy + 16); cx.stroke(); cx.beginPath(); cx.moveTo(26 + k % 2 * 6, yy); cx.lineTo(26 + k % 2 * 6, yy + 16); cx.stroke(); } }
+    cx.fillStyle = 'rgba(0,0,0,.3)'; cx.beginPath(); cx.ellipse(0, 6, 22, 6, 0, 0, 7); cx.fill();
+    // Beine
+    cx.strokeStyle = '#1F2A33'; cx.lineWidth = 8; cx.lineCap = 'round';
+    cx.beginPath(); cx.moveTo(-6, -22); cx.lineTo(-7, -4 + lauf * 5); cx.stroke();
+    cx.beginPath(); cx.moveTo(6, -22); cx.lineTo(7, -4 - lauf * 5); cx.stroke();
+    cx.fillStyle = '#FFFFFF'; cx.beginPath(); cx.ellipse(-7, -2 + lauf * 5, 6, 3.5, 0, 0, 7); cx.fill(); cx.beginPath(); cx.ellipse(7, -2 - lauf * 5, 6, 3.5, 0, 0, 7); cx.fill();
+    // Körper (Jacke) und Rucksack
+    cx.fillStyle = '#12876F'; rr(-15, -56, 30, 38, 11); cx.fill();
+    cx.fillStyle = '#E39A2D'; rr(-10, -52, 20, 24, 6); cx.fill(); cx.fillStyle = 'rgba(0,0,0,.15)'; cx.fillRect(-10, -42, 20, 3);
+    // Arme
+    cx.strokeStyle = '#0F6E5A'; cx.lineWidth = 7;
+    cx.beginPath(); cx.moveTo(-14, -50); cx.lineTo(-19, -34 - lauf * 5); cx.stroke(); cx.beginPath(); cx.moveTo(14, -50); cx.lineTo(19, -34 + lauf * 5); cx.stroke();
+    // Kopf von hinten
+    cx.fillStyle = '#E8B98E'; cx.beginPath(); cx.arc(0, -66, 11, 0, 7); cx.fill();
+    cx.fillStyle = '#3A2A20'; cx.beginPath(); cx.arc(0, -68, 11, Math.PI * 1.02, Math.PI * 1.98); cx.lineTo(11, -64); cx.quadraticCurveTo(0, -58, -11, -64); cx.fill();
+    cx.restore();
+  }
+  // ---- Schleife ----
+  let last = 0;
+  const loop = ts => {
+    if (!laeuft) return;
+    const f = last ? Math.min((ts - last) / 16.67, 3) : 1; last = ts; t0 += f;
+    if (wackeln > 0) wackeln = Math.max(0, wackeln - .6 * f); if (blitzRot > 0) blitzRot = Math.max(0, blitzRot - .03 * f);
+    if (tor) {
+      tor.p += (speed / 480) * f * (sprint && !tor.done ? 6 : 1);
+      if (tor.p >= 1 && !tor.done) {
+        tor.done = true; tor.gewaehlt = lane; const ok = tor.opts[lane].i === tor.i, w = W[tor.i];
         if (!(tor.i in erst)) { erst[tor.i] = ok; erg.push({ i: tor.i, ok }); }
         bewerten(tor.i, ok, false);
         const warSprint = sprint; sprint = false;
-        if (ok) { score += 10 + Math.round(speed * 2) + (warSprint ? 5 : 0); coins.push({ x: lanes[lane], y: Hd - 110, a: 1 }); msg = { ok: true, a: (warSprint ? '⚡ +5 ' : '✔ ') + kern(w.fr), b: kurzDe(w.de), t: 28 }; speed = Math.min(speed + 0.07, 3.6); }
-        else { leben--; msg = { ok: false, a: '✘ ' + kern(w.fr) + ' =', b: kurzDe(w.de), t: 70 }; queue.splice(Math.min(3, queue.length), 0, tor.i); try { navigator.vibrate && navigator.vibrate(120); } catch (_) {} }
-        document.getElementById('hl').textContent = '❤️'.repeat(Math.max(leben, 0)) + '🖤'.repeat(3 - Math.max(leben, 0)); document.getElementById('hs').textContent = '⭐ ' + score;
+        if (ok) {
+          serie++; const pkt = (10 + Math.round(speed * 2) + (warSprint ? 5 : 0)) * mult(); score += pkt;
+          const x = spurX(lane, 1), y = yAuf(1) - 40;
+          for (let n = 0; n < 22; n++) funken.push({ x, y, vx: (Math.random() - .5) * 7, vy: -Math.random() * 6 - 1, a: 1, c: ['#4FD1B0', '#FFD58A', '#FFFFFF'][n % 3] });
+          texte.push({ x, y: y - 20, t: `+${pkt}${warSprint ? ' ⚡' : ''}`, a: 1, c: '#4FD1B0' });
+          speed = Math.min(speed + 0.07, 3.6);
+        } else {
+          serie = 0; leben--; wackeln = 9; blitzRot = 1;
+          hinweis = { txt: `${kern(w.fr)} = ${kurzDe(w.de)}`, t: 110 };
+          queue.splice(Math.min(3, queue.length), 0, tor.i);
+        }
+        hud();
       }
-      if (tor.y > Hd) { tor = null; if (leben <= 0) return fertig(); setTimeout(() => { if (laeuft) neuesTor(); }, msg && !msg.ok ? 900 : 150); }
+      if (tor.done) { if (tor.p > 1.08) tor.fade -= .08 * f; if (tor.fade <= 0) { tor = null; if (leben <= 0) return fertig(); const warte = hinweis && hinweis.t > 40 ? 700 : 120; setTimeout(() => { if (laeuft && !tor) neuesTor(); }, warte); } }
     }
     zeichne(); raf = requestAnimationFrame(loop);
   };
+  // ---- Steuerung ----
   const links = () => { if (!sprint) lane = Math.max(0, lane - 1); }, rechts = () => { if (!sprint) lane = Math.min(2, lane + 1); };
-  const losSprinten = () => { if (laeuft && tor && !tor.done && tor.y > -40) sprint = true; };
+  const losSprinten = () => { if (laeuft && tor && !tor.done && tor.p > 0.05) sprint = true; };
   const key = e => { if (!laeuft) return; if (e.key === 'ArrowLeft') { e.preventDefault(); links(); } if (e.key === 'ArrowRight') { e.preventDefault(); rechts(); } if (e.key === 'ArrowUp' || e.key === ' ') { e.preventDefault(); losSprinten(); } };
   window.addEventListener('keydown', key);
   let sx = null;
   cv.addEventListener('pointerdown', e => { sx = e.clientX; });
-  cv.addEventListener('pointerup', e => { if (sx === null) return; const dx = e.clientX - sx; const r = cv.getBoundingClientRect();
-    if (Math.abs(dx) > 25) { dx < 0 ? links() : rechts(); } else { const x = (e.clientX - r.left) / r.width * Wd; const neu = x < 120 ? 0 : x < 240 ? 1 : 2; if (neu === lane) losSprinten(); else if (!sprint) lane = neu; } sx = null; });
-  rnStop = () => { laeuft = false; cancelAnimationFrame(raf); window.removeEventListener('keydown', key); };
-  zeichne();
-  document.getElementById('los').onclick = () => { document.getElementById('los').remove(); skaliere(); laeuft = true; neuesTor(); raf = requestAnimationFrame(loop); };
-  window.__runner = { lane: () => lane, setLane: l => lane = l, tor: () => tor, turbo: v => speed = v, sprint: losSprinten };
+  cv.addEventListener('pointerup', e => { if (sx === null || !laeuft) { sx = null; return; } const dx = e.clientX - sx, r = cv.getBoundingClientRect();
+    if (Math.abs(dx) > 25) { dx < 0 ? links() : rechts(); } else { const x = (e.clientX - r.left) / r.width * 3; const neu = x < 1 ? 0 : x < 2 ? 1 : 2; if (neu === lane) losSprinten(); else if (!sprint) lane = neu; } sx = null; });
+  rnStop = () => { laeuft = false; cancelAnimationFrame(raf); window.removeEventListener('keydown', key); window.removeEventListener('vollgroesse', skaliere); };
+  window.addEventListener('vollgroesse', skaliere);
+  skaliere(); px = Wd / 2; hud(); zeichne(); setTimeout(skaliere, 50);
+  document.getElementById('los').onclick = () => { document.getElementById('rnstart').remove(); skaliere(); laeuft = true; neuesTor(); raf = requestAnimationFrame(loop); };
+  window.__runner = { lane: () => lane, setLane: l => lane = l, tor: () => tor && Object.assign({}, tor, { y: tor.p }), turbo: v => speed = v, sprint: losSprinten };
 }
 // ---------- Rekorde ----------
 function rekord(key, wert) {
@@ -900,7 +1076,7 @@ function motus(training) {
         ${zustand.h >= 1 ? `<div style="margin-top:6px">💡 Thema: <b>${esc(TH[w.t][0])}</b></div>` : ''}${zustand.h >= 2 && !zustand.fertig ? `<div>💡 Deutsch: <b>${esc(kurzDe(w.de))}</b></div>` : ''}
         ${!zustand.fertig && zustand.g.length >= 3 && zustand.h < 2 ? `<button class="chip" id="joker" style="margin-top:8px">💡 Joker ${zustand.h + 1}: ${zustand.h === 0 ? 'Thema zeigen' : 'deutsches Wort zeigen'}</button>` : !zustand.fertig && zustand.h < 2 ? `<div class="klein" style="margin-top:4px">Ab dem 4. Versuch gibt es Joker.</div>` : ''}</div>
       ${zeilen.join('')}<div id="meld" class="klein" style="text-align:center;min-height:18px;color:var(--no)"></div>${zustand.fertig ? unten : tast}
-      ${!zustand.fertig ? `<details class="karte set" style="margin-top:12px"><summary>💡 Spielregeln</summary><p style="font-size:14px;margin-top:6px">6 Versuche. Nach jedem Versuch: <b style="color:#2E8B57">grün</b> = richtiger Buchstabe an der richtigen Stelle, <b style="color:#C98A14">gelb</b> = kommt vor, aber woanders, <b style="color:#8C969A">grau</b> = kommt nicht vor. Jeder Versuch muss ein echtes französisches Wort sein. Ab dem 4. Versuch kannst du Joker nehmen (Thema, dann das deutsche Wort). Am Ende sagst du ehrlich, ob du die Bedeutung kanntest – das zählt für deinen Lernstand. Das Mot du jour ist für die ganze Klasse gleich – vergleicht eure Ergebnisse, aber verratet das Wort nicht!</p></details>` : ''}`;
+      ${!zustand.fertig ? `<details class="karte set" style="margin-top:12px"><summary>Spielregeln</summary><p style="font-size:14px;margin-top:6px">6 Versuche. Nach jedem Versuch: <b style="color:#2E8B57">grün</b> = richtiger Buchstabe an der richtigen Stelle, <b style="color:#C98A14">gelb</b> = kommt vor, aber woanders, <b style="color:#8C969A">grau</b> = kommt nicht vor. Jeder Versuch muss ein echtes französisches Wort sein. Ab dem 4. Versuch kannst du Joker nehmen (Thema, dann das deutsche Wort). Am Ende sagst du ehrlich, ob du die Bedeutung kanntest – das zählt für deinen Lernstand. Das Mot du jour ist für die ganze Klasse gleich – vergleicht eure Ergebnisse, aber verratet das Wort nicht!</p></details>` : ''}`;
     bindZur();
     app.querySelectorAll('[data-k]').forEach(b => b.onclick = () => taste(b.dataset.k));
     const j = document.getElementById('joker'); if (j) j.onclick = () => { zustand.h++; save(); render(); };
@@ -944,7 +1120,7 @@ function astro() {
   function spiel() {
     const box = document.createElement('div');
     box.id = 'astroBox';
-    box.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:50;background:#0E1630;display:flex;flex-direction:column;padding:max(8px,env(safe-area-inset-top)) 10px 8px;box-sizing:border-box;color:#fff';
+    box.style.cssText = 'position:fixed;left:0;right:0;top:0;z-index:50;background:#0E1630;display:flex;flex-direction:column;padding:max(8px,env(safe-area-inset-top)) 10px 8px;box-sizing:border-box;color:#fff;box-shadow:0 0 0 200vmax #0E1630';
     box.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;font-weight:bold;font-size:16px;gap:8px">
         <button id="aexit" style="background:rgba(255,255,255,.15);border:none;color:#fff;font:inherit;border-radius:8px;padding:5px 10px;cursor:pointer">✕</button>
         <span id="al">🛡️🛡️🛡️</span><span id="alv">Niveau 1</span><span id="as">⭐ 0</span></div>
@@ -958,10 +1134,19 @@ function astro() {
     const dpr = Math.min(window.devicePixelRatio || 1, 2);
     let Wd = 360, Hd = 300, sterne = [];
     const vv = window.visualViewport;
+    const touch = window.matchMedia && matchMedia('(pointer: coarse)').matches;
     const groesse = () => {
-      const h = vv ? vv.height : window.innerHeight; box.style.height = h + 'px'; box.style.top = (vv ? vv.offsetTop : 0) + 'px';
+      let h = vv ? vv.height : window.innerHeight;
+      // In der Claude-App (eingebettet) meldet das Handy die Tastatur nicht: dann die Höhe selbst verkleinern,
+      // damit Himmel, Stadt und Eingabefeld komplett über der Tastatur Platz haben.
+      const tastatur = touch && document.activeElement === inp;
+      const gemeldet = vv && vv.height < window.innerHeight * 0.8;
+      if (tastatur && !gemeldet) h = Math.round(Math.min(window.innerHeight, screen.height || window.innerHeight) * 0.5);
+      box.style.height = h + 'px'; box.style.top = (vv ? vv.offsetTop : 0) + 'px';
       const r = cv.getBoundingClientRect(); if (r.width < 10 || r.height < 10) return;
-      Wd = r.width; Hd = r.height; cv.width = Wd * dpr; cv.height = Hd * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      const altH = Hd;
+      Wd = r.width; Hd = r.height;
+      if (altH && Math.abs(altH - Hd) > 2) steine.forEach(s => s.y = s.y * Hd / altH); cv.width = Wd * dpr; cv.height = Hd * dpr; cx.setTransform(dpr, 0, 0, dpr, 0, 0);
       sterne = Array.from({ length: 60 }, () => ({ x: Math.random() * Wd, y: Math.random() * Hd, r: Math.random() * 1.4 + .3 }));
       if (!laeuft) zeichne();
     };
@@ -1045,7 +1230,9 @@ function astro() {
     const fb = document.getElementById('afeu');
     fb.addEventListener('pointerdown', e => e.preventDefault()); // Tastatur bleibt offen
     fb.onclick = feuer;
-    cv.onclick = () => inp.focus();
+    cv.onclick = () => inp.focus({ preventScroll: true });
+    inp.addEventListener('focus', () => { groesse(); setTimeout(groesse, 250); try { window.scrollTo(0, 0); } catch (_) {} });
+    inp.addEventListener('blur', () => setTimeout(groesse, 150));
     document.getElementById('aexit').onclick = () => { aufraeumen(); start(); };
     rnStop = aufraeumen;
     if (vv) { vv.addEventListener('resize', groesse); vv.addEventListener('scroll', groesse); } window.addEventListener('resize', groesse);
@@ -1093,7 +1280,6 @@ start();
 }
 </script>
 <script>
-// Offline-Fähigkeit (nur auf einer eigenen Webadresse)
 if ('serviceWorker' in navigator && (location.protocol === 'https:' || location.hostname === 'localhost')) {
   window.addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(() => {}));
 }
